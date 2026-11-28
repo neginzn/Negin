@@ -146,147 +146,291 @@ def shot_frame(sid, mv, u):
     M = np.float32([[W / cw, 0, -x0 * W / cw], [0, H / ch, -y0 * H / ch]])
     return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
-# ---------------------------------------------------------------- captions (script text aligned to whisper words)
-def align_words(k):
-    script = TEXT[k].split()
-    sn = [norm(x) for x in script]
-    ws = WORDS[k]
-    wn = [norm(w[0]) for w in ws]
-    # whisper splits "t -shirt" etc: merge by using sequence matching over normalized tokens
-    sm = difflib.SequenceMatcher(None, sn, wn, autojunk=False)
-    t_start = [None] * len(script); t_end = [None] * len(script)
-    for a, b, n in sm.get_matching_blocks():
-        for i in range(n):
-            t_start[a + i] = ws[b + i][1]; t_end[a + i] = ws[b + i][2]
-    # interpolate
-    last_t = ws[0][1]
-    idx = [i for i, v in enumerate(t_start) if v is not None]
-    for i in range(len(script)):
-        if t_start[i] is None:
-            prev = max([j for j in idx if j < i], default=None); nxt = min([j for j in idx if j > i], default=None)
-            tp = t_end[prev] if prev is not None else ws[0][1]
-            tn = t_start[nxt] if nxt is not None else ws[-1][2]
-            lo = prev if prev is not None else -1; hi = nxt if nxt is not None else len(script)
-            gap = [j for j in range(lo + 1, hi)]
-            f = gap.index(i) if i in gap else 0
-            t_start[i] = tp + (tn - tp) * f / max(1, len(gap)); t_end[i] = tp + (tn - tp) * (f + 1) / max(1, len(gap))
-    return script, t_start, t_end
-
-CAPS = []  # (g0, g1, text, speaker)
-for k in ORDER:
-    sc, ts_, te_ = align_words(k)
-    chunk = []; cs = None
-    def flush(last_i):
-        global chunk, cs
-        if chunk:
-            txt = ' '.join(chunk).rstrip('.,;:')
-            CAPS.append([gtime(k, cs), gtime(k, te_[last_i]) + 0.06, txt, FILES[k][1]])
-        chunk = []; cs = None
-    for i, w in enumerate(sc):
-        if cs is None: cs = ts_[i]
-        chunk.append(w)
-        if re.search(r'[.,;:?!]$', w) and len(chunk) >= 3 or len(chunk) >= 9:
-            flush(i)
-    flush(len(sc) - 1)
-for i in range(len(CAPS) - 1):  # no overlaps
-    CAPS[i][1] = min(CAPS[i][1], CAPS[i + 1][0] - 0.02) if CAPS[i + 1][0] > CAPS[i][0] else CAPS[i][1]
-
-# ---------------------------------------------------------------- HUD / overlays
-F = {n: ImageFont.truetype(p, s) for n, p, s in [('cap', FB, 50), ('lab', FM, 20), ('big', FM, 56), ('chip', FB, 26), ('title', FB, 150), ('sub', FM, 34)]}
+# ---------------------------------------------------------------- graphics (HUD v2 + science panels). No captions, no speaker labels.
+F = {n: ImageFont.truetype(p, s) for n, p, s in [
+    ('lab', FM, 18), ('hud', FB, 52), ('hudu', FB, 30), ('title', FB, 150), ('pl', FB, 30), ('pls', FB, 22),
+    ('plb', FB, 64), ('plx', FB, 90), ('plm', FB, 44)]}
 t_day1 = place['d1_bo1']['g0'] - 0.55
 t_day3 = place['d3_bo']['g0'] - 0.55
 t_y5 = [s for s in SHOTS_T if s[0] == 'H8'][0][1]
 t_h9 = [s for s in SHOTS_T if s[0] == 'H9'][0][1]
-TEMPS = [(t_day1, 'DAY 1', 15.0, 15.0), (t_day3, 'DAY 3', 15.0, 14.8)]
-CYAN = (90, 210, 255); RED = (255, 70, 60); AMBER = (255, 176, 60)
+CYAN = (90, 210, 255); RED = (255, 70, 60); AMBER = (255, 176, 60); WHITE = (255, 255, 255); ICE = (200, 235, 255)
+CHAPTERS = ['DAY 1', 'DAY 3', 'WEEK 1', 'MONTH 1', 'MONTH 3', 'YEAR 1', 'YEAR 5', 'YEAR 10', 'YEAR 25', 'YEAR 50', 'YEAR 100', 'YEAR 1,000+']
 
-def ease_out(x):
-    x = min(max(x, 0), 1); return 1 - (1 - x) ** 3
+def clamp(x, a=0.0, b=1.0): return min(max(x, a), b)
+def ease_out(x): x = clamp(x); return 1 - (1 - x) ** 3
+def ease_io(x): x = clamp(x); return x * x * (3 - 2 * x)
+def prog(t, t0, dur): return clamp((t - t0) / dur)
 
-def hud(img_pil, t):
-    d = ImageDraw.Draw(img_pil, 'RGBA')
-    state = None
-    if t_y5 - 0.02 <= t < t_h9 - 0.05:      # red flicker tease in the hook
-        on = int((t - t_y5) * 14) % 5 != 3 or (t - t_y5) > 1.0
-        if on: state = ('YEAR 5', 10.5, RED, 1.0, 0.0)
-    elif t >= t_day1:
-        col = CYAN
-        if t < t_day3:
-            lab, tv = 'DAY 1', 15.0
-            slide = ease_out((t - t_day1) / 0.55)
-            glitch = 0
+def cue(k, phrase): return find(k, phrase)[1]
+
+# panels: (kind, t0, t1)
+p1 = 'd1_prof1'; p2 = 'd1_prof2'
+PANELS = [
+    ('shirts', cue(p1, 'think of a') - 0.1, cue(p1, 'fresh snow is') + 0.2),
+    ('gauge', cue(p1, 'fresh snow is') + 0.15, cue(p1, 'so more snow') + 0.1),
+    ('loop', cue(p1, 'so more snow') + 0.05, place[p1]['g0'] + place[p1]['dur'] + 0.6),
+    ('tilt', place[p2]['g0'] - 0.05, cue(p2, 'so for winter') + 0.35),
+]
+CUES = {
+    'shirts': dict(cool=cue(p1, 'it stays cooler'), black=cue(p1, 'than a black'), bounce=cue(p1, 'white bounces')),
+    'gauge': dict(n80=cue(p1, 'about 80'), pct=cue(p1, 'percent of the')),
+    'loop': dict(mc=cue(p1, 'means more cold'), ms=cue(p1, 'and more cold'), sci=cue(p1, 'scientists call it'), fin=cue(p1, 'winter feeding')),
+    'tilt': dict(tilt=cue(p2, 'earth is tilted'), half=cue(p2, 'when your half'), deg=cue(p2, 'the tilt is'), dist=cue(p2, 'distance has nothing')),
+}
+PX0, PY0, PX1, PY1 = 1020, 150, 1860, 860
+_mask_cache = {}
+def rr_mask(w, h, r):
+    k = (w, h, r)
+    if k not in _mask_cache:
+        m = np.zeros((h, w), np.uint8)
+        cv2.rectangle(m, (r, 0), (w - r, h), 255, -1); cv2.rectangle(m, (0, r), (w, h - r), 255, -1)
+        for cx, cy in [(r, r), (w - r, r), (r, h - r), (w - r, h - r)]: cv2.circle(m, (cx, cy), r, 255, -1, cv2.LINE_AA)
+        _mask_cache[k] = (m.astype(np.float32) / 255)[..., None]
+    return _mask_cache[k]
+
+def glass(fr, x0, y0, x1, y1, a, r=26, dark=0.80, tint=(6, 14, 30)):
+    x0, y0, x1, y1 = int(x0), int(y0), int(x1), int(y1)
+    x0c, y0c = max(0, x0), max(0, y0); x1c, y1c = min(W, x1), min(H, y1)
+    if x1c <= x0c or y1c <= y0c or a <= 0: return
+    reg = fr[y0c:y1c, x0c:x1c].astype(np.float32)
+    bl = cv2.GaussianBlur(reg, (0, 0), 16)
+    gl = bl * (1 - dark) + np.array(tint, np.float32) * dark
+    m = rr_mask(x1 - x0, y1 - y0, r)[y0c - y0:y1c - y0, x0c - x0:x1c - x0] * a
+    fr[y0c:y1c, x0c:x1c] = (reg * (1 - m) + gl * m).astype(np.uint8)
+
+class Gfx:
+    def __init__(self):
+        self.lay = np.zeros((H, W, 4), np.uint8); self.tx = []
+    def C(self, rgb, al=1.0): return (int(rgb[0]), int(rgb[1]), int(rgb[2]), int(255 * clamp(al)))
+    def line(self, p, q, rgb, al, th=3): cv2.line(self.lay, (int(p[0]), int(p[1])), (int(q[0]), int(q[1])), self.C(rgb, al), th, cv2.LINE_AA)
+    def circ(self, c, r, rgb, al, th=-1): cv2.circle(self.lay, (int(c[0]), int(c[1])), int(r), self.C(rgb, al), th, cv2.LINE_AA)
+    def poly(self, pts, rgb, al, fill=True, th=3):
+        p = np.array(pts, np.int32)
+        if fill: cv2.fillPoly(self.lay, [p], self.C(rgb, al), cv2.LINE_AA)
+        else: cv2.polylines(self.lay, [p], True, self.C(rgb, al), th, cv2.LINE_AA)
+    def arc(self, c, ax, a0, a1, rgb, al, th=3): cv2.ellipse(self.lay, (int(c[0]), int(c[1])), (int(ax[0]), int(ax[1])), 0, a0, a1, self.C(rgb, al), th, cv2.LINE_AA)
+    def rrect(self, x0, y0, x1, y1, r, rgb, al, th=-1):
+        c = self.C(rgb, al); x0, y0, x1, y1 = int(x0), int(y0), int(x1), int(y1)
+        if th < 0:
+            cv2.rectangle(self.lay, (x0 + r, y0), (x1 - r, y1), c, -1); cv2.rectangle(self.lay, (x0, y0 + r), (x1, y1 - r), c, -1)
+            for cx, cy in [(x0 + r, y0 + r), (x1 - r, y0 + r), (x0 + r, y1 - r), (x1 - r, y1 - r)]: cv2.circle(self.lay, (cx, cy), r, c, -1, cv2.LINE_AA)
         else:
-            lab = 'DAY 3'; k = (t - t_day3)
-            tv = 15.0 - 0.2 * min(1, max(0, (k - 0.5) / 1.2))
-            slide = 1.0
-            glitch = max(0, 1 - k / 0.45)
-            if glitch > 0 and int(k * 30) % 2 == 0: lab = random.choice(['D@Y 3', 'DAY 3', '0AY 3'])
-        state = (lab, tv, col, slide, glitch)
-    if not state: return
-    lab, tv, col, slide, glitch = state
-    x = int(-620 + (48 + 620) * slide); y = 44
-    pw, ph = 560, 172
-    d.rounded_rectangle((x, y, x + pw, y + ph), 18, fill=(8, 14, 26, 205), outline=col + (230,), width=3)
-    d.rectangle((x + 16, y + 14, x + 52, y + 18), fill=col + (255,))
-    d.text((x + 24, y + 26), 'TIME', font=F['lab'], fill=(150, 190, 210, 255))
-    d.text((x + 24, y + 54), lab, font=F['big'], fill=(255, 255, 255, 255))
-    d.text((x + 318, y + 26), 'AVG TEMP', font=F['lab'], fill=(150, 190, 210, 255))
-    d.text((x + 318, y + 54), f'{tv:4.1f}°C', font=F['big'], fill=(255, 255, 255, 255))
-    frac = min(1, max(0, (tv - 8) / 8.0))
-    bx0, bx1, by = x + 24, x + pw - 24, y + 138
-    d.rounded_rectangle((bx0, by, bx1, by + 12), 6, fill=(255, 255, 255, 50))
-    fx = bx0 + int((bx1 - bx0) * frac)
-    d.rounded_rectangle((bx0, by, max(bx0 + 12, fx), by + 12), 6, fill=col + (255,))
-    for i in range(1, 8): d.line((bx0 + (bx1 - bx0) * i / 8, by + 14, bx0 + (bx1 - bx0) * i / 8, by + 20), fill=(255, 255, 255, 90), width=2)
+            cv2.line(self.lay, (x0 + r, y0), (x1 - r, y0), c, th, cv2.LINE_AA); cv2.line(self.lay, (x0 + r, y1), (x1 - r, y1), c, th, cv2.LINE_AA)
+            cv2.line(self.lay, (x0, y0 + r), (x0, y1 - r), c, th, cv2.LINE_AA); cv2.line(self.lay, (x1, y0 + r), (x1, y1 - r), c, th, cv2.LINE_AA)
+            for (cx, cy), a0 in [((x0 + r, y0 + r), 180), ((x1 - r, y0 + r), 270), ((x1 - r, y1 - r), 0), ((x0 + r, y1 - r), 90)]:
+                cv2.ellipse(self.lay, (cx, cy), (r, r), 0, a0, a0 + 90, c, th, cv2.LINE_AA)
+    def arrow(self, p, q, rgb, al, th=4, head=16):
+        self.line(p, q, rgb, al, th)
+        ang = math.atan2(q[1] - p[1], q[0] - p[0])
+        for s in (-0.5, 0.5):
+            self.line(q, (q[0] - head * math.cos(ang + s), q[1] - head * math.sin(ang + s)), rgb, al, th)
+    def text(self, x, y, s, font, rgb, al=1.0, anchor='la', shadow=False):
+        self.tx.append((x, y, s, F[font], self.C(rgb, al), anchor, shadow))
+    def finish(self):
+        pil = Image.fromarray(self.lay); d = ImageDraw.Draw(pil)
+        for x, y, s, f, c, an, sh in self.tx:
+            if sh: d.text((x + 4, y + 4), s, font=f, fill=(0, 0, 0, int(c[3] * 0.6)), anchor=an)
+            d.text((x, y), s, font=f, fill=c, anchor=an)
+        return np.asarray(pil)
 
-def section_title(img_pil, t):
-    for t0, txt, sub in [(t_day1, 'DAY 1', 'The first day'), (t_day3, 'DAY 3', 'Three days in')]:
+def composite(fr, lay):
+    a = lay[..., 3:4].astype(np.float32) / 255
+    return (fr.astype(np.float32) * (1 - a) + lay[..., :3].astype(np.float32) * a).astype(np.uint8)
+
+# ---- HUD v2
+def hud_state(t):
+    if t_y5 - 0.02 <= t < t_h9 - 0.05:
+        on = int((t - t_y5) * 14) % 5 != 3 or (t - t_y5) > 1.0
+        return ('YEAR 5', 10.5, RED, 1.0, 6, 0) if on else None
+    if t >= t_day1:
+        if t < t_day3: return ('DAY 1', 15.0, CYAN, ease_out((t - t_day1) / 0.55), 0, 0)
+        k = t - t_day3
+        return ('DAY 3', 15.0 - 0.2 * ease_io((k - 0.5) / 1.2), CYAN, 1.0, 1, max(0, 1 - k / 0.45))
+    return None
+
+def draw_hud(fr, g, t):
+    st = hud_state(t)
+    if not st: return
+    lab, tv, col, slide, idx, gl = st
+    x = int(-680 + (48 + 680) * slide); y = 40; pw, ph = 640, 178
+    glass(fr, x, y, x + pw, y + ph, 1.0 * clamp(slide * 2), r=24)
+    g.rrect(x, y, x + pw, y + ph, 24, col, 0.9, 2)
+    g.rrect(x + 22, y + 18, x + 22 + 60, y + 24, 3, col, 1.0)
+    # thermometer
+    tx_, ty_ = x + 46, y + 38
+    g.rrect(tx_ - 9, ty_, tx_ + 9, ty_ + 96, 9, WHITE, 0.25)
+    frac = clamp((tv - 8) / 8.0)
+    top = ty_ + 96 - int(88 * frac)
+    g.rrect(tx_ - 5, top, tx_ + 5, ty_ + 96, 5, col, 1.0)
+    g.circ((tx_, ty_ + 108), 16, WHITE, 0.25); g.circ((tx_, ty_ + 108), 12, col, 1.0)
+    # texts
+    g.text(x + 100, y + 30, 'TIME', 'lab', (150, 190, 215), 1.0)
+    L = lab
+    if gl > 0 and int((t - t_day3) * 30) % 2 == 0: L = random.choice(['D@Y 3', 'DAY 3', '0AY 3'])
+    g.text(x + 100, y + 54, L, 'hud', WHITE, 1.0)
+    g.text(x + 360, y + 30, 'AVG TEMP', 'lab', (150, 190, 215), 1.0)
+    g.text(x + 360, y + 54, f'{tv:4.1f}', 'hud', WHITE, 1.0)
+    g.text(x + 360 + 128, y + 76, '°C', 'hudu', col, 1.0)
+    # timeline strip
+    n = len(CHAPTERS); bx0, bx1, by = x + 100, x + pw - 30, y + 140
+    g.line((bx0, by), (bx1, by), WHITE, 0.25, 4)
+    xi = lambda i: bx0 + (bx1 - bx0) * i / (n - 1)
+    g.line((bx0, by), (xi(idx), by), col, 1.0, 4)
+    for i in range(n):
+        on = i <= idx
+        g.circ((xi(i), by), 7 if i == idx else 4, col if on else WHITE, 1.0 if on else 0.35)
+    g.circ((xi(idx), by), 13, col, 0.35)
+
+# ---- science panels
+def panel_alpha(t, t0, t1):
+    return ease_out((t - t0) / 0.45) * (1 - ease_out((t - (t1 - 0.2)) / 0.4))
+
+def shirt(g, cx, cy, s, fill, edge, al):
+    pts = [(-30, -50), (-12, -50), (0, -38), (12, -50), (30, -50), (58, -28), (44, -4), (30, -14), (30, 52), (-30, 52), (-30, -14), (-44, -4), (-58, -28)]
+    P = [(cx + px * s, cy + py * s) for px, py in pts]
+    g.poly(P, fill, al, True); g.poly(P, edge, al, False, 4)
+
+def draw_shirts(fr, g, t, t0, t1, a):
+    c = CUES['shirts']; cx = (PX0 + PX1) // 2; cy = 470
+    g.text(cx, PY0 + 40, 'WHITE vs BLACK', 'pl', ICE, a, 'ma')
+    sunx, suny = cx, PY0 + 120
+    g.circ((sunx, suny), 34, (255, 210, 60), a); [g.line((sunx + 44 * math.cos(k * math.pi / 4), suny + 44 * math.sin(k * math.pi / 4)), (sunx + 58 * math.cos(k * math.pi / 4), suny + 58 * math.sin(k * math.pi / 4)), (255, 210, 60), a, 4) for k in range(8)]
+    # white shirt
+    xw, xb = cx - 190, cx + 190
+    wa = a * ease_out((t - (t0 + 0.2)) / 0.5)
+    shirt(g, xw, cy, 2.6, (245, 247, 250), (200, 215, 230), wa)
+    g.arrow((sunx - 40, suny + 40), (xw + 20, cy - 115), (255, 220, 90), wa, 5)
+    # reflected arrows (animated dash)
+    ph = (t * 1.6) % 1.0
+    for k in range(3):
+        u = (ph + k / 3) % 1.0
+        x0, y0 = xw - 10 + k * 10, cy - 80
+        g.arrow((x0, y0 - 0), (x0 + 60 * u + 20, y0 - 150 * u - 20), (255, 235, 140), wa * (1 - u), 4, 14)
+    cw = a * ease_out((t - c['cool']) / 0.5)
+    g.text(xw, cy + 175, 'COOLER', 'pl', CYAN, cw, 'ma')
+    g.rrect(xw - 90, cy + 220, xw + 90, cy + 236, 8, WHITE, cw * 0.25)
+    g.rrect(xw - 90, cy + 220, xw - 90 + int(70 * ease_out((t - c['cool']) / 0.8)), cy + 236, 8, CYAN, cw)
+    # black shirt
+    ba = a * ease_out((t - c['black']) / 0.5)
+    shirt(g, xb, cy, 2.6, (28, 28, 34), (90, 95, 110), ba)
+    g.arrow((sunx + 40, suny + 40), (xb - 20, cy - 115), (255, 220, 90), ba, 5)
+    for k in range(3):
+        u = (t * 1.2 + k / 3) % 1.0
+        g.circ((xb - 50 + 50 * k, cy - 20 - 40 * u), 8 + 4 * u, (255, 120, 40), ba * (1 - u) * 0.9)
+    g.text(xb, cy + 175, 'HOTTER', 'pl', (255, 140, 70), ba, 'ma')
+    g.rrect(xb - 90, cy + 220, xb + 90, cy + 236, 8, WHITE, ba * 0.25)
+    g.rrect(xb - 90, cy + 220, xb - 90 + int(176 * ease_out((t - c['black'] - 0.2) / 0.8)), cy + 236, 8, (255, 120, 40), ba)
+    if t >= c['bounce']:
+        k = ease_out((t - c['bounce']) / 0.4)
+        g.text(xw - 60, cy - 215, 'BOUNCES BACK', 'pls', (255, 235, 140), a * k, 'ma')
+
+def draw_gauge(fr, g, t, t0, t1, a):
+    c = CUES['gauge']; cx = (PX0 + PX1) // 2; cy = 490
+    g.text(cx, PY0 + 40, 'SUNLIGHT REFLECTED BY FRESH SNOW', 'pls', ICE, a, 'ma')
+    fill = ease_io((t - c['n80']) / 1.6) * 0.85
+    R = 170
+    g.arc((cx, cy), (R, R), 0, 360, WHITE, a * 0.18, 40)
+    if fill > 0.002: g.arc((cx, cy), (R, R), -90, -90 + 360 * fill, CYAN, a, 40)
+    # band 80-90 marker
+    for pct in (0.80, 0.90):
+        ang = math.radians(-90 + 360 * pct)
+        g.line((cx + (R - 30) * math.cos(ang), cy + (R - 30) * math.sin(ang)), (cx + (R + 30) * math.cos(ang), cy + (R + 30) * math.sin(ang)), (255, 255, 255), a * 0.9, 3)
+    done = t - c['n80'] > 1.7
+    if done: g.text(cx, cy + 6, '80–90%', 'plb', WHITE, a * ease_out((t - c['n80'] - 1.7) / 0.3), 'mm')
+    else: g.text(cx, cy + 6, f'{int(fill / 0.85 * 85)}%', 'plb', WHITE, a, 'mm')
+    g.text(cx, cy + 250, 'BOUNCES BACK INTO THE SKY', 'pl', (255, 235, 140), a * ease_out((t - c['n80'] - 0.3) / 0.5), 'ma')
+    # beams going down and bouncing up
+    ph = (t * 1.0) % 1.0
+    for k in range(4):
+        u = (ph + k / 4) % 1.0; bx = cx - 255 + k * 28
+        g.arrow((bx, cy - 235 + 70 * u), (bx + 30, cy - 175 + 70 * u), (255, 220, 90), a * 0.8 * (1 - 0.5 * u), 4, 12)
+
+def draw_loop(fr, g, t, t0, t1, a):
+    c = CUES['loop']; cx = (PX0 + PX1) // 2; cy = 470; ax, ay = 215, 130
+    nl = a * ease_out((t - t0) / 0.4)
+    g.text(cx, PY0 + 40, 'FEEDBACK LOOP', 'pl', ICE, a * ease_out((t - c['sci'] + 1.0) / 0.4), 'ma')
+    top = ease_out((t - c['mc']) / 0.8); bot = ease_out((t - c['ms']) / 0.8)
+    if top > 0: g.arc((cx, cy), (ax, ay), 195, 195 + 150 * top, CYAN, a, 6)
+    if bot > 0: g.arc((cx, cy), (ax, ay), 15, 15 + 150 * bot, CYAN, a, 6)
+    def tip(th, d):
+        r = math.radians(th); p = (cx + ax * math.cos(r), cy + ay * math.sin(r))
+        tg = (-ax * math.sin(r), ay * math.cos(r)); L = math.hypot(*tg); tg = (tg[0] / L, tg[1] / L)
+        return p, tg
+    for th, k in ((345, top), (165, bot)):
+        if k > 0.95:
+            p, tg = tip(th, 1); n_ = (-tg[1], tg[0])
+            g.poly([(p[0] + tg[0] * 20, p[1] + tg[1] * 20), (p[0] + n_[0] * 12, p[1] + n_[1] * 12), (p[0] - n_[0] * 12, p[1] - n_[1] * 12)], CYAN, a)
+    if bot > 0.95:
+        for i in range(2):
+            ang = math.radians(195 + 150 * ((t * 0.5 + i * 0.5) % 1.0)); g.circ((cx + ax * math.cos(ang), cy + ay * math.sin(ang)), 8, WHITE, a * 0.9)
+            ang = math.radians(15 + 150 * ((t * 0.5 + i * 0.5) % 1.0)); g.circ((cx + ax * math.cos(ang), cy + ay * math.sin(ang)), 8, WHITE, a * 0.9)
+    # nodes
+    g.rrect(cx - ax - 110, cy - 46, cx - ax + 110, cy + 46, 24, (240, 248, 255), nl)
+    g.text(cx - ax, cy, 'MORE SNOW', 'pl', (20, 40, 70), nl, 'mm')
+    na = a * ease_out((t - c['mc']) / 0.5)
+    g.rrect(cx + ax - 110, cy - 46, cx + ax + 110, cy + 46, 24, (60, 130, 230), na)
+    g.text(cx + ax, cy, 'MORE COLD', 'pl', WHITE, na, 'mm')
+    if t >= c['sci']:
+        k = ease_out((t - c['sci']) / 0.5)
+        g.text(cx, cy + 250, 'ICE-ALBEDO FEEDBACK', 'plm', WHITE, a * k, 'mm')
+        g.line((cx - 300, cy + 292), (cx - 300 + 600 * k, cy + 292), CYAN, a, 4)
+    if t >= c['fin']:
+        g.text(cx, cy + 345, 'WINTER, FEEDING ITSELF', 'pl', ICE, a * ease_out((t - c['fin']) / 0.5), 'mm')
+
+def draw_tilt(fr, g, t, t0, t1, a):
+    c = CUES['tilt']; ecx, ecy = PX0 + 560, 560; R = 112
+    sunx = PX0 + 110
+    g.text((PX0 + PX1) // 2, PY0 + 40, 'WHY WE HAVE SEASONS', 'pl', ICE, a, 'ma')
+    g.circ((sunx, ecy), 56, (255, 205, 60), a)
+    for k in range(12):
+        an = k * math.pi / 6; g.line((sunx + 72 * math.cos(an), ecy + 72 * math.sin(an)), (sunx + 92 * math.cos(an), ecy + 92 * math.sin(an)), (255, 205, 60), a, 5)
+    for dy in (-80, -40, 0, 40, 80):
+        g.arrow((sunx + 105, ecy + dy), (ecx - R - 30, ecy + dy * 0.9), (255, 225, 120), a * 0.55, 3, 10)
+    # earth
+    g.circ((ecx, ecy), R, (45, 105, 215), a)
+    g.circ((ecx, ecy), R, (150, 205, 255), a, 4)
+    g.arc((ecx, ecy), (R - 6, R - 6), -90, 90, (12, 30, 70), a * 0.45, 12)   # night side
+    phi = 23.5 * ease_io((t - c['tilt']) / 1.4)
+    r = math.radians(phi)
+    up = (math.sin(r), -math.cos(r))
+    g.line((ecx - up[0] * (R + 50), ecy - up[1] * (R + 50)), (ecx + up[0] * (R + 70), ecy + up[1] * (R + 70)), WHITE, a, 6)
+    # vertical dashed reference
+    for k in range(8): g.line((ecx, ecy - R - 90 + k * 22), (ecx, ecy - R - 90 + k * 22 + 12), (255, 255, 255), a * 0.55, 3)
+    g.arc((ecx, ecy), (R + 82, R + 82), -90, -90 + phi, (255, 120, 90), a, 5)
+    lk = ease_out((t - c['deg']) / 0.5)
+    g.text(ecx - 150, ecy - R - 125, f'{23.5 * ease_io((t - c["tilt"]) / 1.4):0.1f}°', 'plb', (255, 150, 110), a * clamp(0.35 + lk), 'ma')
+    if t >= c['half']:
+        k = ease_out((t - c['half']) / 0.5)
+        g.rrect(ecx + 30, ecy - R - 150, ecx + 190, ecy - R - 108, 20, (60, 130, 230), a * k)
+        g.text(ecx + 110, ecy - R - 129, 'WINTER', 'pls', WHITE, a * k, 'mm')
+    # distance (crossed out)
+    if t >= c['dist'] - 0.2:
+        k = ease_out((t - c['dist'] + 0.2) / 0.4)
+        y = ecy + 235
+        g.line((sunx, y), (ecx, y), WHITE, a * k * 0.8, 4); g.arrow((ecx - 20, y), (ecx, y), WHITE, a * k * 0.8, 4, 12); g.arrow((sunx + 20, y), (sunx, y), WHITE, a * k * 0.8, 4, 12)
+        g.text((sunx + ecx) // 2, y - 46, 'DISTANCE', 'pl', WHITE, a * k, 'ma')
+        kx = ease_out((t - c['dist'] - 0.5) / 0.35)
+        mx = (sunx + ecx) // 2
+        g.line((mx - 120, y - 54 + 0), (mx - 120 + 240 * kx, y + 6), RED, a * kx, 8)
+        g.line((mx + 120, y - 54), (mx + 120 - 240 * kx, y + 6), RED, a * kx, 8)
+
+DRAW = {'shirts': draw_shirts, 'gauge': draw_gauge, 'loop': draw_loop, 'tilt': draw_tilt}
+
+def section_title(g, t):
+    for t0, txt in [(t_day1, 'DAY 1'), (t_day3, 'DAY 3')]:
         k = t - (t0 + 0.2)
         if 0 <= k < 1.7:
-            a = ease_out(k / 0.35) * (1 - min(1, max(0, (k - 1.3) / 0.4)))
-            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+            a = ease_out(k / 0.35) * (1 - clamp((k - 1.3) / 0.4))
             ox = int(-80 * (1 - ease_out(k / 0.5)))
-            d.text((140 + ox + 4, 430 + 4), txt, font=F['title'], fill=(0, 0, 0, int(160 * a)))
-            d.text((140 + ox, 430), txt, font=F['title'], fill=(255, 255, 255, int(255 * a)))
+            g.text(140 + ox, 430, txt, 'title', WHITE, a, 'la', True)
             ln = int(520 * ease_out(k / 0.6))
-            d.rectangle((140, 600, 140 + ln, 606), fill=CYAN + (int(255 * a),))
-            img_pil.alpha_composite(lay)
-
-def captions(img_pil, t):
-    for c in CAPS:
-        if c[0] <= t < c[1]:
-            txt = c[2]
-            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-            bb = d.textbbox((0, 0), txt, font=F['cap'])
-            tw = bb[2] - bb[0]
-            if tw > 1640:  # two lines
-                words = txt.split(); mid = len(words) // 2
-                ls = [' '.join(words[:mid]), ' '.join(words[mid:])]
-            else:
-                ls = [txt]
-            y = H - 150 - 62 * (len(ls) - 1)
-            for ln in ls:
-                b2 = d.textbbox((0, 0), ln, font=F['cap']); w2 = b2[2] - b2[0]
-                d.text(((W - w2) / 2, y), ln, font=F['cap'], fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
-                y += 62
-            img_pil.alpha_composite(lay)
-            # speaker chip
-            sp = c[3]; label = 'BO' if sp == 'BO' else 'PROFESSOR'; colr = (70, 140, 255) if sp == 'BO' else (60, 200, 120)
-            d2 = ImageDraw.Draw(img_pil, 'RGBA')
-            wch = d2.textbbox((0, 0), label, font=F['chip'])[2] + 70
-            x0, y0 = 60, H - 150 - 62 * (len(ls) - 1) - 74
-            d2.rounded_rectangle((x0, y0, x0 + wch, y0 + 52), 26, fill=(8, 14, 26, 215), outline=colr + (255,), width=3)
-            pulse = 0.5 + 0.5 * math.sin(t * 9)
-            d2.ellipse((x0 + 16, y0 + 17, x0 + 34, y0 + 35), fill=colr + (int(150 + 105 * pulse),))
-            d2.text((x0 + 46, y0 + 10), label, font=F['chip'], fill=(255, 255, 255, 255))
-            return
+            g.line((140, 603), (140 + ln, 603), CYAN, a, 6)
 
 def glitch_fx(fr, k):
-    """k seconds since H8 start"""
     out = fr.copy()
     if k < 0.45:
-        a = 1 - k / 0.45
-        s = int(26 * a)
+        a = 1 - k / 0.45; s = int(26 * a)
         out[:, :, 0] = np.roll(fr[:, :, 0], s, axis=1); out[:, :, 2] = np.roll(fr[:, :, 2], -s, axis=1)
         rng = np.random.RandomState(int(k * 30))
         for _ in range(7):
@@ -335,8 +479,8 @@ def put(snd, t, g=1.0):
     i = int(max(0, t) * SR); sfx[i:i + len(snd)] += snd[:len(sfx) - i] * g
 put(hit(), t_y5 - 0.05, 0.9); put(glitch_snd(), t_y5, 0.8)
 for sid in ('H7a', 'H7b'): put(whoosh(0.5), [s for s in SHOTS_T if s[0] == sid][0][1] - 0.12, 0.35)
-put(whoosh(0.9), t_day1 - 0.25, 0.5); put(blip(), t_day1 + 0.1, 0.8)
-put(whoosh(0.9), t_day3 - 0.25, 0.5); put(glitch_snd(), t_day3 + 0.1, 0.5)
+put(blip(), t_day1 + 0.1, 0.8)
+put(glitch_snd(), t_day3 + 0.1, 0.5)
 for j in range(3): put(tick(), t_day3 + 0.5 + j * 0.4, 0.8)
 put(hit(1.0), [s for s in SHOTS_T if s[0] == 'S3c'][0][1] - 0.04, 0.55)
 
@@ -372,14 +516,31 @@ def frame_at(t):
         a = (t - t0) / XF
         fr = cv2.addWeighted(pf, 1 - a, fr, a, 0)
     return fr, sid
-for n in range(NF):
-    t = n / FPS
+ONLY = os.environ.get('ONLY_T')  # for stills: comma list of times -> png
+times = [float(x) for x in ONLY.split(',')] if ONLY else None
+def render_frame(t):
     fr, sid = frame_at(t)
     if sid == 'H8': fr = glitch_fx(fr, t - t_y5)
     if t > TOTAL - 0.6: fr = (fr.astype(np.float32) * max(0, (TOTAL - t) / 0.6)).astype(np.uint8)
-    im = Image.fromarray(fr).convert('RGBA')
-    section_title(im, t); hud(im, t); captions(im, t)
-    pr_.stdin.write(np.asarray(im.convert('RGB')).tobytes())
+    fr = np.ascontiguousarray(fr)
+    g = Gfx()
+    for kind, p0, p1 in PANELS:
+        if p0 - 0.05 <= t < p1 + 0.5:
+            a = panel_alpha(t, p0, p1)
+            if a > 0.01:
+                glass(fr, PX0, PY0, PX1, PY1, a, r=34, dark=0.82)
+                g.rrect(PX0, PY0, PX1, PY1, 34, CYAN, a * 0.8, 2)
+                DRAW[kind](fr, g, t, p0, p1, a)
+    draw_hud(fr, g, t)
+    section_title(g, t)
+    return composite(fr, g.finish())
+if times:
+    for tt in times:
+        cv2.imwrite(f'still_{tt:.1f}.png', cv2.cvtColor(render_frame(tt), cv2.COLOR_RGB2BGR)); print('still', tt)
+    pr_.stdin.close(); pr_.kill(); sys.exit(0)
+for n in range(NF):
+    t = n / FPS
+    pr_.stdin.write(np.asarray(render_frame(t)).tobytes())
     if n % 300 == 0: print('frame', n, '/', NF, flush=True)
 pr_.stdin.close(); pr_.wait()
 print('done', OUT, 'duration', round(TOTAL, 1))
