@@ -478,7 +478,6 @@ sfx = np.zeros(int(TOTAL * SR) + SR * 2, dtype=np.float32)
 def put(snd, t, g=1.0):
     i = int(max(0, t) * SR); sfx[i:i + len(snd)] += snd[:len(sfx) - i] * g
 put(hit(), t_y5 - 0.05, 0.9); put(glitch_snd(), t_y5, 0.8)
-for sid in ('H7a', 'H7b'): put(whoosh(0.5), [s for s in SHOTS_T if s[0] == sid][0][1] - 0.12, 0.35)
 put(blip(), t_day1 + 0.1, 0.8)
 put(glitch_snd(), t_day3 + 0.1, 0.5)
 for j in range(3): put(tick(), t_day3 + 0.5 + j * 0.4, 0.8)
