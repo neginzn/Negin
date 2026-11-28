@@ -53,26 +53,52 @@ def load_wav(path):
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.float32).copy()
 
-place = {}   # key -> dict(start_global, trim_start, dur, wav)
+place = {}   # key -> dict(g0, ts, dur, seg, pieces)
 t = 0.0
 voice_len = 0
 clips = {}
+def gap_target(k, word):
+    """target pause (s) after a word: tight, natural speech rhythm (ElevenLabs leaves 0.5-1.2 s gaps)"""
+    end = word.strip()[-1:]
+    if end in '.?!': return 0.42 if k == 'hook_bo' else 0.30
+    if end in ',;:': return 0.20 if k == 'hook_bo' else 0.13
+    return 0.10
 for k in ORDER:
     wav = load_wav(VOICE + FILES[k][0])
     ws = WORDS[k]
     ts = max(0.0, ws[0][1] - 0.10); te = min(len(wav) / SR, ws[-1][2] + 0.20)
-    seg = wav[int(ts * SR):int(te * SR)].copy()
+    removed = []
+    for i in range(len(ws) - 1):
+        g0_, g1_ = ws[i][2], ws[i + 1][1]
+        tgt = gap_target(k, ws[i][0])
+        if g1_ - g0_ > tgt + 0.04:
+            removed.append((g0_ + tgt / 2, g1_ - tgt / 2))
+    pieces = []; cur = ts
+    for r0, r1 in removed:
+        pieces.append((cur, r0)); cur = r1
+    pieces.append((cur, te))
+    segs = []; new_start = 0.0; plist = []
+    fd = int(0.006 * SR)
+    for a_, b_ in pieces:
+        p = wav[int(a_ * SR):int(b_ * SR)].copy()
+        if len(p) > 2 * fd: p[:fd] *= np.linspace(0, 1, fd); p[-fd:] *= np.linspace(1, 0, fd)
+        plist.append((a_, b_, new_start)); new_start += len(p) / SR; segs.append(p)
+    seg = np.concatenate(segs)
     rms = np.sqrt(np.mean(seg ** 2)) + 1e-9
     seg *= 0.085 / rms
-    fade = int(0.008 * SR); seg[:fade] *= np.linspace(0, 1, fade); seg[-fade:] *= np.linspace(1, 0, fade)
     t += GAP_BEFORE[k]
-    place[k] = dict(g0=t, ts=ts, dur=len(seg) / SR, seg=seg)
+    place[k] = dict(g0=t, ts=ts, dur=len(seg) / SR, seg=seg, pieces=plist)
     t += len(seg) / SR
 END_VOICE = t
 TOTAL = END_VOICE + TAIL
 
 def gtime(k, orig):
-    p = place[k]; return p['g0'] + (orig - p['ts'])
+    p = place[k]
+    for a_, b_, ns in p['pieces']:
+        if orig <= b_ + 1e-6:
+            return p['g0'] + ns + max(0.0, orig - a_)
+    a_, b_, ns = p['pieces'][-1]
+    return p['g0'] + ns + (b_ - a_)
 
 def find(k, phrase, after=0):
     toks = [norm(x) for x in phrase.split()]
@@ -292,9 +318,9 @@ def shirt(g, cx, cy, s, fill, edge, al):
     g.poly(P, fill, al, True); g.poly(P, edge, al, False, 4)
 
 def draw_shirts(fr, g, t, t0, t1, a):
-    c = CUES['shirts']; cx = (PX0 + PX1) // 2; cy = 470
+    c = CUES['shirts']; cx = (PX0 + PX1) // 2; cy = 520
     g.text(cx, PY0 + 40, 'WHITE vs BLACK', 'pl', ICE, a, 'ma')
-    sunx, suny = cx, PY0 + 120
+    sunx, suny = cx, PY0 + 140
     g.circ((sunx, suny), 34, (255, 210, 60), a); [g.line((sunx + 44 * math.cos(k * math.pi / 4), suny + 44 * math.sin(k * math.pi / 4)), (sunx + 58 * math.cos(k * math.pi / 4), suny + 58 * math.sin(k * math.pi / 4)), (255, 210, 60), a, 4) for k in range(8)]
     # white shirt
     xw, xb = cx - 190, cx + 190
@@ -347,7 +373,7 @@ def draw_gauge(fr, g, t, t0, t1, a):
         g.arrow((bx, cy - 235 + 70 * u), (bx + 30, cy - 175 + 70 * u), (255, 220, 90), a * 0.8 * (1 - 0.5 * u), 4, 12)
 
 def draw_loop(fr, g, t, t0, t1, a):
-    c = CUES['loop']; cx = (PX0 + PX1) // 2; cy = 470; ax, ay = 215, 130
+    c = CUES['loop']; cx = (PX0 + PX1) // 2; cy = 470; ax, ay = 235, 135
     nl = a * ease_out((t - t0) / 0.4)
     g.text(cx, PY0 + 40, 'FEEDBACK LOOP', 'pl', ICE, a * ease_out((t - c['sci'] + 1.0) / 0.4), 'ma')
     top = ease_out((t - c['mc']) / 0.8); bot = ease_out((t - c['ms']) / 0.8)
@@ -366,10 +392,10 @@ def draw_loop(fr, g, t, t0, t1, a):
             ang = math.radians(195 + 150 * ((t * 0.5 + i * 0.5) % 1.0)); g.circ((cx + ax * math.cos(ang), cy + ay * math.sin(ang)), 8, WHITE, a * 0.9)
             ang = math.radians(15 + 150 * ((t * 0.5 + i * 0.5) % 1.0)); g.circ((cx + ax * math.cos(ang), cy + ay * math.sin(ang)), 8, WHITE, a * 0.9)
     # nodes
-    g.rrect(cx - ax - 110, cy - 46, cx - ax + 110, cy + 46, 24, (240, 248, 255), nl)
+    g.rrect(cx - ax - 130, cy - 46, cx - ax + 130, cy + 46, 24, (240, 248, 255), nl)
     g.text(cx - ax, cy, 'MORE SNOW', 'pl', (20, 40, 70), nl, 'mm')
     na = a * ease_out((t - c['mc']) / 0.5)
-    g.rrect(cx + ax - 110, cy - 46, cx + ax + 110, cy + 46, 24, (60, 130, 230), na)
+    g.rrect(cx + ax - 130, cy - 46, cx + ax + 130, cy + 46, 24, (60, 130, 230), na)
     g.text(cx + ax, cy, 'MORE COLD', 'pl', WHITE, na, 'mm')
     if t >= c['sci']:
         k = ease_out((t - c['sci']) / 0.5)
@@ -399,7 +425,7 @@ def draw_tilt(fr, g, t, t0, t1, a):
     for k in range(8): g.line((ecx, ecy - R - 90 + k * 22), (ecx, ecy - R - 90 + k * 22 + 12), (255, 255, 255), a * 0.55, 3)
     g.arc((ecx, ecy), (R + 82, R + 82), -90, -90 + phi, (255, 120, 90), a, 5)
     lk = ease_out((t - c['deg']) / 0.5)
-    g.text(ecx - 150, ecy - R - 125, f'{23.5 * ease_io((t - c["tilt"]) / 1.4):0.1f}°', 'plb', (255, 150, 110), a * clamp(0.35 + lk), 'ma')
+    g.text(ecx - 150, ecy - R - 125, f'{23.5 * ease_io((t - c["tilt"]) / 1.4):0.1f}°', 'plb', (255, 150, 110), a * ease_out((t - c['tilt']) / 0.4), 'ma')
     if t >= c['half']:
         k = ease_out((t - c['half']) / 0.5)
         g.rrect(ecx + 30, ecy - R - 150, ecx + 190, ecy - R - 108, 20, (60, 130, 230), a * k)
@@ -517,19 +543,42 @@ def frame_at(t):
     return fr, sid
 ONLY = os.environ.get('ONLY_T')  # for stills: comma list of times -> png
 times = [float(x) for x in ONLY.split(',')] if ONLY else None
+CX0, CY0, CX1, CY1 = 40, 290, 1150, 914        # picture card (science mode)
+PXN, PYN, PWN = 1190, 310, 690                   # science panel placement
+PHN = int(710 * PWN / 840)
+
 def render_frame(t):
     fr, sid = frame_at(t)
     if sid == 'H8': fr = glitch_fx(fr, t - t_y5)
     if t > TOTAL - 0.6: fr = (fr.astype(np.float32) * max(0, (TOTAL - t) / 0.6)).astype(np.uint8)
     fr = np.ascontiguousarray(fr)
     g = Gfx()
+    act = None
     for kind, p0, p1 in PANELS:
         if p0 - 0.05 <= t < p1 + 0.5:
             a = panel_alpha(t, p0, p1)
-            if a > 0.01:
-                glass(fr, PX0, PY0, PX1, PY1, a, r=34, dark=0.82)
-                g.rrect(PX0, PY0, PX1, PY1, 34, CYAN, a * 0.8, 2)
-                DRAW[kind](fr, g, t, p0, p1, a)
+            if a > 0.01: act = (kind, p0, p1, a)
+    if act:
+        kind, p0, p1, a = act; e = ease_io(a)
+        small = cv2.resize(fr, (480, 270), interpolation=cv2.INTER_AREA)
+        bg = cv2.resize(cv2.GaussianBlur(small, (0, 0), 6), (W, H), interpolation=cv2.INTER_LINEAR)
+        bg = (bg.astype(np.float32) * 0.30 + np.array([6, 12, 26], np.float32) * 0.70).astype(np.uint8)
+        base = cv2.addWeighted(fr, 1 - e, bg, e, 0)
+        x0 = int(CX0 * e); y0 = int(CY0 * e); x1 = int(W + (CX1 - W) * e); y1 = int(H + (CY1 - H) * e)
+        cw, ch = x1 - x0, y1 - y0
+        card = cv2.resize(fr, (cw, ch), interpolation=cv2.INTER_AREA)
+        m = rr_mask(cw, ch, max(2, int(24 * e)))
+        reg = base[y0:y1, x0:x1].astype(np.float32)
+        base[y0:y1, x0:x1] = (card.astype(np.float32) * m + reg * (1 - m)).astype(np.uint8)
+        fr = base
+        g.rrect(x0, y0, x1, y1, max(2, int(24 * e)), CYAN, e * 0.85, 2)
+        g.rrect(PXN, PYN, PXN + PWN, PYN + PHN, 30, CYAN, e * 0.6, 2)
+        g2 = Gfx()
+        DRAW[kind](fr, g2, t, p0, p1, a)
+        lay2 = np.ascontiguousarray(g2.finish()[PY0:PY1, PX0:PX1])
+        sp = cv2.resize(lay2, (PWN, PHN), interpolation=cv2.INTER_AREA)
+        reg = fr[PYN:PYN + PHN, PXN:PXN + PWN]
+        fr[PYN:PYN + PHN, PXN:PXN + PWN] = composite(np.ascontiguousarray(reg), sp)
     draw_hud(fr, g, t)
     section_title(g, t)
     return composite(fr, g.finish())
