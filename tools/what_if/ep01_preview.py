@@ -57,22 +57,31 @@ place = {}   # key -> dict(g0, ts, dur, seg, pieces)
 t = 0.0
 voice_len = 0
 clips = {}
-def gap_target(k, word):
-    """target pause (s) after a word: tight, natural speech rhythm (ElevenLabs leaves 0.5-1.2 s gaps)"""
-    end = word.strip()[-1:]
-    if end in '.?!': return 0.42 if k == 'hook_bo' else 0.30
-    if end in ',;:': return 0.20 if k == 'hook_bo' else 0.13
-    return 0.10
+LONG = float(os.environ.get('SIL_LONG', 0.55))    # only silences longer than this (true silence, by sound level) are touched
+KEEP = float(os.environ.get('SIL_KEEP', 0.30))    # a touched silence is shortened to this length
+HOOK_LONG = float(os.environ.get('SIL_HOOK_LONG', 0.80)); HOOK_KEEP = float(os.environ.get('SIL_HOOK_KEEP', 0.55))
+def find_silences(wav, ws, ts, te, thr_ratio=0.03):
+    fr = int(0.01 * SR); n = len(wav) // fr
+    e = np.array([np.sqrt(np.mean(wav[i * fr:(i + 1) * fr] ** 2)) for i in range(n)])
+    sp = np.sqrt(np.mean(wav[int(ws[0][1] * SR):int(ws[-1][2] * SR)] ** 2)) + 1e-9
+    sil = e < thr_ratio * sp
+    runs = []; i = 0
+    while i < n:
+        if sil[i]:
+            j = i
+            while j < n and sil[j]: j += 1
+            runs.append((i * 0.01, j * 0.01)); i = j
+        else: i += 1
+    return [(a_, b_) for a_, b_ in runs if a_ > ts + 0.05 and b_ < te - 0.05]
 for k in ORDER:
     wav = load_wav(VOICE + FILES[k][0])
     ws = WORDS[k]
     ts = max(0.0, ws[0][1] - 0.10); te = min(len(wav) / SR, ws[-1][2] + 0.20)
     removed = []
-    for i in range(len(ws) - 1):
-        g0_, g1_ = ws[i][2], ws[i + 1][1]
-        tgt = gap_target(k, ws[i][0])
-        if g1_ - g0_ > tgt + 0.04:
-            removed.append((g0_ + tgt / 2, g1_ - tgt / 2))
+    lg, kp = (HOOK_LONG, HOOK_KEEP) if k == 'hook_bo' else (LONG, KEEP)
+    for a_, b_ in find_silences(wav, ws, ts, te):
+        if b_ - a_ > lg:
+            removed.append((a_ + kp / 2, b_ - kp / 2))
     pieces = []; cur = ts
     for r0, r1 in removed:
         pieces.append((cur, r0)); cur = r1
