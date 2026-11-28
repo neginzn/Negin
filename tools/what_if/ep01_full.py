@@ -327,6 +327,16 @@ def glitch_snd():
     s = np.sign(np.sin(2 * np.pi * (300 + 900 * rng.rand(8)[np.minimum(7, (t * 20).astype(int))]) * t)) * 0.2
     return (s * np.exp(-t / 0.18)).astype(np.float32)
 # ---------------------------------------------------------------- audio build
+def audible_bounds(wav, ws, ratio=0.03):
+    fr = int(0.01 * SR); n = len(wav) // fr
+    e = np.array([np.sqrt(np.mean(wav[i * fr:(i + 1) * fr] ** 2)) for i in range(n)])
+    sp = np.sqrt(np.mean(wav[int(ws[0][1] * SR):int(ws[-1][2] * SR)] ** 2)) + 1e-9
+    idx = np.where(e > ratio * sp)[0]
+    last_w = int(ws[-1][2] / 0.01)
+    # last audible frame near/after the last recognised word (limited to 0.7 s after it)
+    tail = [i for i in idx if last_w - 20 <= i <= last_w + 70]
+    return (idx[0] * 0.01 if len(idx) else 0.0), ((max(tail) + 1) * 0.01 if tail else ws[-1][2])
+
 place = {}
 t = 0.0
 LONG = float(os.environ.get('SIL_LONG', 0.55)); KEEP = float(os.environ.get('SIL_KEEP', 0.30))
@@ -335,7 +345,8 @@ prev_key = None
 for k in ORDER:
     wav = load_wav(VOICE + FILES[k][0])
     ws = WORDS[k]
-    ts = max(0.0, ws[0][1] - 0.10); te = min(len(wav) / SR, ws[-1][2] + 0.20)
+    fa, la = audible_bounds(wav, ws)
+    ts = max(0.0, min(ws[0][1] - 0.10, fa - 0.06)); te = min(len(wav) / SR, max(ws[-1][2] + 0.20, la + 0.12))
     removed = []
     lg, kp = (HOOK_LONG, HOOK_KEEP) if k == 'hook_bo' else (LONG, KEEP)
     for a_, b_ in find_silences(wav, ws, ts, te):
@@ -413,7 +424,7 @@ SPEC = [  # id, voice key, phrase (None = file start), lead (s before), move (No
     ('D12', 'd1_prof2', None, 0, 'in'), ('D13', 'd1_prof2', 'so for winter', 0, 'panL'), ('D14', 'd1_bo3', None, 0, 'in'),
     # DAY 3
     ('S1', 'd3_bo', None, 0.55, 'in'), ('S2a', 'd3_bo', 'snow plows run', 0, 'panR'), ('S2b', 'd3_bo', 'and airports close', 0, 'in'),
-    ('S3a', 'd3_bo', 'and that matters', 0, 'in'), ('S3a#2', 'd3_bo', 'the rest is', 0, 'panL'), ('S3b', 'd3_bo', 'so when the', 0, 'in'),
+    ('T1', 'd3_bo', 'and that matters', 0, 'in'), ('S3a', 'd3_bo', 'most supermarkets keep', 0, 'in'), ('S3a#2', 'd3_bo', 'the rest is', 0, 'panL'), ('S3b', 'd3_bo', 'so when the', 0, 'in'),
     ('S3c', 'd3_bo', 'not in a', 0, 'fast'),
     # WEEK 1
     ('W1', 'w1_bo1', None, 0.5, 'in'), ('W2a', 'w1_bo1', 'ponds rivers', 0, None), ('W2b', 'w1_bo1', 'even the water', 0, None),
@@ -464,12 +475,12 @@ SPEC = [  # id, voice key, phrase (None = file start), lead (s before), move (No
     ('R3', 'y1000_bo1', 'wait professor how', 0, 'in'), ('G4', 'y1000_bo2', None, 0, 'panR'), ('G5', 'y1000_bo2', 'maybe our descendants', 0, 'in'),
     ('G6', 'y1000_bo2', 'a different planet', 0, 'out'),
     # HOW COULD IT HAPPEN
-    ('D13#2', 'hc_bo1', None, 0.5, 'in'), ('N5', 'hc_prof1', None, 0, 'in'), ('X1', 'hc_prof1', 'a huge volcano', 0, 'in'),
+    ('K1', 'hc_bo1', None, 0.5, 'in'), ('N5', 'hc_prof1', None, 0, 'in'), ('X1', 'hc_prof1', 'a huge volcano', 0, 'in'),
     ('X2', 'hc_prof1', 'or a giant', 0, 'in'), ('N5#2', 'hc_prof1', 'the dust blocks', 0, 'panR'), ('N5#3', 'hc_prof1', 'but the dust', 0, 'out'),
-    ('G2#2', 'hc_bo2', None, 0, 'in'), ('F2#2', 'hc_prof3', None, 0, 'in'), ('X3', 'hc_prof3', 'a dimmer sun', 0, 'in'),
-    ('E1#2', 'hc_bo3', None, 0, 'in'), ('B14#2', 'hc_bo3', 'but the question', 0, 'in'),
+    ('K2', 'hc_bo2', None, 0, 'in'), ('K3', 'hc_prof3', None, 0, 'in'), ('X3', 'hc_prof3', 'a dimmer sun', 0, 'in'),
+    ('K4', 'hc_bo3', None, 0, 'in'), ('K5', 'hc_bo3', 'but the question', 0, 'in'),
     # OUTRO
-    ('Z2', 'outro_bo', None, 0.3, 'in'), ('Z3', 'outro_bo', 'would you move', 0, 'in'),
+    ('O1', 'outro_bo', None, 0.3, 'in'), ('Z2', 'outro_bo', 'we would survive', 0, 'in'), ('Z3', 'outro_bo', 'would you move', 0, 'in'),
 ]
 AUTO = itertools.cycle(['in', 'panR', 'out', 'in', 'panL'])
 SHOTS_T = []
@@ -564,8 +575,9 @@ def draw_hud(fr, g, t):
 def section_title(g, t):
     for t0, txt, f in TITLES:
         k = t - t0
-        if 0 <= k < 1.7:
-            a = ease_out(k / 0.35) * (1 - clamp((k - 1.3) / 0.4))
+        dur = 3.8 if f == 'plx' else 2.0
+        if 0 <= k < dur:
+            a = ease_out(k / 0.35) * (1 - clamp((k - (dur - 0.4)) / 0.4))
             ox = int(-80 * (1 - ease_out(k / 0.5)))
             g.text(140 + ox, 430, txt, f, WHITE, a, 'la', True)
             ln = int(520 * ease_out(k / 0.6)); g.line((140, 603 if f == 'title' else 560), (140 + ln, 603 if f == 'title' else 560), CYAN, a, 6)
@@ -600,9 +612,12 @@ CUES = {
     'loop': dict(mc=T(p1, 'means more cold'), ms=T(p1, 'and more cold'), sci=T(p1, 'scientists call it'), fin=T(p1, 'winter feeding')),
     'tilt': dict(tilt=T(p2, 'earth is tilted'), half=T(p2, 'when your half'), deg=T(p2, 'the tilt is'), dist=T(p2, 'distance has nothing')),
 }
+OVERLAY_KINDS = ('fridge', 'fridge2', 'tambora')
+OVERLAYS = []
 for kind, (key, d) in CUE_DEF.items():
     CUES[kind] = {n: T(key, ph) for n, ph in d.items()}
-    PANELS.append((kind, place[key]['g0'] - 0.05, END(key) + 0.3))
+    if kind in OVERLAY_KINDS: OVERLAYS.append((kind, place[key]['g0'] - 0.05, END(key) + 0.3))
+    else: PANELS.append((kind, place[key]['g0'] - 0.05, END(key) + 0.3))
 PANELS.sort(key=lambda p: p[1])
 
 def kk(t, c, d=0.5): return ease_out((t - c) / d)
@@ -875,26 +890,81 @@ def draw_orbit(fr, g, t, t0, t1, a):
     if t >= c['fact']:
         k = kk(t, c['fact'], 0.5); g.arrow((CX + 250, CY - 100), (CX + 250, CY - 190 - 10 * math.sin(t * 4)), GOLD, a * k, 7, 20); g.text(CX + 250, CY - 215, 'SLOWLY BRIGHTER', 'pls', GOLD, a * k, 'mm')
 
+# ---------------------------------------------------------------- on-picture overlays (Month 3) and one-time Professor intro
+def pill(fr, g, x0, y0, x1, y1, a, rgb=CYAN):
+    if a <= 0.01: return
+    glass(fr, x0, y0, x1, y1, a, r=(y1 - y0) // 2, dark=0.70); g.rrect(x0, y0, x1, y1, (y1 - y0) // 2, rgb, a * 0.8, 2)
+def ov_months(fr, g, a, filled, label, lab_col, cell_col):
+    cell, gap, n = 36, 5, 12; w = n * cell + (n - 1) * gap; x0 = 1850 - w; y = 972
+    pill(fr, g, x0 - 28, y - 96, 1878, y + 52, a)
+    g.text(x0, y - 66, label, 'pls', lab_col, a, 'la')
+    for i in range(n):
+        f = clamp(filled - i); xx = x0 + i * (cell + gap)
+        g.rrect(xx, y, xx + cell, y + 34, 6, WHITE, a * 0.2)
+        if f > 0: g.rrect(xx, y, xx + cell * f, y + 34, 6, cell_col, a)
+def ov_fridge(fr, g, t, a):
+    c = CUES['fridge']; fill = 3.5 * ease_io((t - c['hold']) / 1.4) if t >= c['hold'] else 0.0
+    lab = 'THEN: NEXT HARVEST NEEDED' if t >= c['after'] else 'GRAIN STORAGE: A FEW MONTHS'
+    ov_months(fr, g, a, fill, lab, CYAN if t >= c['after'] else GOLD, GOLD)
+def ov_fridge2(fr, g, t, a):
+    c = CUES['fridge2']; left = max(0.0, 3.5 - 3.5 * ease_io((t - c['empty']) / 2.2))
+    lab = 'RACING THE CLOCK' if t >= c['clock'] else 'THE FRIDGE RUNS EMPTY'
+    ov_months(fr, g, a, left, lab, RED if t >= c['clock'] else GOLD, (255, 110, 80) if left < 1.2 else GOLD)
+def ov_tambora(fr, g, t, a):
+    c = CUES['tambora']
+    def ph(t0, t1): return ease_out((t - t0) / 0.4) * (1 - ease_out((t - (t1 - 0.3)) / 0.3)) * a if t0 <= t < t1 else 0.0
+    k = ph(c['y1816'], c['june'])
+    if k > 0.01: pill(fr, g, 1380, 60, 1860, 170, k); g.text(1430, 112, '1816', 'plb', WHITE, k, 'lm'); g.text(1640, 112, 'AFTER TAMBORA', 'pls', ICE, k, 'lm')
+    k = ph(c['june'], c['crops'])
+    if k > 0.01: pill(fr, g, 1290, 60, 1860, 150, k); g.text(1575, 105, 'SNOW IN JUNE · NEW ENGLAND', 'pls', WHITE, k, 'mm')
+    for i, (txt, x0, x1) in enumerate([('CROPS FAILED', 760, 1080), ('PRICES EXPLODED', 1100, 1480), ('FAMINE SPREAD', 1500, 1860)]):
+        k = ph(c['crops'] + i * 0.6, c['cool'])
+        if k > 0.01: pill(fr, g, x0, 60, x1, 140, k, (255, 110, 90)); g.text((x0 + x1) // 2, 100, txt, 'pls', WHITE, k, 'mm')
+    k = ph(c['cool'], END('m3_prof3') + 0.3)
+    if k > 0.01:
+        pill(fr, g, 120, 470, 860, 570, k, AMBER); g.text(490, 520, 'COOLED BY LESS THAN 1\u00b0C', 'pl', AMBER, k, 'mm')
+OV = {'fridge': ov_fridge, 'fridge2': ov_fridge2, 'tambora': ov_tambora}
+T_PROF_INTRO = T('d1_bo1', 'professor why does')
+def draw_prof_intro(fr, g, t):
+    k = t - T_PROF_INTRO
+    if not (0 <= k < 3.6): return
+    a = ease_out(k / 0.4) * (1 - ease_out((k - 3.2) / 0.4)); x = int(-60 * (1 - ease_out(k / 0.5)))
+    pill(fr, g, 60 + x, 930, 440 + x, 996, a, GREEN); g.circ((92 + x, 963), 9, GREEN, a); g.text(116 + x, 963, 'THE PROFESSOR', 'pl', WHITE, a, 'lm')
 DRAW = {'shirts': draw_shirts, 'gauge': draw_gauge, 'loop': draw_loop, 'tilt': draw_tilt, 'snow_body': draw_snow_body, 'co': draw_co,
         'fridge': draw_fridge, 'fridge2': draw_fridge2, 'tambora': draw_tambora, 'keep_food': draw_keep_food, 'geo': draw_geo,
         'lamps': draw_lamps, 'ground': draw_ground, 'coldair': draw_coldair, 'icechart': draw_icechart, 'sealevel': draw_sealevel,
         'dust': draw_dust, 'orbit': draw_orbit}
 # ---------------------------------------------------------------- SFX placement
+def thump(f=62, dur=0.4, g_=1.0):
+    n = int(dur * SR); tt = np.arange(n) / SR
+    fr_ = f * np.exp(-tt * 6) + 34
+    return (np.sin(2 * np.pi * np.cumsum(fr_) / SR) * np.exp(-tt / 0.11) * g_).astype(np.float32)
+def heartbeat():
+    out = np.zeros(int(1.0 * SR), np.float32); a_ = thump(62, 0.4, 1.0); b_ = thump(52, 0.4, 0.75)
+    out[:len(a_)] += a_; i = int(0.32 * SR); out[i:i + len(b_)] += b_
+    return out
+def wind(dur=3.4, seed=11):
+    n = int(dur * SR); rng = np.random.RandomState(seed); x = rng.randn(n).astype(np.float32)
+    k = 220; y = np.convolve(x, np.ones(k) / k, mode='same'); y = np.convolve(y, np.ones(k) / k, mode='same')
+    tt = np.arange(n) / SR; env = np.sin(np.pi * np.clip(tt / dur, 0, 1)) ** 2 * (0.75 + 0.25 * np.sin(2 * np.pi * 0.7 * tt))
+    y = y * env; y /= (np.abs(y).max() + 1e-9)
+    return (y * 0.5).astype(np.float32)
+
 sfx = np.zeros(int(TOTAL * SR) + SR * 3, dtype=np.float32)
 def put(snd, tt, g_=1.0):
     i = int(max(0, tt) * SR); sfx[i:i + len(snd)] += snd[:len(sfx) - i] * g_
-put(hit(), t_y5_hook - 0.05, 0.9); put(glitch_snd(), t_y5_hook, 0.8)
+put(heartbeat(), t_y5_hook - 0.05, 0.9); put(heartbeat(), t_y5_hook + 0.95, 0.7)
 for st, s in SEC_T:
     key = s[0]
     if key == 'd1': put(blip(), st + 0.65, 0.8)
     elif key == 'd3':
         put(glitch_snd(), st + 0.4, 0.5)
         for j in range(3): put(tick(), st + 0.95 + j * 0.4, 0.8)
-    elif key == 'y5': put(hit(), st + 0.5, 0.9); put(glitch_snd(), st + 0.5, 0.8)
+    elif key == 'y5': put(heartbeat(), st + 0.5, 0.9); put(heartbeat(), st + 1.45, 0.7)
     else: put(blip(), st + 0.65, 0.5)
 put(hit(1.0), [s for s in SHOTS_T if s[0] == 'S3c'][0][1] - 0.04, 0.55)
-put(hit(1.0), T_THATS5 - 1.1, 0.5)               # low thump as the silence begins
-put(glitch_snd(), T_THATS5, 0.6)
+put(heartbeat(), T_THATS5 - 1.1, 0.8)               # heartbeat as the silence begins
+put(wind(), T('d1_bo1', 'quiet streets') - 0.3, 0.22)   # quiet-street wind (user request)
 
 mix = np.zeros_like(sfx)
 for k in ORDER:
@@ -909,8 +979,10 @@ subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-
 # ---------------------------------------------------------------- images / camera
 from collections import OrderedDict
 _IMG = OrderedDict()
+FALLBACK = {'T1': 'A2', 'K1': 'D13', 'K2': 'G2', 'K3': 'F2', 'K4': 'E1', 'K5': 'B14', 'O1': 'Z2'}
 def img(sid):
     sid = sid.split('#')[0]
+    if not os.path.exists(SHOTS + sid + '.jpg'): sid = FALLBACK[sid]
     if sid not in _IMG:
         a = cv2.cvtColor(cv2.imread(SHOTS + sid + '.jpg'), cv2.COLOR_BGR2RGB)
         _IMG[sid] = cv2.resize(a, (2304, 1296), interpolation=cv2.INTER_AREA)
@@ -977,6 +1049,10 @@ def render_frame(t):
         g2 = Gfx(); DRAW[kind](fr, g2, t, p0, p1, a)
         lay2 = np.ascontiguousarray(g2.finish()[PY0:PY1, PX0:PX1]); sp = cv2.resize(lay2, (PWN, PHN), interpolation=cv2.INTER_AREA)
         reg = fr[PYN:PYN + PHN, PXN:PXN + PWN]; fr[PYN:PYN + PHN, PXN:PXN + PWN] = composite(np.ascontiguousarray(reg), sp)
+    for kind, p0, p1 in OVERLAYS:
+        if p0 <= t < p1:
+            a = ease_out((t - p0) / 0.4) * (1 - ease_out((t - (p1 - 0.3)) / 0.3)); OV[kind](fr, g, t, a)
+    draw_prof_intro(fr, g, t)
     draw_hud(fr, g, t); section_title(g, t)
     return composite(fr, g.finish())
 
