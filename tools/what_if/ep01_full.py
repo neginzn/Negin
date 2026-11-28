@@ -504,9 +504,10 @@ for sid, t0, mv, t1 in SHOTS_T:
     else: _split.append([sid, t0, mv, t1])
 SHOTS_T = _split
 # ---------------------------------------------------------------- HUD (sections) and titles
-SECS = [('d1', 'DAY 1', 15.0, 0, CYAN), ('d3', 'DAY 3', 14.8, 1, CYAN), ('w1', 'WEEK 1', 14.5, 2, CYAN), ('m1', 'MONTH 1', 14.0, 3, CYAN),
-        ('m3', 'MONTH 3', 13.0, 4, CYAN), ('y1', 'YEAR 1', 11.0, 5, CYAN), ('y5', 'YEAR 5', 10.5, 6, RED), ('y10', 'YEAR 10', 10.0, 7, AMBER),
-        ('y25', 'YEAR 25', 9.6, 8, AMBER), ('y50', 'YEAR 50', 9.3, 9, CYAN), ('y100', 'YEAR 100', 9.0, 10, CYAN), ('y1000', 'YEAR 1,000+', None, 11, CYAN)]
+# local air temperature in a snowy northern city (deg C), always below zero; falls through the episode, levels off after year 25
+SECS = [('d1', 'DAY 1', -2.0, 0, CYAN), ('d3', 'DAY 3', -6.0, 1, CYAN), ('w1', 'WEEK 1', -11.0, 2, CYAN), ('m1', 'MONTH 1', -17.0, 3, CYAN),
+        ('m3', 'MONTH 3', -24.0, 4, CYAN), ('y1', 'YEAR 1', -28.0, 5, CYAN), ('y5', 'YEAR 5', -31.0, 6, RED), ('y10', 'YEAR 10', -33.0, 7, AMBER),
+        ('y25', 'YEAR 25', -35.0, 8, AMBER), ('y50', 'YEAR 50', -37.0, 9, CYAN), ('y100', 'YEAR 100', -40.0, 10, CYAN), ('y1000', 'YEAR 1,000+', None, 11, CYAN)]
 def first_key(sec): return next(v[0] for v in VOICES if v[3] == sec)
 SEC_T = [(first_key(s[0]) and place[first_key(s[0])]['g0'] - 0.55, s) for s in SECS]
 T_HC = place['hc_bo1']['g0'] - 0.5
@@ -523,7 +524,7 @@ def lerp(a, b, k): return a + (b - a) * k
 def hud_state(t):
     if t_y5_hook - 0.02 <= t < t_h9 - 0.05:
         on = int((t - t_y5_hook) * 14) % 5 != 3 or (t - t_y5_hook) > 1.0
-        return ('YEAR 5', 10.5, RED, 1.0, 6.0, 0, True) if on else None
+        return ('YEAR 5', -31.0, RED, 1.0, 6.0, 0, True) if on else None
     if t < SEC_T[0][0] or t >= T_HC: return None
     cur = max(i for i, (ts_, s) in enumerate(SEC_T) if t >= ts_)
     ts_, s = SEC_T[cur]
@@ -552,15 +553,15 @@ def draw_hud(fr, g, t):
     g.rrect(x + 22, y + 18, x + 22 + 60, y + 24, 3, col, 1.0)
     tx_, ty_ = x + 46, y + 38
     g.rrect(tx_ - 9, ty_, tx_ + 9, ty_ + 96, 9, WHITE, 0.25)
-    frac = clamp(((tv if tv is not None else 8.0) - 8) / 8.0)
+    frac = clamp(((tv if tv is not None else -50.0) + 50.0) / 50.0)
     top = ty_ + 96 - int(88 * frac)
     g.rrect(tx_ - 5, top, tx_ + 5, ty_ + 96, 5, col, 1.0)
     g.circ((tx_, ty_ + 108), 16, WHITE, 0.25); g.circ((tx_, ty_ + 108), 12, col, 1.0)
     g.text(x + 100, y + 30, 'TIME', 'lab', (150, 190, 215), 1.0)
     g.text(x + 100, y + (54 if len(lab) < 7 else 66), lab, 'hud' if len(lab) < 7 else ('hudm' if len(lab) < 10 else 'hudn'), WHITE, 1.0)
-    g.text(x + 360, y + 30, 'AVG TEMP', 'lab', (150, 190, 215), 1.0)
+    g.text(x + 360, y + 30, 'TEMPERATURE', 'lab', (150, 190, 215), 1.0)
     if show:
-        g.text(x + 360, y + 54, f'{tv:4.1f}', 'hud', WHITE, 1.0); g.text(x + 360 + 128, y + 76, '°C', 'hudu', col, 1.0)
+        ts_ = f'{tv:.0f}'.replace('-', '\u2212'); g.text(x + 360, y + 54, ts_, 'hud', WHITE, 1.0); g.text(x + 360 + F['hud'].getlength(ts_) + 6, y + 76, '°C', 'hudu', col, 1.0)
     else:
         g.text(x + 360, y + 62, 'ICE AGE', 'hudm', WHITE, 1.0)
     n = len(SECS); bx0, bx1, by = x + 100, x + pw - 30, y + 140
@@ -943,6 +944,12 @@ def heartbeat():
     out = np.zeros(int(1.0 * SR), np.float32); a_ = thump(62, 0.4, 1.0); b_ = thump(52, 0.4, 0.75)
     out[:len(a_)] += a_; i = int(0.32 * SR); out[i:i + len(b_)] += b_
     return out
+def stinger():
+    n = int(1.4 * SR); tt = np.arange(n) / SR
+    low = np.sin(2 * np.pi * np.cumsum(90 * np.exp(-tt * 9) + 45) / SR) * np.exp(-tt / 0.28)
+    ping = (np.sin(2 * np.pi * 1320 * tt) * 0.5 + np.sin(2 * np.pi * 1980 * tt) * 0.25) * np.exp(-tt / 0.16)
+    click = np.random.RandomState(8).randn(n) * np.exp(-tt / 0.006) * 0.35
+    return (low * 0.9 + ping * 0.45 + click).astype(np.float32)
 def wind(dur=3.4, seed=11):
     n = int(dur * SR); rng = np.random.RandomState(seed); x = rng.randn(n).astype(np.float32)
     k = 220; y = np.convolve(x, np.ones(k) / k, mode='same'); y = np.convolve(y, np.ones(k) / k, mode='same')
@@ -963,7 +970,8 @@ for st, s in SEC_T:
     elif key == 'y5': put(heartbeat(), st + 0.5, 0.9); put(heartbeat(), st + 1.45, 0.7)
     else: put(blip(), st + 0.65, 0.5)
 put(hit(1.0), [s for s in SHOTS_T if s[0] == 'S3c'][0][1] - 0.04, 0.55)
-put(heartbeat(), T_THATS5 - 1.1, 0.8)               # heartbeat as the silence begins
+put(heartbeat(), T_THATS5 - 1.1, 0.8)
+put(stinger(), T('y1000_bo2', 'new land appears') - 0.02, 0.9)   # sudden pop on the new-land scene (user request)               # heartbeat as the silence begins
 put(wind(), T('d1_bo1', 'quiet streets') - 0.3, 0.22)   # quiet-street wind (user request)
 
 mix = np.zeros_like(sfx)
