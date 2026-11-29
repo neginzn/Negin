@@ -148,3 +148,8 @@ Last updated: 15 Nov 2026. Written so a brand-new Claude session can continue th
 Proposed order: EP02 Sun Died (Sun 2026-12-06) -> Electricity -> Humans Never Die -> Internet -> Sleep -> Money -> One Country.
 - UPDATE: AI topic STAYS in the slate ("What If AI Ran the Entire World?"). Proposed order: Sun Died (2026-12-06) -> AI -> Electricity -> Humans Never Die -> Internet -> Sleep -> Money -> Every Country One.
 - DECISION 2026-11-29: next video (EP02, Sun 2026-12-06) = "What If AI Ran the Entire World?" (AI FIRST, before Sun Died). New idea from Negin: a North Korea video ("what if North Koreans learned what's happening outside their country"). Advice given: possible but real-country/political => keep framing about information/access, no insulting, no leader mockery, only well-established facts; place after 2-3 safer episodes. Waiting for her "start" (script for AI ep).
+
+## MORE TOPICS from Negin (2026-11-29) + my verdicts
+Strong: Every Human Had a Clone; No Education; All Laws Disappeared; Nobody Had a Job (merge with "Money didn't exist"/"Nobody needed money"); Children Ruled the World (keep tone teen/adult so it isn't flagged made-for-kids).
+Medium: Everyone Wore the Same Clothes (thin science).
+Postpone/careful: All Men / All Women Disappeared (gender-sensitive, toxic comments; only with neutral science framing: population, reproduction, workforce).
