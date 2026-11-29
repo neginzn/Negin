@@ -146,3 +146,4 @@ Last updated: 15 Nov 2026. Written so a brand-new Claude session can continue th
 6. What If Money Didn't Exist?
 7. What If Every Country Became One? (no leaders/real names)
 Proposed order: EP02 Sun Died (Sun 2026-12-06) -> Electricity -> Humans Never Die -> Internet -> Sleep -> Money -> One Country.
+- UPDATE: AI topic STAYS in the slate ("What If AI Ran the Entire World?"). Proposed order: Sun Died (2026-12-06) -> AI -> Electricity -> Humans Never Die -> Internet -> Sleep -> Money -> Every Country One.
