@@ -136,3 +136,13 @@ Last updated: 15 Nov 2026. Written so a brand-new Claude session can continue th
 - Keep: >=35% dialogue, 2 sourced-style facts per section (she skips source-checking), simple everyday language, never name Einstein/real dictators, no "LEGO".
 - Next episode topic (decided leaning): "What If AI Ran the Entire World?" (Hour 1 -> Year 100 timeline, twist: the real problem = who sets the goal). Waiting for her "start". "One single person ruled the world" postponed (political/brand-safety risk).
 - Publishing cadence goal: Sunday = full video; Thursday = Short or lighter video (2 full videos/week preferred if workable; decide week by week). EP02 target Sunday 2026-12-06, ~100 shots (lighter workload for her).
+
+## EPISODE SLATE (Negin picked these 7 on 2026-11-29; AI topic not in her list - ask if she still wants it)
+1. What If the Sun Died? (vidIQ saw Sun-themed outliers 52x/217x/90x on tiny channels)
+2. What If the Internet Disappeared?
+3. What If Electricity Disappeared Tomorrow? (outlier ~617K views on a 10K-sub channel)
+4. What If Humans Never Needed Sleep?
+5. What If Humans Lived for 1,000 Years? (she means: what if people never die) (outlier ~1M views, 19x)
+6. What If Money Didn't Exist?
+7. What If Every Country Became One? (no leaders/real names)
+Proposed order: EP02 Sun Died (Sun 2026-12-06) -> Electricity -> Humans Never Die -> Internet -> Sleep -> Money -> One Country.
