@@ -1499,6 +1499,9 @@ def render_range(args):
 
 if __name__ == '__main__':
     print('TOTAL', round(TOTAL, 1), 's  shots', len(SHOTS_T), ' panels', len(PANELS), ' missing phrases:', MISSING)
+    if os.environ.get('CHAPTERS'):
+        for t_, s_ in SEC_T: print('CH', s_[1], round(t_ + 0.55, 1))
+        print('CH HOW COULD IT HAPPEN', round(place['hc_bo1']['g0'], 1)); print('CH OUTRO', round(place['outro_bo']['g0'], 1)); print('CH TOTAL', round(TOTAL, 1)); sys.exit(0)
     if os.environ.get('LISTEV'):
         for t0_, t1_, f_ in sorted(EV, key=lambda e: e[0]): print('EV', f_.__name__ if f_ else None, round(t0_, 1), round(t1_, 1))
         print('EV prof_intro', round(T_PROF_INTRO, 1), 'thought', round(T_TH0, 1), round(T_TH1, 1), 'HUD_OFF', [round(x, 1) for x in HUD_OFF])
