@@ -34,7 +34,6 @@ VOICES = [  # key, file, speaker, section
     ('m3_bo1', '14_month3_BO_a', 'BO', 'm3'), ('m3_prof1', '15_month3_PROF_a', 'PROF', 'm3'), ('m3_bo2', '16_month3_BO_b', 'BO', 'm3'),
     ('m3_prof2', '17_month3_PROF_b', 'PROF', 'm3'), ('m3_bo3', '18_month3_BO_c', 'BO', 'm3'), ('m3_prof3', '19_month3_PROF_c', 'PROF', 'm3'),
     ('m3_bo4', '20_month3_BO_d', 'BO', 'm3'),
-    ('sv_bo', '21_survive_BO', 'BO', 'sv'),
     ('y1_bo', '22_year1_BO', 'BO', 'y1'),
     ('y5_bo1', '23_year5_BO_a', 'BO', 'y5'), ('y5_prof1', '24_year5_PROF_a', 'PROF', 'y5'), ('y5_bo2', '25_year5_BO_b', 'BO', 'y5'),
     ('y10_bo1', '26_year10_BO_a', 'BO', 'y10'), ('y10_prof1', '27_year10_PROF_a', 'PROF', 'y10'), ('y10_bo2', '28_year10_BO_b', 'BO', 'y10'),
@@ -436,12 +435,9 @@ SPEC = [  # id, voice key, phrase (None = file start), lead (s before), move (No
     ('M4', 'm1_bo', 'birds that came', 0, None), ('M5', 'm1_bo', 'forests that should', 0, None), ('M6', 'm1_bo', 'its the missing', 0, 'in'),
     # MONTH 3
     ('Y1', 'm3_bo1', None, 0.5, 'in'), ('Y2', 'm3_bo1', 'professor how much', 0, 'in'), ('N1', 'm3_prof1', None, 0, 'in'),
-    ('Y2#2', 'm3_bo2', None, 0, 'panR'), ('N1#2', 'm3_prof2', None, 0, 'in'), ('Y3', 'm3_bo3', None, 0, 'panR'),
+    ('M3a', 'm3_bo2', None, 0, 'in'), ('M3b', 'm3_prof2', None, 0, 'in'), ('Y3', 'm3_bo3', None, 0, 'panR'),
     ('Y4', 'm3_bo3', 'this isnt pure', 0, 'in'), ('Y5', 'm3_prof3', None, 0, 'in'), ('Y6', 'm3_prof3', 'snow in june', 0, 'panR'),
     ('Y7', 'm3_prof3', 'crops failed', 0, 'in'), ('Y8', 'm3_prof3', 'and the planet', 0, 'in'), ('Y9', 'm3_bo4', None, 0, 'in'),
-    # SURVIVE
-    ('V1', 'sv_bo', None, 0.5, 'in'), ('V2', 'sv_bo', 'first heat', 0, None), ('V3', 'sv_bo', 'second layers', 0, None),
-    ('V4', 'sv_bo', 'third water', 0, None), ('V5', 'sv_bo', 'and fourth the', 0, None), ('V6', 'sv_bo', 'communities that share', 0, 'out'),
     # YEAR 1
     ('A1', 'y1_bo', None, 0.5, 'in'), ('A2', 'y1_bo', 'cities in the', 0, None), ('A3', 'y1_bo', 'some of the', 0, None),
     ('A4', 'y1_bo', 'when their farms', 0, None), ('A5', 'y1_bo', 'the tropics would', 0, None), ('A6', 'y1_bo', 'and thats where', 0, 'out'),
@@ -461,7 +457,7 @@ SPEC = [  # id, voice key, phrase (None = file start), lead (s before), move (No
     ('C10', 'y10_bo3', None, 0, 'in'),
     # YEAR 25
     ('Q1', 'y25_bo1', None, 0.5, 'in'), ('Q2', 'y25_bo1', 'for them snow', 0, None), ('Q3', 'y25_bo1', 'cities change shape', 0, None),
-    ('R1', 'y25_bo1', 'why do people', 0, 'in'), ('R1#2', 'y25_prof1', 'its like a', 0, 'panR'), ('A3#2', 'y25_bo2', None, 0, 'in'),
+    ('R1', 'y25_bo1', 'why do people', 0, 'in'), ('R1#2', 'y25_prof1', 'its like a', 0, 'panR'), ('M25', 'y25_bo2', None, 0, 'in'), ('NP', 'y25_bo2', 'countries that were rich', 0, 'in'),
     ('Q4', 'y25_bo2', 'countries near the', 0, None), ('Q5', 'y25_bo2', 'nothing is fair', 0, 'out'),
     # YEAR 50
     ('E1', 'y50_bo1', None, 0.5, 'in'), ('E2', 'y50_bo1', 'cold adapted animals', 0, None), ('E3', 'y50_bo1', 'but heres a', 0, None),
@@ -517,7 +513,7 @@ t_y5_sec = place['y5_bo1']['g0'] - 0.55
 T_THATS5 = gtime('y5_bo2', WORDS['y5_bo2'][next(i for i, w in enumerate(WORDS['y5_bo2']) if norm(w[0]) == 'thats' and norm(WORDS['y5_bo2'][i + 1][0]) == 'year')][1])
 TITLES = [(place[first_key(s)]['g0'] - 0.35, txt, f) for s, txt, f in [
     ('d1', 'DAY 1', 'title'), ('d3', 'DAY 3', 'title'), ('w1', 'WEEK 1', 'title'), ('m1', 'MONTH 1', 'title'), ('m3', 'MONTH 3', 'title'),
-    ('sv', 'IF YOU HAD TO SURVIVE', 'plx'), ('y1', 'YEAR 1', 'title'), ('y5', 'YEAR 5', 'title'), ('y10', 'YEAR 10', 'title'),
+    ('y1', 'YEAR 1', 'title'), ('y5', 'YEAR 5', 'title'), ('y10', 'YEAR 10', 'title'),
     ('y25', 'YEAR 25', 'title'), ('y50', 'YEAR 50', 'title'), ('y100', 'YEAR 100', 'title'), ('y1000', 'YEAR 1,000+', 'title'),
     ('hc', 'HOW COULD IT HAPPEN?', 'plx')]]
 def lerp(a, b, k): return a + (b - a) * k
@@ -547,6 +543,9 @@ def draw_hud(fr, g, t):
     st = hud_state(t)
     if not st: return
     lab, tv, col, slide, idx, gl, show = st
+    if HUD_OFF[0] <= t < HUD_OFF[1]: return
+    if HUD_OFF[1] <= t < HUD_OFF[1] + 0.6: slide *= ease_out((t - HUD_OFF[1]) / 0.5)
+    elif HUD_OFF[0] - 0.3 <= t < HUD_OFF[0]: slide *= 1 - ease_out((t - (HUD_OFF[0] - 0.3)) / 0.3)
     x = int(-680 + (48 + 680) * slide); y = 40; pw, ph = 640, 178
     glass(fr, x, y, x + pw, y + ph, 1.0 * clamp(slide * 2), r=24)
     g.rrect(x, y, x + pw, y + ph, 24, col, 0.9, 2)
@@ -613,9 +612,11 @@ CUES = {
     'loop': dict(mc=T(p1, 'means more cold'), ms=T(p1, 'and more cold'), sci=T(p1, 'scientists call it'), fin=T(p1, 'winter feeding')),
     'tilt': dict(tilt=T(p2, 'earth is tilted'), half=T(p2, 'when your half'), deg=T(p2, 'the tilt is'), dist=T(p2, 'distance has nothing')),
 }
-OVERLAY_KINDS = ('fridge', 'fridge2', 'tambora')
+OVERLAY_KINDS = ()
+NO_PANEL = {'fridge', 'fridge2', 'tambora', 'snow_body', 'co', 'dust', 'orbit'}
 OVERLAYS = []
 for kind, (key, d) in CUE_DEF.items():
+    if kind in NO_PANEL: continue
     CUES[kind] = {n: T(key, ph) for n, ph in d.items()}
     if kind in OVERLAY_KINDS: OVERLAYS.append((kind, place[key]['g0'] - 0.05, END(key) + 0.3))
     else: PANELS.append((kind, place[key]['g0'] - 0.05, END(key) + 0.3))
@@ -771,18 +772,21 @@ def draw_geo(fr, g, t, t0, t1, a):
 def draw_lamps(fr, g, t, t0, t1, a):
     c = CUES['lamps']
     g.text(CX, PY0 + 40, 'INDOOR FARM: NO SUNLIGHT', 'pl', ICE, a, 'ma')
-    g.rrect(CX - 330, CY - 190, CX + 330, CY + 190, 18, (30, 40, 60), a)
-    for r in range(3):
-        for i in range(9): tree(g, CX - 290 + i * 72, CY - 20 + r * 80 - 10, 0.55, (60, 190, 90), a)
-    kl = clamp((t - c['lamps']) / 1.2) * 9
-    for i in range(9):
-        on = i < kl; g.rrect(CX - 295 + i * 72, CY - 170, CX - 255 + i * 72, CY - 156, 5, (255, 120, 200) if on else (90, 90, 100), a)
-    sx = CX - 220; g.circ((sx, CY - 100), 0, WHITE, 0)
     if t >= c['sun']:
-        k = kk(t, c['sun'], 0.4); g.circ((CX + 250, CY - 100), 30, GOLD, a * k); cross(g, CX + 250, CY - 100, 40, a * kk(t, c['none'], 0.4), 9)
-    if t >= c['thousands']:
-        k = kk(t, c['thousands'], 0.4); fillw = int(260 * ease_io((t - c['thousands']) / 1.2))
-        g.text(CX, CY + 250, 'ENERGY USED', 'pls', ICE, a * k, 'mm'); g.rrect(CX - 130, CY + 275, CX + 130, CY + 293, 9, WHITE, a * 0.25 * k); g.rrect(CX - 130, CY + 275, CX - 130 + fillw, CY + 293, 9, (255, 120, 200), a * k)
+        k = kk(t, c['sun'], 0.4); sun_icon(g, CX + 260, PY0 + 118, 26, a * k, GOLD); xmark(g, CX + 260, PY0 + 118, 50, a * kk(t, c['none'], 0.4), RED, 9)
+    g.rrect(CX - 340, CY - 150, CX + 340, CY + 215, 18, (24, 34, 56), a)
+    lit = clamp((t - c['lamps']) / 2.2) * 14 if t >= c['lamps'] else 0.0
+    for r in range(2):
+        for i in range(7):
+            n = r * 7 + i; on = clamp(lit - n); x = CX - 270 + i * 90; y = CY - 105 + r * 170
+            if on > 0.05: g.poly([(x - 14, y + 28), (x + 14, y + 28), (x + 44, y + 92), (x - 44, y + 92)], (255, 150, 220), a * 0.12 * on)
+            bulb_icon(g, x, y, 17, a, on, (255, 170, 230)); tree(g, x, y + 80, 0.5, (60, 190, 90), a)
+    if t >= c['thousands'] - 0.4:
+        k = kk(t, c['thousands'] - 0.4, 0.5); cnt = int(12480 * ease_io((t - c['thousands']) / 1.6)) if t >= c['thousands'] else 0
+        g.text(CX - 10, CY + 262, f'{cnt:,} LAMPS', 'plm', (255, 170, 230), a * k, 'mm')
+        fillw = int(560 * ease_io((t - c['thousands']) / 1.6)); g.text(CX - 280, CY + 316, 'ENERGY', 'pls', ICE, a * k, 'lm'); g.rrect(CX - 180, CY + 304, CX + 300, CY + 326, 11, WHITE, a * 0.22 * k)
+        g.rrect(CX - 180, CY + 304, CX - 180 + int(480 * fillw / 560), CY + 326, 11, (255, 200, 80), a * k)
+        bx, by = CX + 330, CY + 316; g.poly([(bx - 6, by - 20), (bx + 12, by - 20), (bx + 2, by - 2), (bx + 14, by - 2), (bx - 10, by + 22), (bx - 2, by + 2), (bx - 12, by + 2)], (255, 220, 90), a * k)
 
 def draw_ground(fr, g, t, t0, t1, a):
     c = CUES['ground']
@@ -931,6 +935,393 @@ def draw_prof_intro(fr, g, t):
     if not (0 <= k < 3.6): return
     a = ease_out(k / 0.4) * (1 - ease_out((k - 3.2) / 0.4)); x = int(-60 * (1 - ease_out(k / 0.5)))
     pill(fr, g, 60 + x, 930, 440 + x, 996, a, GREEN); g.circ((92 + x, 963), 9, GREEN, a); g.text(116 + x, 963, 'THE PROFESSOR', 'pl', WHITE, a, 'lm')
+# ================================================================ NEW OVERLAY SYSTEM (feedback round 3)
+CLICKS = []
+def reg_click(t): CLICKS.append(t)
+for _n, _s in (('plt', 26), ('sm', 20), ('lbl', 24)): F[_n] = ImageFont.truetype(FB, _s)
+def tw(font, s): return F[font].getlength(s)
+def card(fr, g, x0, y0, x1, y1, a, rgb=CYAN, r=22, dark=0.74):
+    if a <= 0.01: return
+    glass(fr, x0, y0, x1, y1, a, r=r, dark=dark); g.rrect(x0, y0, x1, y1, r, rgb, a * 0.85, 2)
+def vis(t, t0, t1, d_in=0.35, d_out=0.35):
+    if t < t0 or t >= t1: return 0.0
+    return ease_out((t - t0) / d_in) * (1 - ease_out((t - (t1 - d_out)) / d_out))
+def pp(t, t0, d=0.3): return ease_out((t - t0) / d)
+def shot_state(t):
+    for sid, t0, mv, t1 in SHOTS_T:
+        if t0 <= t < t1: return sid, mv, (t - t0) / max(0.01, t1 - t0)
+    sid, t0, mv, t1 = SHOTS_T[-1]; return sid, mv, 1.0
+def shot_of(t): return shot_state(t)[0].split('#')[0]
+def anchor_xy(sid, mv, u, uu, vv):
+    z0, z1, cx0, cx1, cy0, cy1 = MOVES[mv]
+    e = ease_io(u) if mv in ('in', 'out', 'fast') else clamp(u)
+    z = z0 + (z1 - z0) * e; cx = cx0 + (cx1 - cx0) * e; cy = cy0 + (cy1 - cy0) * e
+    ch, cw = 1296 / z, 2304 / z; maxx, maxy = (2304 - cw) / 2, (1296 - ch) / 2
+    x0 = 1152 - cw / 2 + cx * maxx; y0 = 648 - ch / 2 + cy * maxy
+    return (uu * 2304 - x0) * W / cw, (vv * 1296 - y0) * H / ch
+# ---- icons
+def sun_icon(g, cx, cy, r, al, rgb=GOLD, rot=0.0):
+    g.circ((cx, cy), r, rgb, al)
+    for i in range(8):
+        a_ = rot + i * math.pi / 4
+        g.line((cx + (r + 5) * math.cos(a_), cy + (r + 5) * math.sin(a_)), (cx + (r * 1.65) * math.cos(a_), cy + (r * 1.65) * math.sin(a_)), rgb, al, max(2, int(r / 6)))
+def snowflake(g, cx, cy, r, al, rgb=ICE):
+    for i in range(3):
+        a_ = i * math.pi / 3; g.line((cx - r * math.cos(a_), cy - r * math.sin(a_)), (cx + r * math.cos(a_), cy + r * math.sin(a_)), rgb, al, max(2, int(r / 7)))
+def xmark(g, cx, cy, r, al, rgb=RED, th=7):
+    g.line((cx - r, cy - r), (cx + r, cy + r), rgb, al, th); g.line((cx + r, cy - r), (cx - r, cy + r), rgb, al, th)
+def sack_icon(g, cx, cy, s, al, rgb=(215, 175, 95)):
+    g.rrect(cx - 26 * s, cy - 14 * s, cx + 26 * s, cy + 34 * s, int(14 * s), rgb, al)
+    g.poly([(cx - 14 * s, cy - 14 * s), (cx - 20 * s, cy - 34 * s), (cx - 4 * s, cy - 22 * s), (cx + 4 * s, cy - 22 * s), (cx + 20 * s, cy - 34 * s), (cx + 14 * s, cy - 14 * s)], rgb, al)
+    g.line((cx - 15 * s, cy - 14 * s), (cx + 15 * s, cy - 14 * s), (120, 80, 40), al, max(2, int(3 * s)))
+def bulb_icon(g, cx, cy, r, al, on=1.0, rgb=(255, 225, 120)):
+    if on > 0.05:
+        g.circ((cx, cy), r * 1.9, rgb, al * 0.20 * on)
+        for i in range(8):
+            a_ = i * math.pi / 4 + math.pi / 8; g.line((cx + r * 1.3 * math.cos(a_), cy + r * 1.3 * math.sin(a_)), (cx + r * 1.8 * math.cos(a_), cy + r * 1.8 * math.sin(a_)), rgb, al * on, max(2, int(r / 6)))
+    g.circ((cx, cy), r, rgb if on > 0.5 else (110, 115, 130), al)
+    g.rrect(cx - r * 0.5, cy + r * 0.85, cx + r * 0.5, cy + r * 1.35, 3, (170, 175, 190), al)
+def pin_icon(g, cx, cy, s, al, rgb=RED):
+    g.poly([(cx - 10 * s, cy), (cx + 10 * s, cy), (cx, cy + 26 * s)], rgb, al); g.circ((cx, cy - 4 * s), 12 * s, rgb, al); g.circ((cx, cy - 4 * s), 5 * s, WHITE, al)
+def cal_icon(g, x, y, w, h, al, month='JUN', day='15'):
+    g.rrect(x, y, x + w, y + h, 12, (245, 248, 252), al); g.rrect(x, y, x + w, y + h * 0.30, 12, (220, 60, 55), al)
+    g.rrect(x, y + h * 0.16, x + w, y + h * 0.30, 0, (220, 60, 55), al)
+    g.text(x + w / 2, y + h * 0.15, month, 'plt', WHITE, al, 'mm'); g.text(x + w / 2, y + h * 0.66, day, 'plb', (30, 40, 70), al, 'mm')
+def volcano_icon(g, cx, cy, s, al, t=0.0):
+    g.poly([(cx - 52 * s, cy + 30 * s), (cx - 12 * s, cy - 24 * s), (cx + 12 * s, cy - 24 * s), (cx + 52 * s, cy + 30 * s)], (110, 95, 90), al)
+    g.poly([(cx - 12 * s, cy - 24 * s), (cx - 3 * s, cy + 8 * s), (cx + 3 * s, cy - 2 * s), (cx + 12 * s, cy - 24 * s)], (255, 120, 50), al)
+    for i in range(3):
+        u = (t * 0.8 + i / 3) % 1.0; g.circ((cx + 8 * s * math.sin(i * 2 + t * 2), cy - 30 * s - 46 * s * u), (10 + 14 * u) * s, (150, 150, 160), al * (1 - u) * 0.9)
+def wheat_icon(g, cx, cy, s, al, rgb=GOLD):
+    g.line((cx, cy + 34 * s), (cx, cy - 26 * s), rgb, al, max(2, int(3 * s)))
+    for i in range(4):
+        yy = cy - 22 * s + i * 14 * s; g.circ((cx - 9 * s, yy), 6 * s, rgb, al); g.circ((cx + 9 * s, yy + 5 * s), 6 * s, rgb, al)
+    g.circ((cx, cy - 32 * s), 6 * s, rgb, al)
+def bars_icon(g, cx, cy, s, al, rgb=RED, up=1.0):
+    for i in range(4):
+        h = (14 + 16 * i) * s * (0.4 + 0.6 * up); g.rrect(cx - 40 * s + i * 22 * s, cy + 30 * s - h, cx - 40 * s + i * 22 * s + 16 * s, cy + 30 * s, 3, rgb, al)
+def bowl_icon(g, cx, cy, s, al, rgb=(220, 220, 230)):
+    g.arc((cx, cy), (36 * s, 30 * s), 0, 180, rgb, al, max(3, int(6 * s))); g.line((cx - 36 * s, cy), (cx + 36 * s, cy), rgb, al, max(3, int(6 * s)))
+def thermo_icon(g, cx, cy, s, al, level, rgb=CYAN):
+    g.rrect(cx - 9 * s, cy - 60 * s, cx + 9 * s, cy + 40 * s, int(9 * s), WHITE, al * 0.3)
+    top = cy + 40 * s - (96 * s) * clamp(level); g.rrect(cx - 5 * s, top, cx + 5 * s, cy + 40 * s, int(5 * s), rgb, al)
+    g.circ((cx, cy + 52 * s), 17 * s, WHITE, al * 0.3); g.circ((cx, cy + 52 * s), 12 * s, rgb, al)
+def eye_icon(g, cx, cy, s, al, rgb=WHITE):
+    g.arc((cx, cy + 6 * s), (34 * s, 22 * s), 200, 340, rgb, al, max(3, int(5 * s))); g.arc((cx, cy - 6 * s), (34 * s, 22 * s), 20, 160, rgb, al, max(3, int(5 * s))); g.circ((cx, cy), 9 * s, rgb, al)
+def nose_icon(g, cx, cy, s, al, rgb=WHITE):
+    g.line((cx - 4 * s, cy - 26 * s), (cx + 6 * s, cy + 14 * s), rgb, al, max(3, int(5 * s))); g.arc((cx, cy + 16 * s), (18 * s, 12 * s), 0, 180, rgb, al, max(3, int(5 * s)))
+def clock_icon(g, cx, cy, r, al, ang, rgb=CYAN):
+    g.circ((cx, cy), r, WHITE, al, 5); g.line((cx, cy), (cx + r * 0.7 * math.sin(ang), cy - r * 0.7 * math.cos(ang)), rgb, al, 5); g.line((cx, cy), (cx + r * 0.45 * math.sin(ang / 12), cy - r * 0.45 * math.cos(ang / 12)), WHITE, al, 5)
+def pot_icon(g, cx, cy, s, al, t=0.0):
+    g.rrect(cx - 36 * s, cy - 8 * s, cx + 36 * s, cy + 30 * s, int(8 * s), (90, 95, 110), al); g.line((cx - 36 * s, cy - 2 * s), (cx - 52 * s, cy - 8 * s), (90, 95, 110), al, 5); g.line((cx + 36 * s, cy - 2 * s), (cx + 52 * s, cy - 8 * s), (90, 95, 110), al, 5)
+    for i in range(3):
+        u = (t * 0.9 + i / 3) % 1.0; g.line((cx - 16 * s + i * 16 * s + 4 * math.sin(t * 5 + i), cy - 14 * s - 40 * s * u), (cx - 16 * s + i * 16 * s - 4 * math.sin(t * 5 + i), cy - 30 * s - 40 * s * u), (210, 225, 240), al * (1 - u), 4)
+    g.poly([(cx - 8 * s, cy + 52 * s), (cx, cy + 34 * s), (cx + 8 * s, cy + 52 * s)], (255, 140, 40), al)
+def check_icon(g, cx, cy, s, al):
+    g.line((cx - 22 * s, cy), (cx - 6 * s, cy + 18 * s), GREEN, al, 8); g.line((cx - 6 * s, cy + 18 * s), (cx + 26 * s, cy - 20 * s), GREEN, al, 8)
+def warn_icon(g, cx, cy, s, al, rgb=AMBER):
+    g.poly([(cx, cy - 46 * s), (cx + 48 * s, cy + 38 * s), (cx - 48 * s, cy + 38 * s)], rgb, al)
+    g.poly([(cx, cy - 30 * s), (cx + 36 * s, cy + 32 * s), (cx - 36 * s, cy + 32 * s)], (30, 25, 20), al)
+    g.line((cx, cy - 14 * s), (cx, cy + 8 * s), rgb, al, max(4, int(7 * s))); g.circ((cx, cy + 22 * s), 4.5 * s, rgb, al)
+def months_strip(g, x, y, w, a, filled, tcol=GOLD, empty_q=0.0, drain_from=None, h=46, qfrom=99):
+    cw = w / 12
+    for i in range(12):
+        xx = x + i * cw; f = clamp(filled - i)
+        g.rrect(xx + 2, y, xx + cw - 2, y + h, 8, WHITE, a * 0.2)
+        if f > 0: g.rrect(xx + 2, y, xx + 2 + (cw - 4) * f, y + h, 8, tcol, a)
+        if i < qfrom: g.text(xx + cw / 2, y + h / 2, 'JFMAMJJASOND'[i], 'lbl', (20, 30, 50) if f > 0.5 else (200, 215, 235), a * (0.95 if f > 0.5 else 0.6), 'mm')
+    return cw
+# ---- time cues (None-safe)
+def TT(k, ph, fb=0.0):
+    r = find(k, ph)
+    if r is None: MISSING.append((k, ph)); return place[k]['g0'] + fb
+    return r[1]
+EV = []   # (t0, t1, fn(fr, g, t, a))
+def ev(t0, t1, fn): EV.append((t0, t1, fn))
+# ---------------- Day 1: Professor tag + thought cloud
+T_PROF_INTRO = TT('d1_bo1', 'professor why does')
+def draw_prof_intro(fr, g, t):
+    k = t - T_PROF_INTRO
+    if not (0 <= k < 3.8): return
+    a = ease_out(k / 0.4) * (1 - ease_out((k - 3.4) / 0.4)); sid, mv, u = shot_state(t)
+    hx, hy = anchor_xy(sid, mv, u, 0.575, 0.275)
+    tx, ty = hx, hy - 125; bw = 350
+    card(fr, g, tx - bw / 2, ty - 30, tx + bw / 2, ty + 30, a, GREEN, r=30)
+    g.circ((tx - bw / 2 + 28, ty), 8, GREEN, a); g.text(tx + 18, ty, 'THE PROFESSOR', 'pl', WHITE, a, 'mm')
+    g.arrow((tx, ty + 34), (hx, hy - 10 + 7 * math.sin(k * 7)), GREEN, a, 6, 22)
+reg_click(T_PROF_INTRO + 0.05)
+T_WT = TT('d1_bo3', 'what then'); T_TH0 = place['d1_bo3']['g0'] - 0.1; T_TH1 = END('d1_bo3') + 1.0
+def draw_thought(fr, g, t):
+    if not (T_TH0 <= t < T_TH1): return
+    a = vis(t, T_TH0, T_TH1, 0.4, 0.45); sid, mv, u = shot_state(t)
+    cx, cy = anchor_xy(sid, mv, u, 0.80, 0.215); hx, hy = anchor_xy(sid, mv, u, 0.615, 0.30)
+    for f, r in ((0.12, 9), (0.40, 15), (0.70, 23)):
+        px = hx + (cx - 150 - hx) * f; py = hy + (cy + 80 - hy) * f
+        g.circ((px, py), r + 3, CYAN, a * 0.9); g.circ((px, py), r, (245, 249, 255), a)
+    sc = 1.0 + 0.025 * math.sin(t * 3)
+    blobs = [(-175, 18, 62), (-100, -34, 78), (0, -52, 88), (105, -30, 78), (175, 20, 62), (60, 42, 74), (-70, 42, 70)]
+    for dx, dy, r in blobs: g.circ((cx + dx * sc, cy + dy * sc), (r + 4) * sc, CYAN, a * 0.9)
+    for dx, dy, r in blobs: g.circ((cx + dx * sc, cy + dy * sc), r * sc, (246, 250, 255), a)
+    n = int(clamp((t - T_WT) / 0.55) * 10) if t >= T_WT else 0
+    s = 'WHAT THEN?'[:n]
+    g.text(cx, cy + 2, s, 'plm', (30, 55, 105), a, 'mm')
+ev(T_TH0, T_TH1, None)  # handled by dedicated draw (kept for the clicks timeline)
+EV.pop()
+reg_click(T_WT)
+# ---------------- Week 1: eating snow (picture W3b) and carbon monoxide (W5b/W5a)
+ZS = (768, 32, 1498, 248)
+Tw0 = place['w1_prof1']['g0']; Tw_melt = TT('w1_prof1', 'melt it first'); Tw1 = END('w1_prof1') + 0.2
+def ev_snow(fr, g, t, a):
+    x0, y0, x1, y1 = ZS; card(fr, g, x0, y0, x1, y1, a, CYAN); cx = x0 + 150; cy = (y0 + y1) / 2
+    if t < Tw_melt:
+        lvl = 0.85 - 0.55 * ease_io((t - TT('w1_prof1', 'can cool')) / 1.4) if t >= TT('w1_prof1', 'can cool') else 0.85
+        g.circ((cx - 70, cy + 6), 34, (245, 250, 255), a); snowflake(g, cx - 70, cy + 6, 22, a, (120, 170, 220))
+        g.arrow((cx - 28, cy + 6), (cx + 12, cy + 6), WHITE, a, 5, 14); thermo_icon(g, cx + 60, cy - 8, 1.0, a, lvl)
+        g.text(x0 + 300, cy - 34, 'EATING SNOW', 'pl', ICE, a, 'lm'); g.text(x0 + 300, cy + 6, 'COOLS YOUR BODY DOWN', 'pls', WHITE, a, 'lm')
+        g.text(x0 + 300, cy + 44, 'BODY HEAT ↓', 'pls', CYAN, a * clamp(0.3 + lvl * 0 + (1 - lvl)), 'lm')
+    else:
+        k = pp(t, Tw_melt); pot_icon(g, cx - 10, cy - 8, 1.25, a * k, t); check_icon(g, cx + 80, cy - 26, 1.0, a * pp(t, Tw_melt + 0.5))
+        g.text(x0 + 300, cy - 24, 'MELT IT FIRST.', 'pl', GREEN, a * k, 'lm'); g.text(x0 + 300, cy + 22, 'THEN DRINK.', 'pl', WHITE, a * pp(t, TT('w1_prof1', 'then drink', 0.4)), 'lm')
+ev(Tw0 + 0.1, Tw1, ev_snow); reg_click(Tw0 + 0.2); reg_click(Tw_melt)
+ZC = (864, 43, 1536, 324)
+Tc0 = place['w1_prof2']['g0']; Tc_co = TT('w1_prof2', 'carbon monoxide'); Tc_kill = TT('w1_prof2', 'silent killers'); Tc_see = TT('w1_prof2', 'you cant see'); Tc_sm = TT('w1_prof2', 'you cant smell'); Tc1 = END('w1_prof2') + 0.5
+def ev_co(fr, g, t, a):
+    x0, y0, x1, y1 = ZC; y1 = y0 + (310 if t >= Tc_see else (195 if t >= Tc_kill else 125)); card(fr, g, x0, y0, x1, y1, a, AMBER)
+    k = pp(t, Tc_co - 0.3)
+    mx, my = x0 + 70, y0 + 66
+    g.line((mx + 30, my - 6), (mx + 78, my - 6), WHITE, a * k, 5); g.line((mx + 30, my + 6), (mx + 78, my + 6), WHITE, a * k, 5)
+    g.circ((mx, my), 30, (70, 75, 90), a * k); g.circ((mx + 108, my), 30, (230, 70, 60), a * k)
+    g.text(mx, my, 'C', 'pl', WHITE, a * k, 'mm'); g.text(mx + 108, my, 'O', 'pl', WHITE, a * k, 'mm')
+    g.text(x0 + 220, y0 + 50, 'CARBON MONOXIDE', 'pl', WHITE, a * k, 'lm'); g.text(x0 + 220, y0 + 86, 'FROM BURNING INDOORS', 'sm', ICE, a * k, 'lm')
+    ky = pp(t, Tc_kill)
+    if ky > 0.01: card(fr, g, x0 + 24, y0 + 126, x1 - 24, y0 + 176, a * ky, RED, r=25); g.text((x0 + x1) / 2, y0 + 151, 'ONE OF THE BIGGEST SILENT KILLERS', 'lbl', WHITE, a * ky, 'mm')
+    ks = pp(t, Tc_see); km = pp(t, Tc_sm)
+    if ks > 0.01: eye_icon(g, x0 + 130, y0 + 244, 1.1, a * ks); xmark(g, x0 + 130, y0 + 244, 36, a * ks); g.text(x0 + 130, y0 + 290, 'NO COLOR', 'lbl', WHITE, a * ks, 'mm')
+    if km > 0.01: nose_icon(g, x0 + 380, y0 + 238, 1.1, a * km); xmark(g, x0 + 380, y0 + 244, 36, a * km); g.text(x0 + 380, y0 + 290, 'NO SMELL', 'lbl', WHITE, a * km, 'mm')
+ev(Tc0 + 0.1, Tc1, ev_co); [reg_click(x) for x in (Tc_co - 0.3, Tc_kill, Tc_see, Tc_sm)]
+# ---------------- Month 1: warning on the half-and-half tree
+T_M6 = TT('m1_bo', 'its the missing'); T_M6E = END('m1_bo') + 0.2
+ZW = (1152, 54, 1862, 324)
+def ev_warn(fr, g, t, a):
+    x0, y0, x1, y1 = ZW; pul = 0.5 + 0.5 * math.sin((t - T_M6) * 5)
+    card(fr, g, x0, y0, x1, y1, a, AMBER, dark=0.78); g.rrect(x0 - 3, y0 - 3, x1 + 3, y1 + 3, 24, AMBER, a * 0.25 * pul, 6)
+    warn_icon(g, x0 + 110, y0 + 135, 1.9 + 0.06 * pul, a)
+    g.text(x0 + 235, y0 + 82, 'WARNING', 'pls', AMBER, a, 'lm'); g.text(x0 + 235, y0 + 136, 'HALF OF THE', 'pl', WHITE, a, 'lm'); g.text(x0 + 235, y0 + 178, 'CYCLE IS MISSING', 'pl', WHITE, a, 'lm')
+    g.text(x0 + 235, y0 + 226, 'SPRING NEVER ARRIVES', 'sm', ICE, a * pp(t, T_M6 + 1.0), 'lm')
+ev(T_M6, T_M6E, ev_warn); reg_click(T_M6)
+HUD_OFF = (T_M6 - 0.25, T_M6E + 0.2)
+# ---------------- Month 3
+def stripcard(fr, g, box, a, title, filled, drain=False, flag=False, q=False, clock=None, tcol=GOLD, qfrom=99):
+    x0, y0, x1, y1 = box; card(fr, g, x0, y0, x1, y1, a, tcol)
+    g.text(x0 + 26, y0 + 34, title, 'pls', tcol, a, 'lm')
+    cw = months_strip(g, x0 + 24, y0 + 74, x1 - x0 - 48, a, filled, tcol, qfrom=qfrom)
+    return cw
+ZM = (960, 40, 1870, 250)
+# frozen soil (Y1 start)
+Tm1s = TT('m3_bo1', 'seeds cant sprout'); Tm1e = TT('m3_bo1', 'professor how much') - 0.1
+ZSeed = (1344, 43, 1882, 300)
+def ev_seed(fr, g, t, a):
+    x0, y0, x1, y1 = ZSeed; card(fr, g, x0, y0, x1, y1, a, CYAN); cx = x0 + 90; cy = (y0 + y1) / 2
+    g.circ((cx, cy + 6), 28, (150, 100, 55), a); g.arc((cx, cy - 22), (26, 34), 200, 340, GREEN, a * pp(t, Tm1s + 0.8), 6)
+    snowflake(g, cx + 30, cy - 36, 26, a, ICE); xmark(g, cx, cy + 6, 44, a * pp(t, Tm1s + 0.5), RED, 8)
+    g.text(x0 + 170, cy - 26, 'SEEDS CAN’T', 'pl', WHITE, a, 'lm'); g.text(x0 + 170, cy + 14, 'SPROUT IN', 'pl', WHITE, a, 'lm'); g.text(x0 + 170, cy + 54, 'FROZEN SOIL', 'pl', CYAN, a, 'lm')
+ev(Tm1s - 0.2, Tm1e, ev_seed); reg_click(Tm1s - 0.2)
+# silo question
+Tq0 = TT('m3_bo1', 'professor how much'); Tq1 = END('m3_bo1') + 0.3
+ZQ = (40, 650, 760, 880)
+def ev_q(fr, g, t, a):
+    x0, y0, x1, y1 = ZQ; card(fr, g, x0, y0, x1, y1, a, GOLD); sack_icon(g, x0 + 100, y0 + 120, 2.0, a)
+    g.text(x0 + 200, y0 + 70, 'HOW MUCH FOOD', 'pl', WHITE, a, 'lm'); g.text(x0 + 200, y0 + 112, 'DOES THE WORLD', 'pl', WHITE, a, 'lm'); g.text(x0 + 200, y0 + 154, 'KEEP IN STORAGE?', 'pl', GOLD, a, 'lm')
+    g.text(x1 - 60, y0 + 170, '?', 'plx', GOLD, a * (0.6 + 0.4 * math.sin(t * 5)), 'mm')
+ev(Tq0, Tq1, ev_q); reg_click(Tq0)
+# fridge calendar (N1)
+Tf0 = place['m3_prof1']['g0']; Tf_giant = TT('m3_prof1', 'one giant fridge'); Tf_hold = TT('m3_prof1', 'it holds roughly'); Tf_after = TT('m3_prof1', 'after that we need'); Tf1 = END('m3_prof1') + 0.3
+def ev_store(fr, g, t, a):
+    x0, y0, x1, y1 = ZM; stripcard(fr, g, ZM, a, 'WORLD GRAIN STORAGE', 3.0 * ease_io((t - Tf_hold) / 1.2) if t >= Tf_hold else 0.0)
+    s = 0.9 + 0.3 * ease_io((t - Tf_giant) / 0.8)
+    g.rrect(x1 - 90, y0 + 62 - 50 * s, x1 - 90 + 40 * s, y0 + 62, 6, (225, 235, 245), a); g.line((x1 - 90, y0 + 62 - 26 * s), (x1 - 90 + 40 * s, y0 + 62 - 26 * s), (150, 170, 190), a, 3)
+    if t >= Tf_hold:
+        k = pp(t, Tf_hold + 1.0); g.text(x0 + 26, y1 - 30, 'ONLY A FEW MONTHS OF GRAIN', 'pls', GOLD, a * k, 'lm')
+    if t >= Tf_after:
+        k = pp(t, Tf_after); cwid = (x1 - x0 - 48) / 12; fx = x0 + 24 + 11 * cwid + cwid / 2
+        g.line((fx, y0 + 70), (fx, y0 + 52), GREEN, a * k, 4); g.poly([(fx, y0 + 52), (fx + 34, y0 + 60), (fx, y0 + 68)], GREEN, a * k)
+        g.arrow((x0 + 24 + 3 * cwid + 4, y0 + 148), (fx - 6, y0 + 148), CYAN, a * k * 0.9, 4, 12); g.text(fx, y1 - 30, 'NEXT HARVEST', 'pls', GREEN, a * k, 'rm' if False else 'mm')
+ev(Tf0 + 0.1, Tf1, ev_store); reg_click(Tf0 + 0.1); reg_click(Tf_hold); reg_click(Tf_after)
+# if the next harvest never comes (new shot M3a, zone like Y1 top-right)
+Th0 = place['m3_bo2']['g0']; Th1 = END('m3_bo2') + 0.3
+ZH = (1000, 40, 1870, 270)
+def ev_never(fr, g, t, a):
+    x0, y0, x1, y1 = ZH; stripcard(fr, g, ZH, a, 'NEXT HARVEST ARRIVES IN…', 3.0, tcol=GOLD, qfrom=3)
+    cw = (x1 - x0 - 48) / 12
+    for i in range(3, 12):
+        xx = x0 + 24 + i * cw; g.text(xx + cw / 2, y0 + 97, '?', 'pl', RED, a * (0.45 + 0.55 * (0.5 + 0.5 * math.sin(t * 6 - i))), 'mm')
+    g.text((x0 + x1) / 2, y1 - 40, 'NEVER?', 'plm', RED, a * pp(t, Th0 + 1.2), 'mm')
+ev(Th0, Th1, ev_never); reg_click(Th0)
+# the fridge runs empty
+Te0 = place['m3_prof2']['g0']; Te_e = TT('m3_prof2', 'then the fridge'); Te_c = TT('m3_prof2', 'thats the clock'); Te1 = END('m3_prof2') + 0.3
+ZE = (960, 40, 1870, 270)
+def ev_empty(fr, g, t, a):
+    x0, y0, x1, y1 = ZE; left = max(0.0, 3.0 - 3.0 * ease_io((t - Te_e - 0.3) / 2.2))
+    stripcard(fr, g, ZE, a, 'GRAIN LEFT', left, tcol=RED if left < 1.5 else GOLD)
+    g.text(x1 - 40, y0 + 34, f'{left:.1f} MONTHS', 'pls', RED if left < 1.5 else GOLD, a, 'rm')
+    if t >= Te_c:
+        k = pp(t, Te_c); clock_icon(g, x0 + 80, y1 - 52, 34, a * k, (t - Te_c) * 5.0, RED); g.text(x0 + 140, y1 - 52, 'THE CLOCK EVERYONE IS RACING', 'lbl', WHITE, a * k, 'lm')
+ev(Te0, Te1, ev_empty); reg_click(Te0); reg_click(Te_c)
+# Tambora
+Tt = {k: TT('m3_prof3', p) for k, p in dict(y1816='in 1816', volc='tambora volcano', summer='summer nearly', eu='across europe', na='north america', june='snow in june', ne='new england', crops='crops failed', price='food prices', fam='famine spread', cool='and the planet', less='less than one').items()}
+Tt1 = END('m3_prof3') + 0.3
+ZT = (1190, 32, 1882, 215)
+def ev_tam_a(fr, g, t, a):
+    x0, y0, x1, y1 = ZT; card(fr, g, x0, y0, x1, y1, a, (255, 130, 70)); volcano_icon(g, x0 + 80, y0 + 100, 1.2, a, t)
+    g.text(x0 + 170, y0 + 74, '1816', 'plb', WHITE, a, 'lm'); g.text(x0 + 360, y0 + 62, 'TAMBORA', 'pl', (255, 150, 90), a * pp(t, Tt['volc']), 'lm'); g.text(x0 + 360, y0 + 100, 'ERUPTS', 'pl', WHITE, a * pp(t, Tt['volc'] + 0.2), 'lm')
+ev(Tt['y1816'] - 0.1, Tt['summer'] - 0.1, ev_tam_a); reg_click(Tt['y1816']); reg_click(Tt['volc'])
+def ev_tam_b(fr, g, t, a):
+    x0, y0, x1, y1 = ZT; card(fr, g, x0, y0, x1, y1, a, GOLD); sun_icon(g, x0 + 70, y0 + 66, 26, a, GOLD); xmark(g, x0 + 70, y0 + 66, 40, a, RED, 7)
+    g.text(x0 + 140, y0 + 50, 'SUMMER NEARLY', 'pl', WHITE, a, 'lm'); g.text(x0 + 140, y0 + 88, 'DISAPPEARED', 'pl', GOLD, a, 'lm')
+    for i, (txt, key) in enumerate((('EUROPE', 'eu'), ('NORTH AMERICA', 'na'))):
+        k = pp(t, Tt[key]); xx0 = x0 + 30 + i * 220; card(fr, g, xx0, y0 + 126, xx0 + (190 if i == 0 else 270), y0 + 168, a * k, CYAN, r=21)
+        g.text(xx0 + (95 if i == 0 else 135), y0 + 147, txt, 'lbl', WHITE, a * k, 'mm')
+ev(Tt['summer'] - 0.1, Tt['june'] - 0.1, ev_tam_b); reg_click(Tt['summer']); reg_click(Tt['eu']); reg_click(Tt['na'])
+def ev_tam_c(fr, g, t, a):
+    x0, y0, x1, y1 = ZT; card(fr, g, x0, y0, x1, y1, a, ICE); cal_icon(g, x0 + 24, y0 + 22, 112, 128, a)
+    for i in range(7): g.circ((x0 + 36 + (i * 17) % 90 + 4 * math.sin(t * 3 + i), y0 + 70 + ((t * 70 + i * 23) % 70)), 4, (170, 200, 240), a * 0.9)
+    g.text(x0 + 165, y0 + 56, 'SNOW IN JUNE', 'pl', WHITE, a, 'lm')
+    k = pp(t, Tt['ne']); card(fr, g, x0 + 160, y0 + 100, x0 + 420, y0 + 150, a * k, RED, r=25); pin_icon(g, x0 + 190, y0 + 118, 0.9, a * k); g.text(x0 + 305, y0 + 126, 'NEW ENGLAND', 'lbl', WHITE, a * k, 'mm')
+ev(Tt['june'] - 0.1, Tt['crops'] - 0.1, ev_tam_c); reg_click(Tt['june']); reg_click(Tt['ne'])
+ZTc = (600, 835, 1880, 1040)
+def ev_tam_d(fr, g, t, a):
+    x0, y0, x1, y1 = ZTc; items = [('CROPS FAILED', 'crops'), ('PRICES EXPLODED', 'price'), ('FAMINE SPREADS', 'fam')]
+    for i, (txt, key) in enumerate(items):
+        k = pp(t, Tt[key]); xx0 = x0 + i * 440; ya = y0 + 14 * (1 - k)
+        card(fr, g, xx0, ya, xx0 + 400, ya + 200, a * k, (255, 110, 90)); cx, cy = xx0 + 200, ya + 78
+        if i == 0: wheat_icon(g, cx, cy, 1.3, a * k); xmark(g, cx, cy, 40, a * k)
+        elif i == 1: bars_icon(g, cx - 10, cy, 1.3, a * k, RED, ease_out((t - Tt[key]) / 1.0)); g.arrow((cx + 30, cy + 20), (cx + 74, cy - 40), RED, a * k, 6, 16)
+        else:
+            bowl_icon(g, cx, cy + 10, 1.4, a * k)
+            for r_ in (46, 70): g.arc((cx, cy + 10), (r_, r_ * 0.7), 0, 360, (255, 110, 90), a * k * (0.8 - 0.35 * ((t * 1.2) % 1.0)), 3)
+        g.text(cx, ya + 168, txt, 'plt', WHITE, a * k, 'mm')
+ev(Tt['crops'] - 0.1, Tt['cool'] - 0.1, ev_tam_d); [reg_click(Tt[k]) for k in ('crops', 'price', 'fam')]
+ZTh = (1440, 250, 1862, 830)
+def ev_tam_e(fr, g, t, a):
+    x0, y0, x1, y1 = ZTh; card(fr, g, x0, y0, x1, y1, a, CYAN); cx = x0 + 100
+    thermo_icon(g, cx, y0 + 270, 3.0, a, 0.60 - 0.12 * ease_io((t - Tt['cool']) / 1.5))
+    g.arrow((cx + 70, y0 + 110), (cx + 70, y0 + 232), CYAN, a, 7, 20)
+    g.text(x0 + 285, y0 + 190, '< 1°C', 'plb', WHITE, a * pp(t, Tt['less'] - 0.3), 'mm'); g.text(x0 + 285, y0 + 255, 'COLDER ON', 'pls', ICE, a * pp(t, Tt['cool']), 'mm'); g.text(x0 + 285, y0 + 288, 'AVERAGE', 'pls', ICE, a * pp(t, Tt['cool']), 'mm')
+ev(Tt['cool'] - 0.1, Tt1, ev_tam_e); reg_click(Tt['cool']); reg_click(Tt['less'])
+# ---------------- Year 5: country cards (Russia 2010, India 2022)
+Ty = {k: TT('y5_bo1', p) for k, p in dict(ru='russia banned', ru_y='2010', ind='india restricted', ind_y='in 2022', now='now imagine dozens').items()}
+def ev_cards(fr, g, t, a):
+    x0 = 1190; y0 = 32
+    for i, (nm, txt, yr, ck, yk) in enumerate((('RUSSIA', 'GRAIN EXPORT BAN', '2010', 'ru', 'ru_y'), ('INDIA', 'WHEAT EXPORTS RESTRICTED', '2022', 'ind', 'ind_y'))):
+        k = pp(t, Ty[ck]); 
+        if k <= 0.01: continue
+        ya = y0 + i * 98 + 12 * (1 - k); card(fr, g, x0, ya, x0 + 692, ya + 86, a * k, (255, 140, 80), r=20)
+        g.text(x0 + 26, ya + 43, nm, 'pl', WHITE, a * k, 'lm'); g.text(x0 + 232, ya + 30, txt, 'sm', (255, 175, 120), a * k, 'lm')
+        ky = pp(t, Ty[yk]); g.text(x0 + 232, ya + 62, yr, 'plt', WHITE, a * ky, 'lm'); wheat_icon(g, x0 + 640, ya + 44, 0.8, a * k); xmark(g, x0 + 640, ya + 44, 26, a * k, RED, 5)
+ev(Ty['ru'] - 0.1, Ty['now'] + 0.6, ev_cards); [reg_click(Ty[k]) for k in ('ru', 'ru_y', 'ind', 'ind_y')]
+# ---------------- Year 50: share or fight
+T_SF = TT('y50_bo2', 'share or fight'); T_SQ = TT('y50_bo2', 'that same question'); T_SF1 = END('y50_bo2') + 0.5
+ZB = (960, 864, 1882, 1037)
+def ev_sf(fr, g, t, a):
+    x0, y0, x1, y1 = ZB; ks = pp(t, T_SF); kf = pp(t, T_SF + 0.55); ky = pp(t, T_SQ)
+    if ky > 0.01: card(fr, g, x0 + 250, y0 - 52, x0 + 670, y0 - 6, a * ky, CYAN, r=23); g.text(x0 + 460, y0 - 29, 'THE SAME QUESTION', 'lbl', WHITE, a * ky, 'mm')
+    if ks > 0.01:
+        yy = y0 + 20 + 14 * (1 - ks); card(fr, g, x0 + 20, yy, x0 + 400, yy + 120, a * ks, GREEN, r=30, dark=0.55)
+        g.text(x0 + 210, yy + 60, 'SHARE', 'plb', GREEN, a * ks, 'mm')
+    if kf > 0.01:
+        yy = y0 + 20 + 14 * (1 - kf); card(fr, g, x0 + 520, yy, x0 + 900, yy + 120, a * kf, RED, r=30, dark=0.55)
+        g.text(x0 + 710, yy + 60, 'FIGHT', 'plb', RED, a * kf, 'mm')
+    if ks > 0.01: g.text(x0 + 460, y0 + 80, 'OR', 'plt', WHITE, a * kf, 'mm')
+ev(T_SF - 0.3, T_SF1, ev_sf); reg_click(T_SF); reg_click(T_SF + 0.55); reg_click(T_SQ)
+# ---------------- Year 1000+: ice-age map
+Tm = {k: TT('y1000_bo2', p) for k, p in dict(ice='in the last ice age', uk='britain was connected', dry='by dry land', asia='asia was connected', ber='bering strait', walk='maybe our descendants').items()}
+MAPC = (1655, 258); MAPR = 150
+POLY_NA = [(-168, 66), (-162, 70), (-156, 71.5), (-141, 70), (-128, 70), (-115, 68), (-100, 68), (-95, 72), (-85, 70), (-82, 65), (-92, 58), (-95, 53), (-82, 52), (-79, 56), (-77, 62), (-70, 60), (-64, 60), (-60, 55), (-56, 52), (-60, 47), (-66, 44), (-70, 42), (-74, 39), (-76, 35), (-81, 31), (-80, 26), (-83, 29), (-90, 30), (-97, 28), (-97, 22), (-92, 18), (-88, 21), (-87, 16), (-83, 10), (-92, 15), (-100, 17), (-106, 23), (-110, 28), (-115, 31), (-118, 34), (-122, 37), (-124, 42), (-124, 48), (-130, 54), (-138, 59), (-148, 60), (-155, 57), (-163, 55), (-165, 60)]
+POLY_GR = [(-72, 78), (-60, 82), (-35, 83), (-20, 81), (-20, 72), (-30, 68), (-43, 60), (-50, 62), (-55, 67), (-60, 70)]
+POLY_EA = [(-9, 43), (-2, 47), (-4, 48), (2, 51), (5, 53), (9, 55), (8, 57), (11, 59), (7, 62), (15, 68), (20, 70), (30, 71), (41, 67), (44, 68), (55, 69), (68, 69), (72, 73), (80, 73), (95, 76), (105, 77), (113, 74), (125, 73), (140, 72), (160, 70), (170, 69), (180, 67), (170, 64), (163, 60), (155, 59), (143, 59), (139, 54), (135, 43), (129, 35), (122, 31), (120, 23), (120, 20), (60, 20), (20, 20), (-10, 20), (-17, 28), (-10, 36)]
+POLY_UK = [(-5, 50), (-3, 54), (-6, 56), (-5, 58.5), (-2, 57.5), (0, 53), (1.5, 52.5), (1, 51), (-3, 51)]
+def polar(lon, lat):
+    lat = max(lat, 45.0); r = (90 - lat) / 45.0 * MAPR; a_ = math.radians(lon); return MAPC[0] + r * math.sin(a_), MAPC[1] - r * math.cos(a_)
+def ev_map(fr, g, t, a):
+    x0, y0, x1, y1 = 1420, 30, 1890, 540; card(fr, g, x0, y0, x1, y1, a, ICE)
+    g.circ(MAPC, MAPR + 8, (22, 60, 120), a); g.circ(MAPC, MAPR + 8, ICE, a, 3)
+    for rr in (0.5,): g.circ(MAPC, MAPR * rr, (60, 110, 170), a * 0.5, 1)
+    for poly, col in ((POLY_EA, (232, 208, 156)), (POLY_NA, (232, 208, 156)), (POLY_GR, (232, 240, 250)), (POLY_UK, (232, 208, 156))):
+        pts = [polar(lo, la) for lo, la in poly]
+        g.poly(pts, col, a, True); g.poly(pts, (150, 120, 70), a * 0.9, False, 2)
+    g.text(MAPC[0] - 104, MAPC[1] + 6, 'AMERICA', 'sm', WHITE, a, 'mm', True); g.text(MAPC[0] + 104, MAPC[1] + 6, 'ASIA', 'sm', WHITE, a, 'mm', True); g.text(MAPC[0] + 6, MAPC[1] - 124, 'EUROPE', 'sm', WHITE, a, 'mm', True)
+    uk = polar(-2, 53); eu = polar(5, 51)
+    k1 = pp(t, Tm['uk'])
+    if k1 > 0.01:
+        pul = 0.6 + 0.4 * math.sin(t * 7); mx = (uk[0] + eu[0]) / 2; my = (uk[1] + eu[1]) / 2
+        g.circ((mx, my), 16, AMBER, a * k1 * pul, 4); g.line(uk, eu, AMBER, a * k1, 6)
+        chip_y = y0 + 22; card(fr, g, x0 + 20, chip_y, x0 + 300, chip_y + 44, a * k1, AMBER, r=22); g.text(x0 + 160, chip_y + 22, 'BRITAIN \u2194 EUROPE', 'lbl', WHITE, a * k1, 'mm')
+        g.line((x0 + 160, chip_y + 44), (mx, my - 16), AMBER, a * k1 * 0.8, 3)
+    k2 = pp(t, Tm['asia'])
+    if k2 > 0.01:
+        bA = polar(-168, 66); bB = polar(172, 66); mid = ((bA[0] + bB[0]) / 2, (bA[1] + bB[1]) / 2 + 4)
+        pul = 0.6 + 0.4 * math.sin(t * 7); g.circ(mid, 16, AMBER, a * k2 * pul, 4); g.line(bA, bB, AMBER, a * k2, 6)
+        chip_y = y1 - 118; card(fr, g, x0 + 20, chip_y, x1 - 20, chip_y + 44, a * k2, AMBER, r=22); g.text((x0 + x1) / 2, chip_y + 22, 'ASIA \u2194 NORTH AMERICA', 'lbl', WHITE, a * k2, 'mm')
+        g.line(((x0 + x1) / 2, chip_y), (mid[0], mid[1] + 16), AMBER, a * k2 * 0.8, 3)
+        g.text((x0 + x1) / 2, y1 - 40, 'BERING LAND BRIDGE', 'sm', ICE, a * pp(t, Tm['ber']), 'mm')
+    g.text((x0 + x1) / 2, y1 - 24, 'LAST ICE AGE: SEA LEVEL \u2193', 'sm', ICE, a * (1.0 - k2), 'mm')
+ev(Tm['ice'] - 0.4, Tm['walk'] - 0.2, ev_map); reg_click(Tm['ice'] - 0.4); reg_click(Tm['uk']); reg_click(Tm['asia'])
+# ---------------- How could it happen
+Th = {k: TT('hc_prof1', p) for k, p in dict(dusty='think of a dusty', vol='a huge volcano', ast='or a giant', blocks='the dust blocks', sci='scientists say', war='nuclear war', nw='they call it', fall='but the dust falls', back='the sun comes back').items()}
+Th['p1'] = place['hc_prof1']['g0']; Th['p1e'] = END('hc_prof1') + 0.3
+KEYS_SUN = [(Th['p1'], 5.0), (Th['dusty'], 4.4), (Th['vol'], 3.2), (Th['ast'], 2.0), (Th['blocks'], 1.2), (Th['war'], 0.9), (Th['fall'], 1.0), (Th['back'], 5.0)]
+def sun_level(t):
+    ks = KEYS_SUN
+    if t <= ks[0][0]: return ks[0][1]
+    for (ta, va), (tb, vb) in zip(ks, ks[1:]):
+        if ta <= t < tb: return va + (vb - va) * ease_io((t - ta) / max(0.1, min(1.4, tb - ta)))
+    return ks[-1][1]
+def meter_card(fr, g, box, a, t, label, icon_fn=None, tcol=GOLD):
+    x0, y0, x1, y1 = box; card(fr, g, x0, y0, x1, y1, a, tcol); lv = sun_level(t)
+    sun_icon(g, x0 + 62, y0 + 78, 24 - 6 * (1 - lv / 5), a, tcol if lv > 2 else (255, 130, 70))
+    g.text(x0 + 120, y0 + 36, label, 'pls', WHITE, a, 'lm')
+    bw = (x1 - x0 - 150) / 5
+    for i in range(5):
+        f = clamp(lv - i); xx = x0 + 120 + i * bw; g.rrect(xx, y0 + 62, xx + bw - 8, y0 + 100, 8, WHITE, a * 0.2)
+        if f > 0: g.rrect(xx, y0 + 62, xx + (bw - 8) * f, y0 + 100, 8, tcol if lv > 2 else (255, 130, 70), a)
+    g.text(x0 + 120, y0 + 124, 'SUNLIGHT REACHING EARTH', 'sm', ICE, a, 'lm')
+    return lv
+ZN5 = (640, 866, 1250, 1046)
+def ev_dust(fr, g, t, a):
+    sid = shot_of(t)
+    if sid == 'X1': box = (1267, 324, 1882, 520); lab = 'VOLCANO: ASH IN THE SKY'
+    elif sid == 'X2': box = (58, 54, 700, 250); lab = 'ASTEROID: DUST IN THE SKY'
+    else:
+        box = ZN5
+        lab = 'DUST BLOCKS THE SUN' if t < Th['war'] else ('NUCLEAR WAR → SMOKE' if t < Th['nw'] else 'NUCLEAR WINTER')
+        if t >= Th['fall']: lab = 'THE DUST FALLS…'
+    lv = meter_card(fr, g, box, a, t, lab)
+    if t >= Th['back']: g.text((box[0] + box[2]) / 2, box[1] - 26, 'THE SUN COMES BACK', 'pl', GOLD, a * pp(t, Th['back']), 'mm')
+ev(Th['p1'] + 1.1, Th['p1e'], ev_dust); reg_click(Th['p1'] + 1.1); reg_click(Th['vol']); reg_click(Th['ast']); reg_click(Th['war']); reg_click(Th['nw']); reg_click(Th['back'])
+T_K1 = place['hc_bo1']['g0'] + 4.0; T_K1e = END('hc_bo1') + 0.3; ZK1 = (1020, 700, 1882, 960)
+def ev_k1(fr, g, t, a):
+    x0, y0, x1, y1 = ZK1; card(fr, g, x0, y0, x1, y1, a, CYAN); sun_icon(g, x0 + 100, y0 + 120, 34, a, GOLD)
+    for dx, dy, r in ((-20, 10, 36), (20, 0, 44), (62, 14, 34)): g.circ((x0 + 120 + dx, y0 + 130 + dy), r, (95, 105, 125), a)
+    g.text(x0 + 240, y0 + 90, 'WHAT COULD', 'pl', WHITE, a, 'lm'); g.text(x0 + 240, y0 + 132, 'BLOCK THE SUN?', 'pl', GOLD, a, 'lm'); g.text(x1 - 50, y1 - 50, '?', 'plx', GOLD, a * (0.6 + 0.4 * math.sin(t * 5)), 'mm')
+ev(T_K1, T_K1e, ev_k1); reg_click(T_K1)
+Ti = {k: TT('hc_prof3', p) for k, p in dict(diff='thats different', path='tiny slow changes', years='tens of thousands', dim='a dimmer sun', fact='in fact the sun').items()}
+Ti['p3'] = place['hc_prof3']['g0']; Ti['p3e'] = END('hc_prof3') + 0.3
+ZK3 = (58, 54, 691, 432); ZX3 = (998, 32, 1882, 324)
+def ev_orbit(fr, g, t, a):
+    sid = shot_of(t)
+    if sid == 'K3':
+        x0, y0, x1, y1 = ZK3; card(fr, g, x0, y0, x1, y1, a, CYAN); g.text(x0 + 30, y0 + 38, 'ICE AGES', 'pl', WHITE, a, 'lm')
+        wob = 0.5 + 0.5 * math.sin((t - Ti['path']) * 1.1) if t >= Ti['path'] else 0.0; cx, cy = x0 + 190, y0 + 170
+        g.arc((cx, cy), (130, 80 - 36 * wob), 0, 360, ICE, a * 0.8, 4); ang = t * 1.2; g.circ((cx + 130 * math.cos(ang), cy + (80 - 36 * wob) * math.sin(ang)), 11, (70, 150, 240), a); sun_icon(g, cx, cy, 15, a, GOLD)
+        g.text(x0 + 30, y0 + 300, 'TINY, SLOW CHANGES', 'pls', CYAN, a * pp(t, Ti['path']), 'lm')
+        pr = clamp((t - Ti['years']) / 2.2); g.rrect(x0 + 30, y0 + 336, x1 - 30, y0 + 354, 9, WHITE, a * 0.2); g.rrect(x0 + 30, y0 + 336, x0 + 30 + (x1 - x0 - 60) * pr, y0 + 354, 9, CYAN, a)
+        g.text(x0 + 30, y0 + 388, '10,000s OF YEARS', 'sm', ICE, a * pp(t, Ti['years']), 'lm')
+    else:
+        x0, y0, x1, y1 = ZX3; card(fr, g, x0, y0, x1, y1, a, GOLD); sun_icon(g, x0 + 90, y0 + 150, 38, a, GOLD)
+        k = pp(t, Ti['dim']); g.text(x0 + 200, y0 + 70, 'A DIMMER SUN?', 'pl', WHITE, a * k, 'lm'); g.text(x0 + 200, y0 + 112, 'LEAST LIKELY', 'pls', (255, 150, 100), a * k, 'lm')
+        k2 = pp(t, Ti['fact']); g.arrow((x0 + 520, y0 + 245), (x0 + 520, y0 + 180 - 6 * math.sin(t * 5)), GOLD, a * k2, 8, 24); g.text(x0 + 200, y0 + 210, 'IN FACT: SLOWLY', 'pl', GOLD, a * k2, 'lm'); g.text(x0 + 200, y0 + 250, 'GETTING BRIGHTER', 'pl', GOLD, a * k2, 'lm')
+ev(Ti['p3'] + 0.3, Ti['p3e'], ev_orbit); reg_click(Ti['p3'] + 0.3); reg_click(Ti['dim']); reg_click(Ti['fact'])
+
 DRAW = {'shirts': draw_shirts, 'gauge': draw_gauge, 'loop': draw_loop, 'tilt': draw_tilt, 'snow_body': draw_snow_body, 'co': draw_co,
         'fridge': draw_fridge, 'fridge2': draw_fridge2, 'tambora': draw_tambora, 'keep_food': draw_keep_food, 'geo': draw_geo,
         'lamps': draw_lamps, 'ground': draw_ground, 'coldair': draw_coldair, 'icechart': draw_icechart, 'sealevel': draw_sealevel,
@@ -950,6 +1341,32 @@ def stinger():
     ping = (np.sin(2 * np.pi * 1320 * tt) * 0.5 + np.sin(2 * np.pi * 1980 * tt) * 0.25) * np.exp(-tt / 0.16)
     click = np.random.RandomState(8).randn(n) * np.exp(-tt / 0.006) * 0.35
     return (low * 0.9 + ping * 0.45 + click).astype(np.float32)
+def ui_click():
+    n = int(0.09 * SR); tt = np.arange(n) / SR
+    tone = np.sin(2 * np.pi * 1900 * tt) * np.exp(-tt / 0.012)
+    nz = np.random.RandomState(3).randn(n) * np.exp(-tt / 0.004) * 0.5
+    return ((tone * 0.7 + nz) * 0.6).astype(np.float32)
+def honk(dur=0.38, f=392.0, vol=1.0):
+    n = int(dur * SR); tt = np.arange(n) / SR
+    s1 = np.sign(np.sin(2 * np.pi * f * tt)) * 0.5 + np.sin(2 * np.pi * f * tt) * 0.5
+    s2 = np.sign(np.sin(2 * np.pi * f * 1.26 * tt)) * 0.5 + np.sin(2 * np.pi * f * 1.26 * tt) * 0.5
+    x = (s1 + s2) * 0.5; k = 60; x = np.convolve(x, np.ones(k) / k, mode='same') * 1.6
+    env_ = np.minimum(1, tt / 0.02) * np.minimum(1, (dur - tt) / 0.04)
+    return (x * env_ * 0.55 * vol).astype(np.float32)
+def alert():
+    out = np.zeros(int(0.7 * SR), np.float32)
+    for i, f in enumerate((880, 660)):
+        n = int(0.16 * SR); tt = np.arange(n) / SR; b = np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.07) * 0.6
+        j = int(i * 0.2 * SR); out[j:j + n] += b
+    return out
+def crackle(dur, seed=21):
+    n = int(dur * SR); rng = np.random.RandomState(seed); out = np.zeros(n, np.float32)
+    for _ in range(int(dur * 26)):
+        i = rng.randint(0, max(1, n - 2000)); ln = rng.randint(120, 900); tt = np.arange(ln) / SR
+        pop = rng.randn(ln) * np.exp(-tt / rng.uniform(0.002, 0.012)) * rng.uniform(0.15, 0.7); out[i:i + ln] += pop.astype(np.float32)
+    k = 8; out = out - np.convolve(out, np.ones(k) / k, mode='same') * 0.6
+    envf = np.minimum(1, np.arange(n) / (0.4 * SR)) * np.minimum(1, (n - np.arange(n)) / (0.6 * SR))
+    return (out * envf).astype(np.float32)
 def wind(dur=3.4, seed=11):
     n = int(dur * SR); rng = np.random.RandomState(seed); x = rng.randn(n).astype(np.float32)
     k = 220; y = np.convolve(x, np.ones(k) / k, mode='same'); y = np.convolve(y, np.ones(k) / k, mode='same')
@@ -971,7 +1388,12 @@ for st, s in SEC_T:
     else: put(blip(), st + 0.65, 0.5)
 put(hit(1.0), [s for s in SHOTS_T if s[0] == 'S3c'][0][1] - 0.04, 0.55)
 put(heartbeat(), T_THATS5 - 1.1, 0.8)
-put(stinger(), T('y1000_bo2', 'new land appears') - 0.02, 0.9)   # sudden pop on the new-land scene (user request)               # heartbeat as the silence begins
+put(stinger(), T('y1000_bo2', 'new land appears') - 0.02, 0.9)
+T_D3 = T('d3_bo', 'by day three')
+for off_, f_, v_ in ((0.25, 392, 1.0), (0.95, 349, 0.8), (1.55, 392, 0.7), (2.5, 330, 0.55), (3.3, 392, 0.45)): put(honk(0.34 if off_ < 2 else 0.45, f_, v_), T_D3 + off_, 0.6)   # stuck traffic horns (user request)
+put(alert(), place['w1_bo2']['g0'] - 0.05, 0.7)   # 'second trap' (user request)
+put(crackle(place['w1_prof2']['dur'] + 0.8), place['w1_prof2']['g0'] - 0.2, 0.45)   # wood fire while carbon monoxide is explained
+for tt_ in CLICKS: put(ui_click(), tt_, 0.75)   # sudden pop on the new-land scene (user request)               # heartbeat as the silence begins
 put(wind(), T('d1_bo1', 'quiet streets') - 0.3, 0.22)   # quiet-street wind (user request)
 
 mix = np.zeros_like(sfx)
@@ -987,7 +1409,7 @@ subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-
 # ---------------------------------------------------------------- images / camera
 from collections import OrderedDict
 _IMG = OrderedDict()
-FALLBACK = {'T1': 'A2', 'K1': 'D13', 'K2': 'G2', 'K3': 'F2', 'K4': 'E1', 'K5': 'B14', 'O1': 'Z2'}
+FALLBACK = {'T1': 'A2', 'K1': 'D13', 'K2': 'G2', 'K3': 'F2', 'K4': 'E1', 'K5': 'B14', 'O1': 'Z2', 'M3a': 'Y1', 'M3b': 'N1', 'M25': 'A4', 'NP': 'A2'}
 def img(sid):
     sid = sid.split('#')[0]
     if not os.path.exists(SHOTS + sid + '.jpg'): sid = FALLBACK[sid]
@@ -1060,7 +1482,9 @@ def render_frame(t):
     for kind, p0, p1 in OVERLAYS:
         if p0 <= t < p1:
             a = ease_out((t - p0) / 0.4) * (1 - ease_out((t - (p1 - 0.3)) / 0.3)); OV[kind](fr, g, t, a)
-    draw_prof_intro(fr, g, t)
+    for t0_, t1_, fn_ in EV:
+        if fn_ is not None and t0_ <= t < t1_: fn_(fr, g, t, vis(t, t0_, t1_))
+    draw_prof_intro(fr, g, t); draw_thought(fr, g, t)
     draw_hud(fr, g, t); section_title(g, t)
     return composite(fr, g.finish())
 
@@ -1077,6 +1501,10 @@ def render_range(args):
 
 if __name__ == '__main__':
     print('TOTAL', round(TOTAL, 1), 's  shots', len(SHOTS_T), ' panels', len(PANELS), ' missing phrases:', MISSING)
+    if os.environ.get('LISTEV'):
+        for t0_, t1_, f_ in sorted(EV, key=lambda e: e[0]): print('EV', f_.__name__ if f_ else None, round(t0_, 1), round(t1_, 1))
+        print('EV prof_intro', round(T_PROF_INTRO, 1), 'thought', round(T_TH0, 1), round(T_TH1, 1), 'HUD_OFF', [round(x, 1) for x in HUD_OFF])
+        sys.exit(0)
     if os.environ.get('DRY'):
         for s in SHOTS_T: print(s[0], round(s[1], 1), round(s[3], 1), s[2])
         for p in PANELS: print('panel', p[0], round(p[1], 1), round(p[2], 1))
