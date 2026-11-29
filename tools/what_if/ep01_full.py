@@ -1149,7 +1149,7 @@ def ev_store(fr, g, t, a):
 ev(Tf0 + 0.1, Tf1, ev_store); reg_click(Tf0 + 0.1); reg_click(Tf_hold); reg_click(Tf_after)
 # if the next harvest never comes (new shot M3a, zone like Y1 top-right)
 Th0 = place['m3_bo2']['g0']; Th1 = END('m3_bo2') + 0.3
-ZH = (1000, 40, 1870, 270)
+ZH = (1000, 40, 1870, 235)
 def ev_never(fr, g, t, a):
     x0, y0, x1, y1 = ZH; stripcard(fr, g, ZH, a, 'NEXT HARVEST ARRIVES IN…', 3.0, tcol=GOLD, qfrom=3)
     cw = (x1 - x0 - 48) / 12
