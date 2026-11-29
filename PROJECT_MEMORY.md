@@ -129,3 +129,10 @@ Last updated: 15 Nov 2026. Written so a brand-new Claude session can continue th
 - User DECIDED: no source-checking of the science claims (do not push it again). Description has no sources list.
 - Thumbnail script: tools/what_if/thumb_ep01.py (base Flow image + arc arrow + Bebas Neue text).
 - Next: EP02 "what if one single person ruled the entire world" (Persian reply language, English video; Bo + Professor format, >=10 min; same workflow: script -> shot list -> she makes Flow images + ElevenLabs voices -> Claude edits).
+
+## SCRIPT DIALOGUE RULE (from Negin, 2026-11-29) - applies to ALL future Bo + Professor scripts
+- Stop the formula "Bo narrates, then says 'Professor, why/what is...?' and Professor answers". Use the phrase "Professor, why..." at most ONCE per video.
+- Vary the patterns per science section: (1) Bo's question pops up mid-explanation (he gets stuck), (2) Professor jumps in to correct a simplification, (3) Bo guesses wrong, Prof explains, (4) Prof asks Bo "what do you think happens?", (5) quick reactions ("wow", "that much?") without formal questions, (6) Bo summarizes in his own words ("so it's like...?") and Prof confirms/corrects, (7) friendly disagreement, (8) Prof-only explanation with Bo just listening.
+- Keep: >=35% dialogue, 2 sourced-style facts per section (she skips source-checking), simple everyday language, never name Einstein/real dictators, no "LEGO".
+- Next episode topic (decided leaning): "What If AI Ran the Entire World?" (Hour 1 -> Year 100 timeline, twist: the real problem = who sets the goal). Waiting for her "start". "One single person ruled the world" postponed (political/brand-safety risk).
+- Publishing cadence goal: Sunday = full video; Thursday = Short or lighter video (2 full videos/week preferred if workable; decide week by week). EP02 target Sunday 2026-12-06, ~100 shots (lighter workload for her).
