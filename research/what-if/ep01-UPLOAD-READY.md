@@ -4,7 +4,7 @@
 What If Winter Never Ended?
 
 ## Description
-What if winter never ended? Follow Bo and the Professor through the first day, the first year, and the first thousand years of a world where spring never returns.
+What if winter never ended? Follow Bo and the Professor through the first day, the first year, and the first thousand years of an endless winter, a world where spring never returns.
 
 We look at food, energy, nature and people, and ask one question: where would the world break first?
 
@@ -31,7 +31,7 @@ Next time: what if one single person ruled the entire world?
 #WhatIf #Winter #Science
 
 ## Tags (comma separated)
-what if winter never ended, what if winter lasted forever, winter apocalypse, endless winter, eternal winter, what if scenario, ice age explained, winter timeline
+what if winter never ended, what if winter never ends, what if winter, what if winter lasted forever, endless winter, winter apocalypse, what if scenario, ice age, year without a summer, volcanic winter
 
 ## Pinned comment
 Would you move to the equator, or stay and face the cold? And which year do you think breaks us first?
