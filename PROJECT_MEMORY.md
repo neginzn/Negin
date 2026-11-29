@@ -123,3 +123,9 @@ Last updated: 15 Nov 2026. Written so a brand-new Claude session can continue th
 - EP01 packaging: title `What If Winter Never Ended?`; thumbnail final = assets/what-if/thumbs/THUMBNAIL_FINAL_ep01.jpg (G1: thermometer + Bo, curved red arrow, WINTER APOCALYPSE / DAY 1 TO YEAR 1000, Bebas Neue); ready-to-paste text in research/what-if/ep01-UPLOAD-READY.md (tags validated with vidIQ keyword data). She uploads PRIVATE herself and will test thumbnails in Studio Test & Compare.
 - Thumbnail reference for Bo: blue beanie, white sunglasses, orange hoodie with pocket+drawstrings, dark-blue pants with white stripe on left shin, white-soled shoes (her image).
 - vidIQ credits left: ~4 (renew 2026-12-26). Still open: fact-check sources (Russia 2010 grain ban, India 2022 wheat, Tambora 1816, albedo 80-90%, grain stocks) before going Public; red cross on hospital H8/B10.
+
+## EP01 PUBLISHED (2026-11-29)
+- "What If Winter Never Ended?" is public on channel **What if with Bo** (@WhatifwithBo). Thumbnail = P1 (assets/what-if/thumbs/P1_WINTER_APOCALYPSE.jpg; P2 NEVER ENDS = alt for Test & Compare). Pinned comment posted by user.
+- User DECIDED: no source-checking of the science claims (do not push it again). Description has no sources list.
+- Thumbnail script: tools/what_if/thumb_ep01.py (base Flow image + arc arrow + Bebas Neue text).
+- Next: EP02 "what if one single person ruled the entire world" (Persian reply language, English video; Bo + Professor format, >=10 min; same workflow: script -> shot list -> she makes Flow images + ElevenLabs voices -> Claude edits).
