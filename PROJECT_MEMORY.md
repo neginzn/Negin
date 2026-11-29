@@ -153,3 +153,5 @@ Proposed order: EP02 Sun Died (Sun 2026-12-06) -> Electricity -> Humans Never Di
 Strong: Every Human Had a Clone; No Education; All Laws Disappeared; Nobody Had a Job (merge with "Money didn't exist"/"Nobody needed money"); Children Ruled the World (keep tone teen/adult so it isn't flagged made-for-kids).
 Medium: Everyone Wore the Same Clothes (thin science).
 Postpone/careful: All Men / All Women Disappeared (gender-sensitive, toxic comments; only with neutral science framing: population, reproduction, workforce).
+- Topic idea (2026-11-29): "What if there were no genders (no men and women)". My view: ambiguous (biological sex vs gender roles) + sensitive; do later, frame scientifically (reproduction/biology OR social roles, not ideology). Asked her which meaning.
+- EP02 AI script v1 written: research/what-if/ep02-AI-SCRIPT-v1.txt (+ .notes.md), ~13.9 min est., Prof 42%. Waiting for her approval -> then shot list for Flow.
