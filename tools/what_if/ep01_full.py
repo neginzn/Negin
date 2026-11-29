@@ -1389,10 +1389,8 @@ for st, s in SEC_T:
 put(hit(1.0), [s for s in SHOTS_T if s[0] == 'S3c'][0][1] - 0.04, 0.55)
 put(heartbeat(), T_THATS5 - 1.1, 0.8)
 put(stinger(), T('y1000_bo2', 'new land appears') - 0.02, 0.9)
-T_D3 = T('d3_bo', 'by day three')
-for off_, f_, v_ in ((0.25, 392, 1.0), (0.95, 349, 0.8), (1.55, 392, 0.7), (2.5, 330, 0.55), (3.3, 392, 0.45)): put(honk(0.34 if off_ < 2 else 0.45, f_, v_), T_D3 + off_, 0.6)   # stuck traffic horns (user request)
 put(alert(), place['w1_bo2']['g0'] - 0.05, 0.7)   # 'second trap' (user request)
-put(crackle(place['w1_prof2']['dur'] + 0.8), place['w1_prof2']['g0'] - 0.2, 0.45)   # wood fire while carbon monoxide is explained
+put(crackle(2.0), T('w1_prof2', 'carbon monoxide') - 0.6, 0.45)   # wood fire while carbon monoxide is explained
 for tt_ in CLICKS: put(ui_click(), tt_, 0.75)   # sudden pop on the new-land scene (user request)               # heartbeat as the silence begins
 put(wind(), T('d1_bo1', 'quiet streets') - 0.3, 0.22)   # quiet-street wind (user request)
 
