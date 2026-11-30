@@ -155,3 +155,6 @@ Medium: Everyone Wore the Same Clothes (thin science).
 Postpone/careful: All Men / All Women Disappeared (gender-sensitive, toxic comments; only with neutral science framing: population, reproduction, workforce).
 - Topic idea (2026-11-29): "What if there were no genders (no men and women)". My view: ambiguous (biological sex vs gender roles) + sensitive; do later, frame scientifically (reproduction/biology OR social roles, not ideology). Asked her which meaning.
 - EP02 AI script v1 written: research/what-if/ep02-AI-SCRIPT-v1.txt (+ .notes.md), ~13.9 min est., Prof 42%. Waiting for her approval -> then shot list for Flow.
+
+## CHANNEL DECISION (2026-11-30)
+Negin wondered whether to open a NEW channel instead of renaming Ray. Advice given: stay (old channel had ~no audience/history; cold start is the same anywhere). Re-evaluate after 3-4 videos: if Impressions per video in first 48h stay under ~100 (and CTR is fine), discuss moving. If moved: re-upload same videos (files kept), delete from old channel to avoid duplicates. She is undecided -> default = STAY.
