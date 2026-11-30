@@ -26,7 +26,7 @@ Chapters
 12:49 Outro
 
 Would you move to the equator, or stay and face the cold? Tell me in the comments.
-Next time: what if one single person ruled the entire world?
+Next time: what if AI ran the entire world?
 
 #WhatIf #Winter #Science
 
