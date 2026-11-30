@@ -158,3 +158,6 @@ Postpone/careful: All Men / All Women Disappeared (gender-sensitive, toxic comme
 
 ## CHANNEL DECISION (2026-11-30)
 Negin wondered whether to open a NEW channel instead of renaming Ray. Advice given: stay (old channel had ~no audience/history; cold start is the same anywhere). Re-evaluate after 3-4 videos: if Impressions per video in first 48h stay under ~100 (and CTR is fine), discuss moving. If moved: re-upload same videos (files kept), delete from old channel to avoid duplicates. She is undecided -> default = STAY.
+
+## 2026-11-30 night: channel DELETED by Negin
+She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("What if with Bo", 1 video, 4 subs) via Google Account > Remove YouTube content. Deletion in progress (minutes to days). Next: she creates a NEW channel "What if with Bo" (@WhatIfWithBo if free), re-uploads EP01 using research/what-if/new-channel-pack.md + ep01-UPLOAD-READY.md. EP02 AI script v3 still waiting for her approval.
