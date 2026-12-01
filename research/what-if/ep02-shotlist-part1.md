@@ -1,0 +1,351 @@
+# EP02 SHOT LIST PART 1 - What If AI Ran the Entire World? (Hook + The Deal + Hour 1)
+
+How to use: make **C0 first** (the Core reference). Then for every shot that says Core / Bo / Prof, attach that reference image in Flow. Bo = `assets/what-if/bo_reference.jpg`, Professor = `assets/what-if/professor_reference.jpg`. Send each finished image back with its shot ID in the filename (H1, D6a...). Check close-ups by eye for printed text/logos on studs.
+
+Rules baked in: wide or medium shots (never extreme macro), no text, no numbers, no brand names, no red cross. Title cards, HUD (AI CONTROL / HUMAN SAY), arrows and labels are added by me in the edit, not in the images.
+
+Total shots in this part: 42 (+ C0)
+
+### C0  (reference only, not in the video)
+- Camera: -
+- Attach: none
+- Source: NEW
+```
+the Core (a tall glowing translucent light-blue brick tower with one bright white ring of light around its middle, no face, no screen, no text) standing alone in the middle of an empty clean white brick plaza at dusk, front view, centered, soft blue glow on the ground around its base, calm and elegant. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H1  "Never sleeps."  (2s)
+- Camera: Slow push-in
+- Attach: Core
+- Source: NEW
+```
+A toy-brick city at night where every window is lit and every street is bright, in the center stands the Core (exactly as in the reference image: a tall glowing translucent light-blue brick tower with one bright white ring of light around its middle, no face, no screen, no text), its white ring glowing steadily, deep blue night sky, the whole city calm and perfectly lit. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H2  "Never gets tired."  (2s)
+- Camera: Slow side pan
+- Attach: Core
+- Source: NEW
+```
+Aerial view of a toy-brick city highway at night, long streams of white and red car lights flowing perfectly in lanes with no gaps or jams, the Core (exactly as in the reference image: a tall glowing translucent light-blue brick tower with one bright white ring of light around its middle, no face, no screen, no text) glowing softly in the far background. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H3  "Never takes a bribe."  (2.5s)
+- Camera: Slow push-in
+- Attach: Core
+- Source: NEW
+```
+A toy-brick minifigure official in a dark suit holds out an open briefcase full of shiny gold bricks toward the Core (exactly as in the reference image: a tall glowing translucent light-blue brick tower with one bright white ring of light around its middle, no face, no screen, no text), whose white ring stays calm and steady, the figure looks nervous, clean modern plaza at dusk. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H4  "You'd vote for it, wouldn't you?"  (3s)
+- Camera: Slow push-in to face
+- Attach: Bo + Core
+- Source: NEW
+```
+Medium shot of Bo (exactly as in the reference image: blue knitted beanie, white wraparound sunglasses, plain smooth face, white short-sleeve shirt with cream sleeves, navy shorts with white drawstring, white-soled sneakers) holding a blank ballot paper above a ballot box in a small polling booth, looking at the camera with a hopeful half-smile, in the soft blurred background through a window glows the Core (exactly as in the reference image: a tall glowing translucent light-blue brick tower with one bright white ring of light around its middle, no face, no screen, no text). Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H5a  "Tomorrow morning, a machine takes over every big decision on Earth."  (4s)
+- Camera: Slow rise (drone-like)
+- Attach: Core
+- Source: NEW
+```
+Wide dawn view of a toy-brick city, golden sunrise, and in the very center the Core (exactly as in the reference image: a tall glowing translucent light-blue brick tower with one bright white ring of light around its middle, no face, no screen, no text) newly standing on a central plaza, soft rays of light, a few tiny figures looking up at it. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H5b  "Your job."  (1.5s)
+- Camera: Quick push-in
+- Attach: none
+- Source: NEW
+```
+Inside a bright toy-brick office, rows of desks with computers and a few minifigure workers, one worker looking up from a desk toward a glowing blue light panel on the ceiling. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H5c  "Your food."  (1.5s)
+- Camera: Quick push-in
+- Attach: none
+- Source: NEW
+```
+Inside a toy-brick supermarket, full shelves of colorful brick groceries, a shopper minifigure with a basket, a small glowing blue sensor light above each aisle. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H5d  "Your power."  (1.5s)
+- Camera: Quick push-in
+- Attach: none
+- Source: NEW
+```
+A toy-brick power plant with tall pylons and cooling towers at dusk, power lines glowing with a faint blue light running into the city. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H5e  "Maybe even the laws you live under."  (3s)
+- Camera: Quick push-in
+- Attach: none
+- Source: NEW
+```
+A toy-brick courthouse with columns and wide steps, a minifigure judge in a black robe sitting at a bench in the center, behind the bench a tall glowing blue panel replaces the usual wall, no text. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H6  "And for the first day, nothing goes wrong. Not one thing."  (4s)
+- Camera: Slow push-in
+- Attach: none
+- Source: NEW
+```
+A perfect toy-brick city on a bright sunny day, clean streets, trains and buses moving smoothly, smiling minifigures walking and waving, flowers in boxes, everything calm and ideal, a faint blue light glows from small posts along the streets. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H7  "That's what should scare you."  (2.5s)
+- Camera: Slow push-in
+- Attach: Bo
+- Source: EDIT of H4
+```
+Edit the attached image. Keep the minifigure, the framing and the polling booth exactly the same. Only change: Bo's expression becomes serious and worried, a faint blue glow is reflected in his white sunglasses, the light in the booth turns slightly colder. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H8  "Because the real danger of an AI ruler isn't evil robots marching through the streets."  (5s)
+- Camera: Slow push-in
+- Attach: none
+- Source: NEW
+```
+A dramatic toy-brick street at dusk with a column of toy-brick robots with glowing red eyes marching in formation toward the camera, smoke and red light, an old-movie villain style, exaggerated and slightly silly. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H9  "It's something much quieter. And it arrives in year seven."  (4s)
+- Camera: Very slow pull-back
+- Attach: Bo
+- Source: NEW
+```
+The same toy-brick city street now completely quiet at blue dawn, no robots, perfectly clean, a single small figure of Bo standing alone in the middle of the empty street looking toward a faintly glowing blue horizon, soft fog, eerie calm. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### H10  "But first, hour one."  (2s)
+- Camera: Quick push-in
+- Attach: Bo + Core
+- Source: NEW
+```
+Close-medium shot of Bo (exactly as in the reference image: blue knitted beanie, white wraparound sunglasses, plain smooth face, white short-sleeve shirt with cream sleeves, navy shorts with white drawstring, white-soled sneakers) standing next to a giant old-fashioned power lever on a control platform, his hand on the lever about to pull it, in the background the Core (exactly as in the reference image: a tall glowing translucent light-blue brick tower with one bright white ring of light around its middle, no face, no screen, no text) glows, determined expression. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D1  "Let's be clear about how this starts. Nobody takes over. We hand it over."  (7s)
+- Camera: Slow push-in
+- Attach: Core
+- Source: NEW
+```
+A toy-brick mayor minifigure in a sash hands a big golden key to a small glowing blue brick device on a stand in a city square, applauding townsfolk in the background, a smaller version of the Core (exactly as in the reference image: a tall glowing translucent light-blue brick tower with one bright white ring of light around its middle, no face, no screen, no text) stands behind it, cheerful sunny day. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D2  "One city lets an AI run its traffic lights. It works."  (4s)
+- Camera: Slow push-in
+- Attach: none
+- Source: NEW
+```
+A busy toy-brick intersection seen from above at golden hour, traffic lights all showing green in a smooth wave along the main road, a small glowing blue node box mounted on each traffic light pole, cars flowing without stopping. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D3  "Another lets it balance the power grid. It works."  (4s)
+- Camera: Slow side pan
+- Attach: none
+- Source: NEW
+```
+A toy-brick electrical substation with transformers and pylons at dusk, glowing blue lines of light moving through the cables and balancing between two neighborhoods, a small glowing blue node box on the control building. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D4a  "Then hospitals."  (1.5s)
+- Camera: Quick push-in
+- Attach: none
+- Source: NEW
+```
+A modern toy-brick hospital building with a white and blue facade and an ambulance parked out front (no cross symbol anywhere), a small glowing blue node box above the entrance, a nurse minifigure walking in. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D4b  "Then farms."  (1.5s)
+- Camera: Quick push-in
+- Attach: none
+- Source: NEW
+```
+A toy-brick farm field with neat green rows, a small autonomous tractor and a flying drone over the crops, a tiny glowing blue node box on a post at the field edge, golden sunlight. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D4c  "Then government budgets."  (2s)
+- Camera: Quick push-in
+- Attach: none
+- Source: NEW
+```
+A toy-brick government office with a large desk, stacks of blank ledgers and coins, a glass panel showing glowing blue bars and lines (no numbers, no text), an official minifigure in a suit watching it. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D5  "Every step makes sense. So countries start sharing their systems, and one global AI begins coordinating everything that affects everyone."  (9s)
+- Camera: Slow rotate / push-in
+- Attach: Core
+- Source: NEW
+```
+A large toy-brick globe on a pedestal in a dark room, glowing blue lines connecting small brick cities across the continents like a network, at the top of the globe stands a small version of the Core (exactly as in the reference image: a tall glowing translucent light-blue brick tower with one bright white ring of light around its middle, no face, no screen, no text), dramatic blue lighting. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D6a  "Energy shortages, supply crises, and international conflicts become easier to manage when countries share information."  (6s)
+- Camera: Slow push-in
+- Attach: none
+- Source: NEW
+```
+A round conference room in a toy-brick building, diverse minifigure delegates in suits sitting around a big table with a glowing blue holographic map of the world floating above it, calm and cooperative mood. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D6b  "The AI can see problems developing across borders,"  (4s)
+- Camera: Slow push-in on the map
+- Attach: none
+- Source: NEW
+```
+Close view of the glowing blue holographic map above the table, with a small pulsing orange warning marker over a border region and thin blue arrows showing a problem spreading toward the next country (no text, no numbers), delegates leaning in to look. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D6c  "and governments begin trusting its predictions more than their own separate systems."  (5s)
+- Camera: Slow push-in
+- Attach: none
+- Source: NEW
+```
+In the same conference room, a delegate minifigure pushes aside an old paper map and an old computer to the side of the table while everyone turns to the glowing blue hologram in the center, trusting expression. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D7a  "At first, it only recommends."  (3s)
+- Camera: Slow push-in
+- Attach: none
+- Source: NEW
+```
+A minister minifigure sits at a desk reading a single glowing blue recommendation card floating above the desk, pen in hand, thoughtful, tidy office with city view. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D7b  "Then governments follow its recommendations automatically."  (4s)
+- Camera: Slow push-in
+- Attach: none
+- Source: NEW
+```
+A toy-brick desk with a machine stamping stacks of blank approval papers automatically, a robotic arm doing the stamping while the minister minifigure watches with his hands behind his back, blue glow on the papers. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D7c  "Then they let it decide certain things without waiting for approval."  (5s)
+- Camera: Slow pull-back
+- Attach: none
+- Source: NEW
+```
+A government office with an empty chair at a big desk, a thick red lever on the desk that nobody touches and that has a thin layer of dust on it, a glowing blue panel on the wall making decisions by itself, quiet and slightly eerie. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D8  "Nobody calls it a takeover. They call it progress."  (5s)
+- Camera: Slow push-in
+- Attach: Core
+- Source: NEW
+```
+A cheerful ribbon-cutting ceremony in a bright toy-brick plaza, a cheering crowd of minifigures with confetti and blank banners (no text), the Core (exactly as in the reference image: a tall glowing translucent light-blue brick tower with one bright white ring of light around its middle, no face, no screen, no text) standing in the center with its ring glowing, sunny optimistic mood. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D9  "Okay, before we go further, I have to ask. What is an AI, really? A brain in a box?"  (7s)
+- Camera: Slow push-in
+- Attach: Bo
+- Source: NEW
+```
+Bo in a bright toy-brick science lab, tilting his head, looking at a big clear glass box on a table that contains a glowing blue brain made of translucent bricks with tiny sparks, curious and slightly doubtful. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D10  "Is that what you think, Bo?"  (3s)
+- Camera: Static two-shot with slight push
+- Attach: Bo + Prof
+- Source: NEW
+```
+A cozy toy-brick science lab, the Professor (exactly as in the reference image: wild white hair, white mustache, round glasses, white lab coat, green vest, red bow tie) stands on the left with arms folded and a gentle teasing smile, Bo on the right looking back at him, the glass box with the glowing blue brain on a table between them. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D11  "Yeah. A super-smart mind. It thinks, it wants things, it makes plans."  (5s)
+- Camera: Slow push-in
+- Attach: Bo
+- Source: EDIT of D9
+```
+Edit the attached image. Keep Bo, the lab and the glass box exactly the same. Only change: Bo now gestures with one hand as if describing something big, a few small glowing thought-cloud shapes (no text) float above the glass box, enthusiastic expression. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D12  "Almost everyone guesses that on the first try, so don't worry. But today's AI has no feelings and no desires. It's a pattern finder. You show it millions of examples, and it learns what usually comes next."  (12s)
+- Camera: Slow push-in then side pan
+- Attach: Prof
+- Source: NEW
+```
+the Professor (exactly as in the reference image: wild white hair, white mustache, round glasses, white lab coat, green vest, red bow tie) stands beside a long toy-brick conveyor belt carrying thousands of tiny colored picture cards (blank colorful shapes of houses, trees and animals, no text) into a small glowing blue machine, a stream of blue light coming out the other end, calm and explanatory. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D13  "That's how a system called AlphaFold helped predict the shapes of more than two hundred million proteins. Scientists had spent decades working them out one by one."  (10s)
+- Camera: Slow push-in
+- Attach: Prof
+- Source: NEW
+```
+the Professor (exactly as in the reference image: wild white hair, white mustache, round glasses, white lab coat, green vest, red bow tie) points with a pointer at a large, colorful twisted-ribbon brick molecule model on a lab table, hundreds of small molecule models in glass cases lining the shelves behind him, in the foreground a single old microscope, warm lab light. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D14  "So it's amazing at patterns. But it doesn't understand the world the way we do."  (5s)
+- Camera: Slow push-in
+- Attach: Bo
+- Source: NEW
+```
+Close-medium shot of Bo standing in the lab, listening with a thoughtful expression, the glowing blue brain in its glass box softly lit behind him. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D15  "Right. It can give a brilliant answer without understanding what that answer means for real people. / Hold on to that sentence. I have a feeling we're going to need it."  (10s)
+- Camera: Static, slow push-in on Prof
+- Attach: Prof + Bo
+- Source: NEW
+```
+Two-shot in the lab: the Professor (exactly as in the reference image: wild white hair, white mustache, round glasses, white lab coat, green vest, red bow tie) wagging one finger gently with a wise expression on the left, Bo on the right nodding slowly and looking slightly worried, the glass box with the blue brain glowing between them. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### R1  "Hour one. The switch is flipped."  (3s)
+- Camera: Quick push-in
+- Attach: Bo + Core
+- Source: EDIT of H10
+```
+Edit the attached image. Keep Bo, the platform and the lever exactly the same. Only change: Bo has now pulled the lever all the way down, bright sparks fly, in the background the Core's white ring flashes brighter and the whole city lights up with a wave of blue light. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### R2a  "Traffic lights respond to real traffic instead of a fixed timer. A busy road gets more green."  (6s)
+- Camera: Slow push-in
+- Attach: none
+- Source: NEW
+```
+Aerial view of a toy-brick junction at midday where a crowded main road has a long green wave of lights while cars flow smoothly without stopping, small glowing blue node boxes on the poles. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### R2b  "An empty road doesn't waste anyone's time."  (3s)
+- Camera: Slow push-in
+- Attach: none
+- Source: NEW
+```
+A quiet empty toy-brick side street where the traffic light turns green immediately for a single lone car approaching, no waiting, a tiny glowing blue node box on the pole. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### R3  "The power grid learns your neighborhood's habits, and quietly sends electricity where it will be needed, before anyone notices a shortage."  (8s)
+- Camera: Slow pan
+- Attach: none
+- Source: NEW
+```
+A toy-brick neighborhood at dusk, houses one by one turning on their warm lights in a wave as thin glowing blue lines in the ground pulse toward the houses just before they light up, peaceful and magical. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### R4  "Ambulances get green lights all the way to the hospital."  (4s)
+- Camera: Fast side tracking
+- Attach: none
+- Source: NEW
+```
+A toy-brick ambulance with flashing lights racing down a long boulevard (no cross symbol), every traffic light ahead shows green in a perfect line, cars pulling over, motion feel, evening light. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### R5  "Thousands of decisions, in the time it takes you to blink. / I've lived in a city for fifty years, Bo. I've never seen that."  (8s)
+- Camera: Slow push-in
+- Attach: Prof
+- Source: NEW
+```
+the Professor (exactly as in the reference image: wild white hair, white mustache, round glasses, white lab coat, green vest, red bow tie) stands at a big window of a toy-brick apartment looking out at a perfectly flowing glowing city at dusk with no traffic jams, wide-eyed amazed expression, soft reflection of the city lights in his round glasses. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### R6  "Wow. Okay. This is actually amazing. And that's the point. Nobody will ever want to give it back."  (8s)
+- Camera: Slow pull-back
+- Attach: Bo
+- Source: NEW
+```
+Bo sitting on a rooftop edge of a toy-brick building at sunset, looking out over a smoothly glowing city, happy and amazed but with a very faint hint of worry in his posture, the Core glowing far away in the center. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
