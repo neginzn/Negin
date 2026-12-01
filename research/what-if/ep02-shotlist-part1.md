@@ -16,10 +16,10 @@ Edit the attached image. Keep the giant robot head, its pedestal, its glowing ey
 
 ### H1  "Never sleeps."  (2s)
 - Camera: Slow push-in
-- Attach: Core
-- Source: NEW
+- Attach: C0 image
+- Source: EDIT of C0
 ```
-WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. A toy-brick city at night where every window is lit and every street is bright, in the center stands the Core (exactly as in the reference image: a giant friendly robot head monument built from white and light-blue plastic bricks, two large round glowing blue eyes, a small smile line, standing on a dark brick pedestal with a glowing blue base), its white ring glowing steadily, deep blue night sky, the whole city calm and perfectly lit. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+Edit the attached image. Keep the giant robot head, its glowing blue eyes, its smile and its pedestal exactly the same, and keep the same brick-built world. Only change: it is now deep night and the whole city is asleep. Every window in every building is dark, all the street lamps are off, there are no people at all anywhere in the frame, the plaza and streets are completely empty and silent. The robot head is the ONLY thing awake: its eyes and base glow bright blue and are the only light source, casting a cold blue glow across the dark empty plaza and the sleeping buildings. Slightly wider framing so more of the dark sleeping city is visible. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
 ```
 
 ### H2  "Never gets tired."  (2s)
