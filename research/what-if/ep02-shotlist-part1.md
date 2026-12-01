@@ -4,7 +4,7 @@ How to use: make **C0 first**: open your robot-head image in Flow, press Edit an
 
 Rules baked in: **the whole world is made of plastic bricks, people are minifigures only (no real humans)**; wide or medium shots (never extreme macro), no text, no numbers, no brand names, no red cross. Title cards, HUD (AI CONTROL / HUMAN SAY), arrows and labels are added by me in the edit, not in the images.
 
-Total shots in this part: 43 (+ C0)
+Total shots in this part: 42 (+ C0)
 
 ### C0  (reference only, not in the video)
 - Camera: -
@@ -12,14 +12,6 @@ Total shots in this part: 43 (+ C0)
 - Source: EDIT of your robot-head image
 ```
 Edit the attached image. Keep the giant robot head, its pedestal, its glowing eyes and its smile exactly the same. Only change the world around it: replace every real-looking building, tree, lamp, bench, paving stone and every real person with miniature versions built entirely from plastic building bricks, the plaza floor is made of brick plates with visible studs, the surrounding buildings are blocky brick buildings with lit windows, and the few people are small plastic minifigures (blocky heads, cylindrical bodies, C-shaped hands), the whole scene looks like a toy-brick diorama at dusk. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
-```
-
-### C0  (reference only, not in the video)
-- Camera: -
-- Attach: none
-- Source: NEW
-```
-WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. the Core (a giant friendly robot head monument built from white and light-blue plastic bricks, two large round glowing blue eyes, a small smile line, standing on a dark brick pedestal with a glowing blue base) standing alone in the middle of an empty clean white brick plaza at dusk, front view, centered, soft blue glow on the ground around its base, calm and elegant. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
 ```
 
 ### H1  "Never sleeps."  (2s)
