@@ -4,7 +4,7 @@ How to use: make **C0 first**: open your robot-head image in Flow, press Edit an
 
 Rules baked in: **the whole world is made of plastic bricks, people are minifigures only (no real humans)**; wide or medium shots (never extreme macro), no text, no numbers, no brand names, no red cross. Title cards, HUD (AI CONTROL / HUMAN SAY), arrows and labels are added by me in the edit, not in the images.
 
-Total shots in this part: 42 (+ C0)
+Total shots in this part: 43 (+ C0)
 
 ### C0  (reference only, not in the video)
 - Camera: -
@@ -302,12 +302,20 @@ WORLD RULE: everything in the image is a miniature built entirely from plastic b
 Edit the attached image. Keep Bo, the rooftop platform, the red lever, the blue cable and the giant robot head exactly the same. Only change: Bo has now pulled the lever all the way DOWN with a big effort and a thrilled open-mouth grin, bright white-blue sparks burst from the control box, a shockwave ring of blue light is expanding out from the robot head across the whole city, the robot head's two eyes flash brilliant white-blue, and the city's streets below are lighting up in a wave of glowing blue lines. Bo's skin stays pinkish-beige, never yellow. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
 ```
 
-### R2a  "Traffic lights respond to real traffic instead of a fixed timer. A busy road gets more green."  (6s)
+### R2a  "Traffic lights respond to real traffic instead of a fixed timer. (OLD way, 0-3s)"  (3s)
 - Camera: Slow push-in
 - Attach: none
 - Source: NEW
 ```
-WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. Close-medium low-angle shot of ONE big toy-brick traffic light on a pole, filling the left third of the frame, showing a bright GREEN light. On top of the pole sits a glowing blue sensor box with a round camera lens looking down at the road, and a thin glowing blue beam scans down onto the cars. On the ground at the base of the pole lies an old beige mechanical timer box with a round clock dial, unplugged, its cable dangling, pushed aside and abandoned. In the middle ground the busy main road has a moderate line of about eight cars, a bus and a tram driving smoothly with comfortable gaps, never bumper to bumper, all passing through the green light. On the right the empty side road shows a red light with no cars waiting at all. Bright daylight, large clear subjects, very few tiny details. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. High-angle medium view of one toy-brick street junction from above one corner. In the foreground the BUSY road is blocked: a long queue of about ten cars, a bus and a tram all stopped bumper to bumper at a bright RED light, minifigure drivers with frustrated frowns, one honking. The CROSS road on the right is completely EMPTY, not a single car, yet its traffic light shines bright GREEN for nobody. On the corner stands a big old-fashioned timer box with a huge clock face on the traffic light pole, clearly the cause. Very few elements, all large and clear, bright daylight. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### R2a2  "A busy road gets more green. (NEW way, 3-6s)"  (3s)
+- Camera: Same framing
+- Attach: R2a image
+- Source: EDIT of R2a
+```
+Edit the attached image. Keep the junction, the buildings, the camera angle and the same cars exactly the same. Only change: the lights swap. The busy road now shows a bright GREEN light and all the cars, the bus and the tram are moving smoothly through with comfortable gaps and smiling minifigure drivers. The empty cross road now shows a RED light. Replace the big old clock timer on the pole with a glowing blue sensor box with a round camera lens, which shoots a thin glowing blue beam down onto the busy road. The old clock box now lies unplugged on the ground, its cable dangling. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
 ```
 
 ### R2b  "An empty road doesn't waste anyone's time."  (3s)
