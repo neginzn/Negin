@@ -80,10 +80,10 @@ WORLD RULE: everything in the image is a miniature built entirely from plastic b
 
 ### H5e  "Maybe even the laws you live under."  (3s)
 - Camera: Quick push-in
-- Attach: none
+- Attach: Core (C0)
 - Source: NEW
 ```
-WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. A toy-brick courthouse with columns and wide steps, a minifigure judge in a black robe sitting at a bench in the center, behind the bench a tall glowing blue panel replaces the usual wall, no text. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. Medium shot inside a toy-brick courtroom, low angle, looking at the judge's bench. The judge's big chair is EMPTY. In its place a white brick robotic arm rises from behind the bench holding a wooden gavel, about to strike. High on the wall behind the bench a huge glowing screen shows the face of the Core (two large round glowing blue eyes and a small smile) looking down over the courtroom. On the bench a tall stack of thick law books. In the foreground a few minifigure people in the gallery seen from behind, looking up at the screen. Clear, simple composition, the screen and the gavel arm are the main subjects. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
 ```
 
 ### H6  "And for the first day, nothing goes wrong. Not one thing."  (4s)
