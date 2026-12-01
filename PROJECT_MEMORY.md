@@ -174,3 +174,9 @@ She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("Wha
 - DECISION (Negin, 2026-12-01): D4c stays EXACTLY as she made it. Do NOT cover/hide the red cross or banknote marks in the edit. Do not alter approved shots without her say.
 - EP02 D6a-D15 saved (2026-12-01). FLAGS noticed (NOT fixed, she decides): real-looking US flag in D7a and D7c (plus a blue/red/white flag), "LEGO"-looking embossing on chair/bricks in D7a and top-left bricks of D15. Hour 1 (R1-R6) shots still to make.
 - EP02 PART 1 COMPLETE (2026-12-01): all shots C0, H1-H10, D1-D15, R1-R6 (+R2a2) saved in assets/what-if/shots/ep02/ (43 images + C0). Notes (not changed): R3 houses were already lit (wave shown only as blue line); studs on R6 rooftop may carry embossed lettering; D7a/D7c flags. Next: shot list part 2 (Day 1, Week 1, Month 1, Month 3, ...). Voices still to be recorded by her.
+
+## YouTube Studio AI review of EP01 (8.5/10) - what we adopt for EP02+ (2026-12-01)
+- Keep the hook structure (promise Year 5 early); optionally test a visual Year-5 teaser clip in the hook later.
+- Science stations / dialogue shots: never leave the left picture static more than 8-10 s: slow zoom or cut to a wider shot.
+- END: leave 8-10 s clean tail (hold last scenic shot, no talking over key art) so end-screen cards fit (YouTube end screens last 5-20 s). We use NO music (the AI review wrongly mentioned music).
+- After EP02 is out: end-screen link to EP01.
