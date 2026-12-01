@@ -1,0 +1,59 @@
+# EP02 - prompts D1 to D5 (7 images: D1, D2, D3, D4a, D4b, D4c, D5) - copy and paste
+
+References: Core = your C0 robot-head image (D1, D5). No Bo in these shots. Send each result with its shot ID. Check for printed text on bricks and screens.
+
+### D1  "Let's be clear about how this starts. Nobody takes over. We hand it over."  (7s)
+- Camera: Slow push-in
+- Attach: Core (C0)
+- Source: NEW
+```
+WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. Sunny cheerful day in the toy-brick plaza. A minifigure mayor with a sash and a top hat stands on the steps of the pedestal and willingly holds up a big golden key with both hands. From the pedestal of the Core (exactly as in the reference image: a giant friendly robot head monument built from white and light-blue plastic bricks, two large round glowing blue eyes, a small smile line, standing on a dark brick pedestal with a glowing blue base) a white brick robotic hand gently reaches down with an open palm to receive the key. Around them a happy crowd of minifigures applauds and cheers, some waving small blank colored flags, confetti in the air. Everyone is smiling. The mood is friendly, voluntary and proud. Medium shot, the key and the robot hand are the main focus. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D2  "One city lets an AI run its traffic lights. It works."  (4s)
+- Camera: Slow push-in
+- Attach: none
+- Source: NEW
+```
+WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. Medium aerial shot of one busy toy-brick intersection at golden hour. All four traffic lights show green in the direction of the traffic, cars, a bus and a tram flow through without a single car stopping, and on top of every traffic light pole sits a small glowing blue node box with a soft blue light. Thin faint blue lines run along the road between the poles. Clean, orderly and efficient, a few minifigure pedestrians crossing calmly. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D3  "Another lets it balance the power grid. It works."  (4s)
+- Camera: Slow side pan
+- Attach: none
+- Source: NEW
+```
+WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. Medium aerial dusk view of two toy-brick neighborhoods side by side. On the left a brick wind turbine farm and solar panels produce lots of power with bright glowing blue energy; on the right a dim neighborhood whose windows are just starting to go dark. A thick glowing blue line flows along the power lines from the left to the right, and as it reaches the dim houses their windows light up one by one with warm yellow light. Small glowing blue node boxes sit on the pylons. Balanced, magical and calm. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D4a  "Then hospitals."  (1.5s)
+- Camera: Quick push-in
+- Attach: none
+- Source: NEW
+```
+WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. A modern toy-brick hospital building with a white and blue facade and an ambulance parked out front (no cross symbol anywhere), a small glowing blue node box above the entrance, a nurse minifigure walking in. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D4b  "Then farms."  (1.5s)
+- Camera: Quick push-in
+- Attach: none
+- Source: NEW
+```
+WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. A toy-brick farm field with neat green rows, a small autonomous tractor and a flying drone over the crops, a tiny glowing blue node box on a post at the field edge, golden sunlight. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D4c  "Then government budgets."  (2s)
+- Camera: Quick push-in
+- Attach: none
+- Source: NEW
+```
+WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. A toy-brick government office with a large desk, stacks of blank ledgers and coins, a glass panel showing glowing blue bars and lines (no numbers, no text), an official minifigure in a suit watching it. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
+
+### D5  "Every step makes sense. So countries start sharing their systems, and one global AI begins coordinating everything that affects everyone."  (9s)
+- Camera: Slow rotate / push-in
+- Attach: Core
+- Source: NEW
+```
+WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. A large toy-brick globe on a pedestal in a dark room, glowing blue lines connecting small brick cities across the continents like a network, at the top of the globe stands a small version of the Core (exactly as in the reference image: a giant friendly robot head monument built from white and light-blue plastic bricks, two large round glowing blue eyes, a small smile line, standing on a dark brick pedestal with a glowing blue base), dramatic blue lighting. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no watermark.
+```
