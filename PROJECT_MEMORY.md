@@ -161,3 +161,10 @@ Negin wondered whether to open a NEW channel instead of renaming Ray. Advice giv
 
 ## 2026-11-30 night: channel DELETED by Negin
 She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("What if with Bo", 1 video, 4 subs) via Google Account > Remove YouTube content. Deletion in progress (minutes to days). Next: she creates a NEW channel "What if with Bo" (@WhatIfWithBo if free), re-uploads EP01 using research/what-if/new-channel-pack.md + ep01-UPLOAD-READY.md. EP02 AI script v3 still waiting for her approval.
+
+## EP02 production notes (2026-12-01)
+- Core (the AI) = giant friendly robot head monument (white + light-blue bricks, two round glowing blue eyes, small smile, dark pedestal with glowing blue base). Reference images: C0 (day/dusk plaza) and H1 (night, all windows dark, no people) - approved by Negin. Core eyes stay BLUE in every shot (red = evil robots, only used in H8 parade).
+- WORLD RULE in every prompt: whole world is plastic bricks, people are minifigures only (no real humans, no real city).
+- H3 approved (official with gold-bars briefcase, robot hand raised in STOP gesture). EDIT TODO: ~0.5 s red flash/ring + prohibition mark around the briefcase on "bribe", plus short "rejected" alert sound (reuse ep01 alert).
+- EP02 shot list part 1: research/ep02-shotlist-part1.md (+ prompts H2-H5e in ep02-prompts-H2-H5.md). Script v4 = research/what-if/ep02-AI-SCRIPT-v4.txt (approved with her 3 fixes). EP02 HUD idea: AI CONTROL % vs HUMAN SAY bars.
+- Channel is now NEW: "What if with Bo", @What_if_Bo (account ngnzoyousefin@gmail.com), Windsor account id 142082 connected. EP01 re-uploaded, scheduled to go public 7pm Romania time. Phone verified by voice call.
