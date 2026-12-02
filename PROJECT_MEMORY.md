@@ -181,3 +181,4 @@ She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("Wha
 - END: leave 8-10 s clean tail (hold last scenic shot, no talking over key art) so end-screen cards fit (YouTube end screens last 5-20 s). We use NO music (the AI review wrongly mentioned music).
 - After EP02 is out: end-screen link to EP01.
 - RULE (Negin, 2026-12-02): NEVER reuse existing footage/shots to save images. Every shot of a script beat gets its own NEW image (she complained twice: ep01 Month 3/outro and ep02 Day1/Week1). Do not propose "reuse H6/R6/D15" again. Day 1/Week 1 now = 13 new images (8 in ep02-prompts-DAY1-WEEK1.md + 5 in ep02-prompts-DAY1-WEEK1-extra.md).
+- EP02 Day1/Week1 shots saved (2026-12-02): Y2a, Y2b, Y3, Y5, W1, W4 (hiring: blue vs orange shirts, not gender), W5, W6. STILL TO MAKE: Y1, Y4, Y6, W2, W3 (prompts in ep02-prompts-DAY1-WEEK1-extra.md). Flag: Y2b has small flag + "SCHOOL" lettering on the school; W4 machine gauge has tiny lettering.
