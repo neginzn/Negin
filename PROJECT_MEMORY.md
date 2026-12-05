@@ -190,5 +190,5 @@ She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("Wha
 ## EP02 status (2026-12-05)
 - ALL EP02 images saved in assets/what-if/shots/ep02/ (138 files: C0,H*,D*,R*,Y*,W*,M*,J*,K*,V1-18,T1-10,P1-7,Z1-9,Q1-11,O1-5).
 - Voice list: research/what-if/ep02-VOICE-LIST.md (143 numbered lines). Negin records in "parts" (several lines per mp3), not per line.
-- Voices received so far: Hook + The Deal + Hour 1 + Day 1 + Week 1 = lines 001-050 (map_part1/2/3.json) (raw in assets/what-if/voice/ep02/raw, per-line clips in .../lines via tools/what_if/split_voice.py, mapping in map_part1.json). Remaining: line 051 onward (Month 1 ... Outro).
+- Voices received so far: Hook + The Deal + Hour 1 + Day 1 + Week 1 + Month 1 = lines 001-063 (map_part1..4.json). NOTE line 062 missing its last 2 sentences ("It's not a prediction. It's a warning about badly defined goals.") - asked Negin to record just that tail (raw in assets/what-if/voice/ep02/raw, per-line clips in .../lines via tools/what_if/split_voice.py, mapping in map_part1.json). Remaining: line 064 onward (Month 3 ... Outro).
 - Whisper (faster-whisper small.en) venv at /tmp/claude-0/wv is session-local; reinstall with pip if needed.
