@@ -15,7 +15,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ep02_shots import SHOTS, HUD, SECTION_TITLES
-from ep02_crops import CROPS
+from ep02_extra import EXTRA
 import ep02_panels as PN
 
 REPO = '/home/user/Negin'
@@ -66,28 +66,31 @@ def E(sid, off=0.0): return SHOT[sid]['t1'] + off
 
 # ------------------------------------------------------------------ camera segments
 def cam_of(style):
-    # (zoom0, zoom1, cx0, cy0, cx1, cy1) centres in image fractions
-    return {'in': (1.0, 1.10, .5, .5, .5, .5), 'out': (1.11, 1.0, .5, .5, .5, .5), 'punch': (1.0, 1.18, .5, .5, .5, .5),
-            'inL': (1.04, 1.16, .56, .5, .44, .5), 'inR': (1.04, 1.16, .44, .5, .56, .5), 'panL': (1.12, 1.12, .6, .5, .4, .5),
-            'panR': (1.12, 1.12, .4, .5, .6, .5), 'up': (1.1, 1.1, .5, .6, .5, .4)}[style]
-WIDE_CYCLE = ['in', 'inL', 'out', 'inR', 'panR', 'panL']
+    # (zoom0, zoom1, cx0, cy0, cx1, cy1): only gentle moves (Negin: too many zooms are not wanted)
+    return {'in': (1.0, 1.06, .5, .5, .5, .5), 'out': (1.07, 1.0, .5, .5, .5, .5), 'punch': (1.0, 1.12, .5, .5, .5, .5),
+            'inL': (1.03, 1.08, .53, .5, .47, .5), 'inR': (1.03, 1.08, .47, .5, .53, .5), 'panL': (1.06, 1.06, .54, .5, .46, .5),
+            'panR': (1.06, 1.06, .46, .5, .54, .5), 'up': (1.05, 1.05, .5, .54, .5, .46)}[style]
+def sentence_cuts(s, n):
+    """times (n-1) near even splits that sit on sentence starts of the spoken words"""
+    ws = [w for l in TL['lines'] if l['g1'] > s['t0'] and l['g0'] < s['t1'] for w in l['words'] if s['t0'] + 1.0 < w['s'] < s['t1'] - 1.0]
+    starts = [ws[i]['s'] for i in range(1, len(ws)) if ws[i - 1]['w'].rstrip('"\u201d\u2019\'').endswith(('.', '?', '!'))]
+    d = s['t1'] - s['t0']; cuts = []
+    for j in range(1, n):
+        tgt = s['t0'] + d * j / n
+        cands = [t for t in starts if t > (cuts[-1] if cuts else s['t0']) + 2.5]
+        cuts.append(min(cands, key=lambda t: abs(t - tgt)) - 0.12 if cands else tgt)
+    return cuts
 segs = []
+SEGIMG = []
 for s in sh:
     d = s['t1'] - s['t0']
-    if d <= 6.6: n = 1
-    else: n = int(math.ceil(d / 5.2))
-    crops = list(CROPS.get(s['id'], [(0.30, 0.5), (0.70, 0.5)]))
-    ci = 0; wi = 0
-    for j in range(n):
-        a = s['t0'] + d * j / n; b = s['t0'] + d * (j + 1) / n
-        if j == 0: cam = cam_of(s['cam'])
-        elif j % 2 == 1:      # crop
-            cx, cy = crops[ci % len(crops)]; ci += 1
-            z = 1.62; drift = 0.025 * (1 if ci % 2 else -1)
-            cam = (z, z * 1.07, cx, cy, cx + drift, cy)
-        else:                 # a different wide
-            wi += 1; cam = cam_of(WIDE_CYCLE[(wi + len(segs)) % len(WIDE_CYCLE)])
-        segs.append(dict(shot=s, a=a, b=b, cam=cam, j=j, crop=(j % 2 == 1)))
+    extra = [e for e in EXTRA.get(s['id'], []) if os.path.exists(IMG + e + '.jpg')]
+    ids = [s['id']] + extra
+    cuts = sentence_cuts(s, len(ids)) if len(ids) > 1 else []
+    bounds = [s['t0']] + cuts + [s['t1']]
+    for j, iid in enumerate(ids):
+        style = s['cam'] if j == 0 else ['in', 'inL', 'out', 'inR'][j % 4]
+        segs.append(dict(shot=s, a=bounds[j], b=bounds[j + 1], cam=cam_of(style), j=j, crop=False, img=iid))
 
 _img = {}
 def load_img(sid):
@@ -96,7 +99,7 @@ def load_img(sid):
 
 def render_seg(sg, t, w=None, h=None):
     w = w or W; h = h or H
-    im = load_img(sg['shot']['id']); ih, iw = im.shape[:2]
+    im = load_img(sg['img']); ih, iw = im.shape[:2]
     p = eio(clamp((t - sg['a']) / max(0.01, sg['b'] - sg['a'])))
     z0, z1, x0, y0, x1, y1 = sg['cam']
     z = lerp(z0, z1, p); cx = lerp(x0, x1, p); cy = lerp(y0, y1, p)
@@ -432,8 +435,8 @@ TR_D = {'cut': 0.0, 'dis': 0.26, 'dip': 0.7, 'flash': 0.2, 'glitch': 0.34, 'blac
 def footage(t, si):
     sg = segs[si]; s = sg['shot']
     fr = render_seg(sg, min(t, sg['b'] + 5)).copy(); k = t - sg['a']
-    if sg['j'] > 0 and k < 0.12 and si > 0:               # tiny dissolve between cuts of the same shot
-        pv = render_seg(segs[si - 1], segs[si - 1]['b']); cv2.addWeighted(fr, eio(k / 0.12), pv, 1 - eio(k / 0.12), 0, dst=fr)
+    if sg['j'] > 0 and k < 0.4 and si > 0:               # dissolve into the next picture of the same shot
+        pv = render_seg(segs[si - 1], segs[si - 1]['b']); cv2.addWeighted(fr, eio(k / 0.4), pv, 1 - eio(k / 0.4), 0, dst=fr)
     elif sg['j'] == 0 and si > 0:
         tr = s['tr']; d = TR_D[tr]; kk = t - s['t0']
         if tr == 'dis' and kk < d:
