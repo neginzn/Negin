@@ -186,3 +186,9 @@ She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("Wha
 - EP02 Month 1 (M1-M8) + Month 3 (J1-J6) saved (2026-12-02). Minor flags (not changed): J1 left calendars have tiny printed lettering; J2 documents show text-like lines. STILL TO MAKE: Year 1 K1-K7 (K4 prompt was rewritten), then Year 7, Year 10, Year 25, Year 100, How could it happen, Outro.
 - EP02 Year 1 (K1-K7) saved (2026-12-02). Notes: K2/K3 minifigure has greenish/odd skin in K3 (blue light); K1 stud-embossed wall is large (fine). NEXT: shot list for YEAR 7, YEAR 10, YEAR 25, YEAR 100, HOW COULD IT REALLY HAPPEN, OUTRO.
 - EP02 prompts for the REST of the video written (2026-12-02), all NEW images: Y7 (V1-V18), Y10 (T1-T10), Y25 (P1-P7), Y100 (Z1-Z9), HOW COULD IT HAPPEN (Q1-Q11), OUTRO (O1-O5; O3 keeps right third clean for end screen) = 60 images. Files: research/what-if/ep02-prompts-Y7.md, -Y10.md, -Y25.md, -Y100.md, -HOWITHAPPEN-OUTRO.md. After images: she records voices (ElevenLabs, numbered per script v4), then Claude edits (HUD idea: AI CONTROL vs HUMAN SAY bars, no music, SFX, motion graphics, 10 s clean tail).
+
+## EP02 status (2026-12-05)
+- ALL EP02 images saved in assets/what-if/shots/ep02/ (138 files: C0,H*,D*,R*,Y*,W*,M*,J*,K*,V1-18,T1-10,P1-7,Z1-9,Q1-11,O1-5).
+- Voice list: research/what-if/ep02-VOICE-LIST.md (143 numbered lines). Negin records in "parts" (several lines per mp3), not per line.
+- Voices received so far: Hook + The Deal + Hour 1 = lines 001-029 (raw in assets/what-if/voice/ep02/raw, per-line clips in .../lines via tools/what_if/split_voice.py, mapping in map_part1.json). Remaining: line 030 onward (Day 1 ... Outro).
+- Whisper (faster-whisper small.en) venv at /tmp/claude-0/wv is session-local; reinstall with pip if needed.
