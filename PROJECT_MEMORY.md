@@ -210,3 +210,4 @@ She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("Wha
 - (2026-12-06) Thumbnail font lesson: Anton rejected; her reference ~ Big Shoulders Display 900 (tools/what_if/bigshoulders900.woff, thumb_flat_r.py with FONT/EMB env). Finals R1-R3.
 - (2026-12-06) Thumbnail font for ALL episodes = Bebas Neue (as EP01, her decision; tools/what_if/bebas.woff, thumb_flat_r.py FONT=bebas.woff EMB=2). Finals S1-S3.
 - (2026-12-06) RULE: thumbnail text must NEVER be bottom-right (YouTube duration badge covers it). Use top-right/top-left. Private videos look faded in her channel list (normal). Finals T1-T3.
+- (2026-12-06) Thumb RULE 2: text must not touch the Core head either (keep right of x=780 of 1280). Finals U1-U3.
