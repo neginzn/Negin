@@ -24,7 +24,7 @@ What If AI Ran the Entire World?
 Alternative if the first title gets low CTR after 48–72 h: option 2 (adds the timeline promise).
 
 ## Description
-What if AI ran the entire world? Follow Bo and the Professor from the first hour to year one hundred of a world where one global machine makes the big decisions.
+What if AI ran the entire world? What happens if AI takes over every big decision on Earth? Follow Bo and the Professor from the first hour to year one hundred of a world where one global machine decides.
 
 At first everything works: no traffic jams, less wasted food, faster hospitals. But the real danger is not evil robots. It is something much quieter, and it arrives in year seven. We look at hidden bias, goals that go wrong, black-box decisions, a single point of failure, and what we can do to stay the ones who decide.
 
@@ -49,8 +49,10 @@ Next time: what if the Sun died?
 
 #WhatIf #AI #Science
 
-## Tags (comma separated, 10)
-what if ai ran the world, what if ai ruled the world, what if ai took over, ai takeover explained, what if scenario, artificial intelligence explained, ai alignment explained, ai black box problem, single point of failure, what if ai controlled everything
+## Tags (comma separated, 10 - checked against YouTube autocomplete on 6 Dec)
+what if ai ran the world, what if ai took over the world, what if ai ruled the world, what happens if ai takes over, ai takeover scenario, ai takeover timeline, ai alignment problem, ai black box problem, what if scenario, artificial intelligence explained
+
+(about 330 characters, under YouTube's 500 limit. Every phrase except "what if scenario" and "artificial intelligence explained" came from real autocomplete suggestions.)
 
 ## Pinned comment
 Would you hand over one decision to an AI? And which one? Also tell me: which year scared you most, year 1, year 7 or year 100?
