@@ -63,11 +63,22 @@ def clean(w):
     f = int(0.012 * SR); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
     return np.tanh(y * 1.1) / 1.1
 
+# ---- per-line fixes (Negin heard a 'bug' at 4:17-4:18: a quiet hiss blip + a 1 s dead pause between lines 37 and 38)
+HEAD_SKIP = {'38': 0.12}      # drop the hiss blip before 'Scientists'
+TAIL_CUT = {'37': 0.30}       # keep only 0.30 s after 'dark.'
+cache_p0 = WORK + '/lines_words.json'
+cache0 = json.load(open(cache_p0)) if os.path.exists(cache_p0) else {}
+if '38' in cache0: del cache0['38']
+json.dump(cache0, open(cache_p0, 'w'))
 # ---- build
 placed = []; t = 0.5; chunks = []
 prev = None
 for k, i in enumerate(ORDER):
     y = clean(load(fname(i)))
+    if str(i) in TAIL_CUT and str(i) in cache0 and cache0[str(i)]:
+        e_ = int((cache0[str(i)][-1][2] + TAIL_CUT[str(i)]) * SR); y = y[:e_].copy(); f_ = int(0.02 * SR); y[-f_:] *= np.linspace(1, 0, f_)
+    if str(i) in HEAD_SKIP:
+        y = y[int(HEAD_SKIP[str(i)] * SR):].copy(); f_ = int(0.012 * SR); y[:f_] *= np.linspace(0, 1, f_)
     if prev is not None:
         if i in SEC_GAP: gap = SEC_GAP[i]
         elif i == '62b': gap = 0.12
