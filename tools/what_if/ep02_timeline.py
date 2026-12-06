@@ -23,7 +23,6 @@ TEXT['62b'] = "It's not a prediction, it's a warning about badly defined goals."
 TEXT[140] = "Are we using AI to make better decisions, or are we slowly letting it decide what matters?"
 
 ORDER = [i for i in range(1, 144) if i not in (138, 139)]
-ORDER.insert(ORDER.index(62) + 1, '62b')
 SECTION_START = {1: 'hook', 8: 'deal', 22: 'hour1', 30: 'day1', 40: 'week1', 51: 'month1', 64: 'month3', 73: 'year1',
                  82: 'year7', 96: 'year10', 107: 'year25', 115: 'year100', 125: 'how', 140: 'outro'}
 SEC_GAP = {8: 1.7, 22: 1.4, 30: 1.3, 40: 1.3, 51: 1.3, 64: 1.3, 73: 1.3, 82: 2.2, 96: 1.5, 107: 1.3, 115: 1.3, 125: 1.4, 140: 1.5}

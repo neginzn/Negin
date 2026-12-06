@@ -24,10 +24,10 @@ SHOTS = [
  # ---- HOUR 1
  ('R1', 22, None, 'dip', 'in'),
  ('R2a', 23, None, 'dis', 'in'), ('R2a2', 23, 'A busy road', 'dis', 'in'), ('R2b', 23, 'An empty road', 'dis', 'in'),
- ('R3', 24, None, 'dis', 'inL'), ('R4', 25, None, 'dis', 'inR'), ('R5', 26, None, 'dis', 'in'), ('R6', 29, None, 'dis', 'in'),
+ ('R3', 24, None, 'dis', 'inL'), ('R4', 25, None, 'dis', 'inR'), ('R5', 26, None, 'dis', 'in'), ('R6', 27, None, 'dis', 'in'),
  # ---- DAY 1
  ('Y1', 30, None, 'dip', 'out'), ('Y2a', 31, 'And food', 'dis', 'in'), ('Y2b', 31, 'The AI tracks', 'dis', 'inR'),
- ('Y3', 32, None, 'dis', 'inL'), ('Y4', 34, None, 'dis', 'in'), ('Y5', 36, None, 'dis', 'in'), ('Y6', 39, None, 'dis', 'in'),
+ ('Y3', 32, None, 'dis', 'inL'), ('Y4', 34, None, 'dis', 'in'), ('Y5', 35, None, 'dis', 'in'), ('Y6', 39, None, 'dis', 'in'),
  # ---- WEEK 1
  ('W1', 40, None, 'dip', 'in'), ('W2', 41, None, 'dis', 'in'), ('W3', 42, None, 'dis', 'inL'), ('W4', 44, None, 'dis', 'in'),
  ('W5', 45, None, 'dis', 'in'), ('W6', 49, None, 'dis', 'in'),
