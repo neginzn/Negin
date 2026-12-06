@@ -58,7 +58,7 @@ what if ai ran the world, what if ai took over the world, what if ai ruled the w
 Would you hand over one decision to an AI? And which one? Also tell me: which year scared you most, year 1, year 7 or year 100?
 
 ## Thumbnail
-Made 6 Dec (v2, from her own Flow bases): assets/what-if/thumbs/ep02/F1_EARTH_AI_RULES.jpg (main, = THUMBNAIL_FINAL_ep02.jpg), F2_EARTH_YEAR_7.jpg, G1_SPLIT_AI_RULES.jpg, G2_HUMANS_VS_MACHINE.jpg; first set E1-E3 (V1 base) also kept. 1280x720. Use 3 in Test & Compare (YouTube allows 3).
+Made 6 Dec (v3, curiosity hooks that do NOT repeat the title): assets/what-if/thumbs/ep02/H1_YEAR1_VS_YEAR7.jpg, H2_NOBODY_CAN_FIX_IT.jpg (main = THUMBNAIL_FINAL_ep02.jpg), H3_YOUD_VOTE_FOR_IT.jpg, H4_PERFECT_UNTIL_YEAR_7.jpg (script tools/what_if/thumb_ep02c.py). Older sets E*/F*/G* rejected by her (text not attractive). Use H1+H2+H4 in Test & Compare.
 
 ## Studio settings
 Visibility: Private (then schedule). Audience: Made for kids = NO. Altered/synthetic content: YES (AI-generated visuals and voice). Language: English. Category: Education. Playlist: What If with Bo.
