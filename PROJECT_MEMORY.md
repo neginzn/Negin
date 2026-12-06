@@ -205,3 +205,4 @@ She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("Wha
 - (2026-12-06) Thumbnail v4 accepted direction: boxed text = amateur (rejected). Pro style = Anton, gradient+thick outline+3D extrusion+glow, placed in EMPTY sky built into the base image (ask her for bases with empty space). Main: J1 TOTAL CONTROL.
 - (2026-12-06) HER thumbnail text style (ref saved thumbs/ep02/ref_her_style_total_control.png): flat huge Anton, TOTAL white + CONTROL cyan (0,238,255), thick black outline + soft shadow, no tilt, no 3D. Tool: tools/what_if/thumb_flat.py. Waiting for her Flow-edited base with scared Bo (K-edit prompt).
 - (2026-12-06) Thumbnails M1 (dusk, scared Bo, main) + M2 (earth, scared Bo) with her flat white+cyan TOTAL CONTROL bottom-right (tools/what_if/thumb_flat_r.py); text never touches heads.
+- (2026-12-06) Final thumbnail now M3 = M2 (earth, scared Bo) with Bo brightened (tools/what_if/thumb_m2bright.py) + TOTAL CONTROL. She liked M2 style.
