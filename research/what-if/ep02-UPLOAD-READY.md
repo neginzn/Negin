@@ -56,7 +56,7 @@ what if ai ran the world, what if ai ruled the world, what if ai took over, ai t
 Would you hand over one decision to an AI? And which one? Also tell me: which year scared you most, year 1, year 7 or year 100?
 
 ## Thumbnail
-Not made yet (ask Bo first). Idea: Core (the friendly robot head) big on one side with a crown or a calm smile, Bo small and worried on the other, red arrow to a date strip "YEAR 7". Make 2–3 versions for Test & Compare.
+Made 6 Dec: assets/what-if/thumbs/ep02/E1_AI_RULES_THE_WORLD.jpg (main, copied to THUMBNAIL_FINAL_ep02.jpg), E2_YEAR_7.jpg, E3_NOT_EVIL_ROBOTS.jpg (1280x720, base = V1). Use all 3 in Test & Compare.
 
 ## Studio settings
 Visibility: Private (then schedule). Audience: Made for kids = NO. Altered/synthetic content: YES (AI-generated visuals and voice). Language: English. Category: Education. Playlist: What If with Bo.
