@@ -7,7 +7,7 @@ Source: her / her boyfriend's Persian script, translated 1:1 (6 Dec 2026). ASR g
 
 ## [HOOK]
 
-001 | NARRATOR | The woman at the center of this story is Sarah Evans. Inside the home of her friend and neighbor Benny, whom she looked after, she walked into a terrifying and mysterious scene. It looked like someone had stabbed Benny more than thirty times, in different parts of his body, and butchered him inside his own home. The killer had escaped without leaving a trace.
+001 | NARRATOR | The woman at the center of this story is Sarah Evans. Inside the home of her friend Benny, she walked into a terrifying and mysterious scene. It looked like someone had stabbed Benny more than thirty times, in different parts of his body, and butchered him inside his own home. The killer had escaped without leaving a trace.
 
 002 | NARRATOR | And no one around Benny would take the blame. Everyone who knew him pointed the finger at someone else. The detectives were facing one of the most complicated cases of their careers.
 
