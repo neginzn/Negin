@@ -7,7 +7,7 @@ Source: her / her boyfriend's Persian script, translated 1:1 (6 Dec 2026). ASR g
 
 ## [HOOK]
 
-001 | NARRATOR | The woman at the center of this story is Sarah Owens. Inside the home of her friend Benny, she walked into a terrifying and mysterious scene. It looked like someone had stabbed Benny more than thirty times, in different parts of his body, and butchered him inside his own home. The killer had escaped without leaving a trace.
+001 | NARRATOR | The woman at the center of this story is Sarah Evans. Inside the home of her friend and neighbor Benny, whom she looked after, she walked into a terrifying and mysterious scene. It looked like someone had stabbed Benny more than thirty times, in different parts of his body, and butchered him inside his own home. The killer had escaped without leaving a trace.
 
 002 | NARRATOR | And no one around Benny would take the blame. Everyone who knew him pointed the finger at someone else. The detectives were facing one of the most complicated cases of their careers.
 
@@ -18,7 +18,7 @@ Source: her / her boyfriend's Persian script, translated 1:1 (6 Dec 2026). ASR g
 
 ## [THE SCENE]
 
-005 | NARRATOR | A few minutes after the call, police officers arrive. They find Sarah Owens, the woman who made the call, standing at the front door. The ground floor of the house is a mess, and every cabinet door is open.
+005 | NARRATOR | A few minutes after the call, police officers arrive. They find Sarah Evans, the woman who made the call, standing at the front door. The ground floor of the house is a mess, and every cabinet door is open.
 
 006 | NARRATOR | Very quickly, the officers go up the stairs, and there is blood everywhere. In his bedroom, on the floor, lies the body of 69-year-old Benny King.
 
@@ -177,7 +177,7 @@ Source: her / her boyfriend's Persian script, translated 1:1 (6 Dec 2026). ASR g
 1. First sentence adapted: the Persian said "the woman you SEE in this film" - our video has no real footage of her, so it now says "the woman at the center of this story".
 2. Names corrected to the news spelling: Jason Shockley (transcript: Shackelford/Shaklee), Benny (Benjamin) King, Gary Ballis (the script only says Gary). "Akron" fixed.
 3. Garbled in the transcript, my best reading: "Jaybird" (nickname), "bank cards" (transcript: "آبربانک"), "turn off the recorder" (the condition Jason asks for; the Persian never says it), "ran up the stairs and pushed Benny back into his room".
-4. NOT found in news (came from the transcript, probably a TV episode): the brothers Justin and Johnny, daughter Patricia, "Sarah Owens", Jaybird, the 33 / 20+ stab counts, 45 minutes alone, DNA under the nails, the interrogation quotes, Patricia's final statement. Keep only if the original writer has a source.
+4. NOT found in news (came from the transcript, probably a TV episode): the brothers Justin and Johnny, daughter Patricia, "Sarah Evans", Jaybird, the 33 / 20+ stab counts, 45 minutes alone, DNA under the nails, the interrogation quotes, Patricia's final statement. Keep only if the original writer has a source.
 5. The script names innocent/cleared people (Justin, Johnny, Sarah, Patricia). Their full names are NOT used, only first names. Safer option: "one of his brothers", "a family friend".
 6. The script has no ending call-to-action. Suggested outro (not added): "If this case disturbed you, subscribe to Stranger Files for a new real case every week."
 7. Patricia's last statement is very graphic ("die a hundred times a day"). Cut or keep: her choice.

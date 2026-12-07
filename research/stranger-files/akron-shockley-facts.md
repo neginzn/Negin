@@ -26,3 +26,11 @@ Sources: https://www.news5cleveland.com/news/local-news/akron-canton-news/akron-
 - Own graphics: Akron map with pins (Kent Court, Wilmot Street), timeline (8 Apr -> 21 May -> arrest -> plea -> 18 Apr 2022), document/typewriter cards, evidence-board.
 - Her Flow images: house at night, police tape, empty street, interview room (no identifiable real faces).
 - Real footage only if licensed/CC/public-domain (court stream, government). News station clips are copyrighted: do not use.
+
+## CORRECTIONS from Negin (7 Dec 2026) + my checks
+- Woman who found the scene = **Sarah Evans** (NOT Owens). She is **Jason Shockley's mother** and was caretaker/helper of both victims (Cleveland19, Cinemaholic). Search confirms: "his mother was their caretaker"; she lived a few doors down from King and checked on him almost daily. Name "Evans" only in blog-level sources -> use as given by Negin/boyfriend script, hedge "according to reports".
+- "30+ stab wounds": source = King's daughter Patricia Jodon in court ("33 times"). Official autopsy: "multiple incised wounds to the head". Both victims had defensive wounds. => say "according to his daughter".
+- Gary Ballis = SECOND victim, 21 May 2020, Wilmot St. Not part of 8 April. Two separate murders, one defendant.
+- King: 69, Marine veteran, disabled since 2008, lived alone, saved $3,000 in a coffee can for his cremation; money = motive (Negin's source; not yet confirmed by me).
+- Timeline: arrest 22 May 2020 -> plea 2 Mar 2022 -> sentence 18 Apr 2022: life, parole after 25 y. Now Southern Ohio Correctional Facility.
+- 2016: Shockley escaped Glenwood Jail (Summit Co.) on 19 Aug 2016 with Daniel Perkins, posing as trustees (News5 Cleveland; he was held for safecracking/theft/B&E). Perkins caught fast. Not found: whether Shockley was recaptured -> check before saying. Real news footage exists but is copyrighted.
