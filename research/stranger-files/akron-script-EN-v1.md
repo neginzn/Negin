@@ -101,7 +101,7 @@ Source: her / her boyfriend's Persian script, translated 1:1 (6 Dec 2026). ASR g
 
 ## [THE SECOND VICTIM]
 
-039 | NARRATOR | Then, on May 21st, 2020, 43 days after Benny's body was found, someone called 911 to report something suspicious. Very quickly, police officers arrived in front of Gary's house, and no matter how much they knocked and called out, no one opened the door for them. So they had to break the door and go in.
+039 | NARRATOR | Then, on May 21st, 2020, 43 days after Benny's body was found, someone called 911 to report something suspicious. Very quickly, police officers arrived in front of Gary Ballis's house, and no matter how much they knocked and called out, no one opened the door for them. So they had to break the door and go in.
 
 040 | NARRATOR | Everything was quiet, and it seemed no one was there, until the officers found the butchered body of 68-year-old Gary in one of the rooms of his house. It looked like someone had stabbed him more than 20 times, in different parts of his body. Gary's body looked like it had been there for several days.
 
@@ -132,7 +132,7 @@ Source: her / her boyfriend's Persian script, translated 1:1 (6 Dec 2026). ASR g
 
 052 | NARRATOR | The officers tried to walk very quietly, because the place was empty and every sound echoed. They also thought Jason might be armed and could shoot at them. After making sure there was no one on the ground floor, they all went up the stairs to check the upper floor. They checked every room carefully, but only one room had a locked door, and the other rooms were empty. So they guessed that Jason had to be in that room.
 
-053 | NARRATOR | In the end, after a few weeks of searching, the officers managed to find Jason Shockley in that empty room, among the trash, and arrest him. They put him in a car and took him straight to the station. They searched the place thoroughly, and found Gary's bank cards in that same room among the trash, along with several large knives, probably the very knives used to butcher Gary and Benny.
+053 | NARRATOR | In the end, the officers managed to find Jason Shockley in that empty room, among the trash, and arrest him. They put him in a car and took him straight to the station. They searched the place thoroughly, and found Gary's bank cards in that same room among the trash, along with several large knives, probably the very knives used to butcher Gary and Benny.
 
 
 ## [THE INTERROGATION]
