@@ -216,3 +216,10 @@ She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("Wha
 
 ## Bo Shorts (done)
 - tools/what_if/make_short.py (run with /tmp/claude-0/wv/bin/python). 6 Shorts in assets/what-if/shorts/ (mp4 git-ignored): EP02 S1 hook, S2 year7, S3 blackbox; EP01 S1 hook (0-19.6), S2 year5 (310.5-346), S3 iceage (654.6-697.2). Headline on top, no word captions (her no-caption rule; offer as optional).
+
+## Stranger Files - Akron (state 19 Dec 2026)
+- Script: research/stranger-files/akron-script-EN-v1.md (her text, only Owens->Evans, "Gary Ballis's house", removed "few weeks of searching"). Voice list: akron-VOICE-LIST.md (69 paras). Reference: akron-reference-corrected.md.
+- Footage: she screen-recorded a YouTuber's re-edit of the ID "Murder Tapes: Elder Murders" (parts 1-3, 5-9 received; part 4 was a failed player recording, probably not needed; sum 47:03 vs source 46:03). Source files in /tmp/akf/src (session-local; ask her to resend if lost). Burned-in red captions, grid frame, CapCut end card (~1.5 s each part), iPad bars.
+- Cleanup recipe: crop the inner card (1036x720 parts: crop=720:405:156:128 then scale 1920x1080 lanczos+unsharp); 690x480 parts need their own card box. CapCut end card must be trimmed.
+- Plan she approved: 9-s arrest hook with original sound (assets/stranger-files/akron/hook_arrest.mp4, part8 @89.9 s); rest = her ElevenLabs voice over MUTED clean footage + own crime-style motion graphics (map, timeline, dossier cards; no "suspect" label on cleared people); 3-4 original-sound clips after narration (interrogations, Sarah, Patricia). Skip crime-scene body-cam. Profanity in hook: offered bleep, her call.
+- Waiting on: her ElevenLabs voice files (001-069).
