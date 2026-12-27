@@ -10,7 +10,7 @@ CL = os.environ.get('CLEAN', '/tmp/akf') + '/part%d_clean.mp4'
 B4 = os.environ.get('B4', '/tmp/akf/b4')
 F_SANS = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'
 CROP = 'crop=1805:1015:57:0,scale=1920:1080:flags=lanczos'   # drops bottom 6% (YouTuber caption-bar edge)
-GRADE = 'eq=saturation=0.80:contrast=1.08:brightness=-0.03,vignette=PI/5,noise=alls=4:allf=t,unsharp=5:5:0.5'
+GRADE = 'eq=saturation=0.80:contrast=1.08:brightness=-0.03,vignette=PI/5,noise=alls=3:allf=t'
 ENC = ['-c:v', 'libx264', '-crf', '17', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2']
 SR = 44100; GAP = 0.45
 NODE_ENV = dict(os.environ, NODE_PATH=subprocess.check_output(['npm', 'root', '-g']).decode().strip())
@@ -50,11 +50,14 @@ def gfx(kind, spec, d):
         subprocess.run(['node', HERE + '/akron_gfx.js', kind, sp, str(d), out], check=True, env=NODE_ENV, stdout=subprocess.DEVNULL)
     return out
 
-def clip(part, start, d, zoom, out):
-    vf = CROP
+RAW = os.environ.get('CLEAN', '/tmp/akf') + '/part%d_raw.mov'
+RAWCROP = {2: 'crop=466:262:111:80', 9: 'crop=466:262:111:80'}   # her small-layout parts; others 1036x720 (card region minus 3% edges / 6% bottom caption bar)
+def clip(part, start, d, zoom, out, slow=1.0):
+    vf = RAWCROP.get(part, 'crop=662:372:187:124') + ',scale=1920:1080:flags=lanczos,hqdn3d=1.2:1.2:4:4,unsharp=7:7:0.9'
+    if slow != 1.0: vf += f',setpts={slow}*PTS,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1'
     if zoom: vf += ",fps=30,scale=w='trunc(1920*min(1.08,1+0.0004*n)/2)*2':h='trunc(1080*min(1.08,1+0.0004*n)/2)*2':eval=frame,crop=1920:1080"
     vf += ',fps=30,' + GRADE + ',format=yuv420p'
-    run(['ffmpeg', '-v', 'error', '-y', '-ss', str(start), '-t', f'{d:.3f}', '-i', CL % part, '-an', '-vf', vf, '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', out])
+    run(['ffmpeg', '-v', 'error', '-y', '-ss', str(start), '-t', f'{d / slow:.3f}', '-i', RAW % part, '-an', '-vf', vf, '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', out])
 def card_clip(kind, spec, d, out):
     g = gfx(kind, spec, d)
     run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', g + '/%04d.png', '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', out])
@@ -71,7 +74,7 @@ def section(vid, base, overlays, events, voice=True, extra_vf='null'):
     segs = []
     for n, b in enumerate(base):
         o = f'{W}/{vid}_b{n}.mp4'
-        if b[0] == 'f': clip(b[1], b[2], b[3], b[4], o)
+        if b[0] == 'f': clip(b[1], b[2], b[3], b[4], o, b[5] if len(b) > 5 else 1.0)
         else: card_clip(b[1], b[2], b[3], o)
         segs.append(o)
     lst = f'{W}/{vid}_l.txt'; open(lst, 'w').write(''.join(f"file '{x}'\n" for x in segs))
@@ -108,21 +111,21 @@ def sarah_clip():
 SELECT = sys.argv[2:] or ['001', '002', '003']
 parts = [B4 + '/s1.mp4', B4 + '/s2.mp4']; parts.append(sarah_clip())
 
-PHOTO = A + 'img/benny.jpg'
+PHOTO = A + 'img/benny.jpg'; MAPIMG = A + 'img/akron_map_dark.png'
 if '001' in SELECT:
     parts.append(section('001',
-        [('f', 2, 42.7, 2.7, 0), ('f', 1, 112.0, 0.7, 0),
+        [('f', 2, 43.3, 2.7, 0, 1.75), ('f', 1, 112.0, 0.7, 0),
          ('g', 'dossier', {'photo': PHOTO, 'photoLabel': 'BENNY KING', 'rows': [['VICTIM', 'BENNY KING'], ['AGE', '69'], ['RELATION', 'FRIEND OF THE WITNESS', 60], ['FOUND', 'APRIL 8, 2020']], 'stamp': ['VICTIM', 'HOMICIDE', 2.8], 'foot': 'AKRON, OHIO  /  APRIL 2020'}, 5.5),
-         ('g', 'bodymap', {'seed': 5}, 6.0), ('f', 1, 211.0, 2.0, 0), ('f', 7, 96.0, 3.53, 0)],
-        [('callout', {'t0': .15, 't1': 2.75, 'label': 'SARAH EVANS', 'sub': '911 CALLER', 'side': 'left', 'keys': [[0, 1235, 470, 300, 610], [2.6, 1245, 455, 300, 625]]}, 0.0, 2.9),
-         ('notrace', {'t0': .1, 't1': 3.4}, 16.95, 3.5)], []))
+         ('f', 1, 156.0, 6.0, 0, 3.2), ('f', 1, 211.0, 2.0, 0), ('f', 1, 99.3, 3.53, 0)],
+        [('callout', {'t0': .15, 't1': 2.65, 'label': 'SARAH EVANS', 'sub': '911 CALLER', 'side': 'left', 'keys': [[0, 1170, 480, 360, 600], [2.6, 1190, 470, 360, 610]]}, 0.0, 2.7),
+         ('bodymap', {'seed': 5, 'overlay': 1}, 8.9, 6.0)], []))
 if '002' in SELECT:
     parts.append(section('002',
-        [('g', 'blame', {'t1': 'NO ONE WOULD TAKE THE BLAME', 't2': '', 'stamp': ['X', '']}, 6.2), ('f', 1, 208.0, 3.0, 0), ('f', 1, 211.0, 2.0, 0)],
+        [('g', 'blame', {'t1': 'NO ONE WOULD TAKE THE BLAME', 't2': '', 'stamp': ['X', '']}, 6.2), ('f', 1, 119.5, 2.9, 0), ('f', 1, 105.0, 1.85, 0)],
         [('stampov', {'t0': .3, 'text': 'UNSOLVED', 'sub': 'APRIL 2020  -  NO ARREST'}, 6.2, 4.75)], []))
 if '003' in SELECT:
     parts.append(section('003',
-        [('g', 'map', {}, 8.6), ('f', 7, 96.0, 3.4, 0), ('f', 7, 108.0, 4.7, 0), ('f', 1, 0.0, 6.87, 0)],
+        [('g', 'map', {'mapimg': MAPIMG}, 8.6), ('f', 7, 134.0, 3.4, 0), ('f', 7, 138.0, 4.7, 0), ('f', 1, 0.0, 6.87, 0)],
         [('title', {'text': 'SERIAL KILLER?', 'sub': 'THE SAME PATTERN. THE SAME CITY.'}, 8.6, 3.4),
          ('title', {'text': 'NEXT VICTIM?', 'sub': 'NO MERCY'}, 12.0, 4.7),
          ('radar', {'text': 'UNKNOWN SUSPECT  /  LOCATION UNKNOWN'}, 16.7, 6.87)], []))
