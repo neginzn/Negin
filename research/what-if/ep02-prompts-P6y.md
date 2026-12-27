@@ -1,0 +1,9 @@
+# EP02 - 1 NEW image (replaces the footage at 13:26-13:31) - copy and paste
+
+Why: at 13:26 the voice says "different ways of thinking are how we discover new ideas, and catch old mistakes", but the picture shows a garden. This picture shows exactly that idea (new idea + a mistake being caught). The garden pictures stay for the next two sentences. File name: P6y.
+
+### P6y  "And different ways of thinking are how we discover new ideas, and catch old mistakes."
+- Attach: (none)
+```
+WORLD RULE: everything in the image is a miniature built entirely from plastic building bricks. All buildings, trees, roads, vehicles and the ground are made of bricks, and every person is a small plastic minifigure (blocky head, cylindrical body, C-shaped hands), never a real human and never a real city. Medium shot in a bright toy-brick design studio. Five very different minifigure colleagues (different hats, hair, glasses and outfits, none of them Bo or the Professor) stand around a big table that holds a glowing blue holographic blueprint of a bridge. Each one looks at it differently: one proudly holds a glowing yellow lightbulb brick above the plan as a brand-new idea, another leans in with a magnifying glass over one small amber-glowing brick on the plan that is clearly a mistake, and the others point at different parts and nod. The mood is curious, lively and cooperative. Photorealistic photograph of a miniature scene built entirely from glossy plastic building bricks, wide or medium shot (never extreme macro), every stud a perfectly smooth blank circle with no markings, no engraved or printed text on any brick, deep focus with the entire scene sharp, soft studio lighting, cinematic color grading, 8K detail, 16:9, no text, no letters, no numbers, no logos, no brand names, no flags, no red cross, no watermark.
+```
