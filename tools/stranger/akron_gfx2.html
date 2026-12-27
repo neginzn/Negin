@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IX;src:url('file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf')}
+@font-face{font-family:IB;src:url('file:///usr/share/fonts/opentype/inter/Inter-Bold.otf')}
+@font-face{font-family:JB;src:url('file:///usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf')}
+html,body{margin:0;background:transparent}canvas{display:block}</style></head><body>
+<span style="font-family:IX">.</span><span style="font-family:IB">.</span><span style="font-family:JB">.</span>
+<canvas id="c" width="1920" height="1080" style="position:absolute;left:0;top:0"></canvas><script>
+// Second-generation Akron graphics: one purpose-built design per story beat. All times in seconds from the start of the graphic.
+const W=1920,H=1080,c=document.getElementById('c').getContext('2d');
+const RED='#d8202f',INK='#f1efea',GREY='#9a9da4',PANEL='#14161b';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)};
+const IM={};window.boxes=[];
+window.load=async m=>{for(const k in m)await new Promise((r,j)=>{const i=new Image();i.onload=()=>{IM[k]=i;r()};i.onerror=j;i.src='file://'+m[k]})};
+// text helper: shrinks to maxW, and records its box so the build can test for overlaps / overflow
+function T(s,x,y,f,sz,col,{al='left',ls=0,maxW=1e9,a=1,id}={}){c.save();c.letterSpacing=ls+'px';c.font=sz+'px '+f;let w=c.measureText(s).width;while(w>maxW&&sz>12){sz--;c.font=sz+'px '+f;w=c.measureText(s).width}
+ c.globalAlpha*=a;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y);c.restore();const x0=al=='center'?x-w/2:al=='right'?x-w:x;if(s.trim()&&c.globalAlpha*a>.05){const m=c.getTransform();window.boxes.push([id||s,m.a*x0+m.e,m.d*(y-sz*.74)+m.f,w*m.a,sz*.76*m.d])}return w}
+function bg(t){const g=c.createRadialGradient(W/2,H*.45,60,W/2,H/2,H);g.addColorStop(0,'#1b1d23');g.addColorStop(1,'#07080a');c.fillStyle=g;c.fillRect(0,0,W,H)}
+function photo(k,x,y,w,h,z=1,gray=0){const i=IM[k];c.save();c.beginPath();c.rect(x,y,w,h);c.clip();if(gray)c.filter=`grayscale(${gray})`;const s=Math.max(w/i.width,h/i.height)*z,iw=i.width*s,ih=i.height*s;c.drawImage(i,x+(w-iw)/2,y+(h-ih)/2,iw,ih);c.restore();c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=2;c.strokeRect(x,y,w,h)}
+function wave(x0,x1,y,amp,t,col,on){c.save();c.strokeStyle=col;c.lineWidth=4;c.lineCap='round';for(let x=x0,i=0;x<=x1;x+=13,i++){const e=.55+.45*Math.sin(i*.37+t*2.1),v=Math.abs(Math.sin(i*1.7+t*9)*Math.sin(i*.61-t*5.3))*e,h=3+amp*v*on;c.beginPath();c.moveTo(x,y-h);c.lineTo(x,y+h);c.stroke()}c.restore()}
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function person(x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle='#23262d';c.fillRect(x,y,w,h);c.fillStyle='#4a4f5a';c.beginPath();c.ellipse(x+w/2,y+h*.4,w*.15,h*.23,0,0,7);c.fill();c.beginPath();c.ellipse(x+w/2,y+h*1.08,w*.34,h*.42,0,0,7);c.fill();c.restore();c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=2;c.strokeRect(x,y,w,h)}
+const K={
+calendar(t,D,S){bg(t);const a=ease(t/.4);c.globalAlpha=a;const cw=150,ch=122,x0=(W-7*cw)/2,y0=300;
+ T('APRIL 2020',x0,190,'IX',86,INK,{ls:2});T('JASON NOT FOUND',x0+7*cw,186,'JB',36,RED,{al:'right',ls:3,a:ease((t-.7)/.4)});
+ 'SUN MON TUE WED THU FRI SAT'.split(' ').forEach((d,i)=>T(d,x0+i*cw+cw/2,y0-32,'JB',26,GREY,{al:'center',id:'d'+i}));
+ for(let d=1;d<=30;d++){const n=d+2,x=x0+(n%7)*cw,y=y0+Math.floor(n/7)*ch;c.fillStyle=d==8||d==14?'#2a1518':PANEL;c.fillRect(x+3,y+3,cw-6,ch-6);T(''+d,x+18,y+48,'IB',36,d<15?INK:GREY,{id:'n'+d});
+  if(d==8)T('BENNY',x+cw/2,y+94,'JB',22,'#ff8088',{al:'center'});if(d==14)T('INTERVIEW',x+cw/2,y+94,'JB',20,'#ff8088',{al:'center'});
+  if(d>14){const k=cl((t-.5-(d-15)*S.step)/.16);if(k>0){c.save();c.strokeStyle=RED;c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(x+70,y+28);c.lineTo(x+70+58*k,y+28+68*k);c.stroke();c.restore()}}}},
+call(t,D,S){bg(t);const a=ease(t/.5);c.globalAlpha=a;const y=300,w=456,h=360,lx=130,rx=W-130-w;
+ person(lx,y,w,h);T('INMATE',lx+w/2,y+h+70,'IX',50,INK,{al:'center'});T('IN JAIL',lx+w/2,y+h+118,'JB',28,GREY,{al:'center',ls:3});
+ photo('jason',rx,y,w,h,1+.03*t/D);T('JASON SHOCKLEY',rx+w/2,y+h+70,'IX',50,INK,{al:'center',maxW:w});T('OUTSIDE',rx+w/2,y+h+118,'JB',28,GREY,{al:'center',ls:3});
+ const ended=t>S.end;wave(lx+w+50,rx-50,y+h/2,90,t,ended?'#5a5e67':INK,ended?0:ease((t-.5)/.5));
+ T('PHONE CALL',W/2,170,'IX',72,INK,{al:'center',ls:2});T('A FEW DAYS EARLIER',W/2,228,'JB',32,GREY,{al:'center',ls:4});},
+openline(t,D,S){bg(t);const a=ease(t/.4);c.globalAlpha=a;const w=456,h=360,y=250;
+ photo('sarah',150,y,w,h,1+.03*t/D,.35);photo('jason',W-150-w,y,w,h,1+.03*t/D,.35);
+ T('HIS MOTHER',150+w/2,y+h+66,'IX',48,INK,{al:'center'});T('JASON',W-150-w/2,y+h+66,'IX',48,INK,{al:'center'});
+ wave(150+w+50,W-150-w-50,y+h/2,S.amp*(.6+.4*ease(t/2)),t*1.25,RED,1);
+ T('THE LINE IS STILL OPEN',W/2,150,'JB',38,RED,{al:'center',ls:4});
+ const k=ease((t-S.name)/.45);if(k>0){c.fillStyle='rgba(216,32,47,.95)';c.fillRect(W/2-470*k,800,940*k,130);if(k>.95)T('"BENNY KING"',W/2,890,'IX',78,'#fff',{al:'center',ls:2,id:'nm'})}},
+missing(t,D,S){bg(t);c.globalAlpha=ease(t/.35);T('WHAT THE INMATE HEARD',250,190,'JB',36,GREY,{ls:4});
+ const rows=[[420,1,260,0,520],[700,0,330,1],[250,1,480,0,310],[560,0,260,1,300]];rows.forEach((r,i)=>{let x=250;const y=280+i*120,k=cl((t-.1-i*.22)/.5);let run=0;for(let j=0;j<r.length;j++){if(j%2)continue;const w=r[j],gap=(r[j+1]===1);const seen=cl((k*1500-run)/w);if(seen>0){if(gap||j%4==2){wave(x,x+w*seen-13,y+26,24,t+i*3+j,INK,1)}else{c.fillStyle='#050506';c.fillRect(x,y,w*seen,56);c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=2;c.strokeRect(x,y,w*seen,56)}}run+=w;x+=w+30}});
+ T('NOT EVERYTHING WAS CLEAR',250,890,'IX',82,INK,{a:ease((t-S.txt)/.4),maxW:1420})},
+records(t,D,S){bg(t);const w=722,h=570,y=190;[['j16',150,'2016','SUMMIT COUNTY SHERIFF',0],['jason',W-150-w,'2020','AKRON POLICE',S.second]].forEach(([k,x,yr,src,t0])=>{const a=ease((t-t0)/.5);if(a<=0)return;c.save();c.globalAlpha=a;c.translate(0,(1-a)*30);photo(k,x,y,w,h,1+.04*t/D);T(yr,x,y+h+100,'IX',92,INK);T(src,x+w,y+h+92,'JB',28,GREY,{al:'right',ls:1,maxW:w-280,id:src});c.restore()});
+ c.globalAlpha=ease(t/.4);T('JASON SHOCKLEY',150,130,'IX',64,INK,{ls:2});T('POLICE PHOTOS',W-150,126,'JB',34,GREY,{al:'right',ls:4})},
+release(t,D,S){bg(t);const n=ease((t-S.multi)/1.1),scale=1-.655*io(cl((t-S.multi)/1.1));
+ const scr=(x,y,s,a)=>{c.save();c.globalAlpha=a;c.translate(x,y);c.scale(s,s);c.fillStyle='#0b0c0f';c.fillRect(-800,-450,1600,900);photo('jason',-800,-450,1600,900,.62);c.fillStyle='#1c1f26';c.fillRect(-800,-450,1600,900);photo('jason',-420,-410,840,663,1);c.fillStyle=RED;c.fillRect(-800,280,1600,14);c.fillStyle='#f3f1ec';c.fillRect(-800,294,1600,156);const b=window.boxes.length;T('HAVE YOU SEEN THIS MAN?',0,374,'IX',74,'#15171b',{al:'center'});T('JASON SHOCKLEY  /  CALL AKRON POLICE',0,428,'JB',34,RED,{al:'center'});if(s<.99)window.boxes.length=b;c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=6;c.strokeRect(-800,-450,1600,900);c.restore()};
+ if(n<=0)scr(W/2,H/2,1,ease(t/.35));else for(let r=-1;r<=1;r++)for(let q=-1;q<=1;q++){const d=Math.abs(r)+Math.abs(q);scr(W/2+q*1660*scale*1.0,H/2+r*960*scale,scale,d?cl((n-.25*d)/.35):1)}},
+chip(t,D,S){const a=ease(t/.35)*cl((D-t)/.25);c.globalAlpha=a;c.fillStyle='rgba(8,9,11,.86)';c.fillRect(110,110,600,120);c.fillStyle=RED;c.fillRect(110,110,8,120);c.beginPath();c.arc(168,170,13,0,7);c.globalAlpha=a*(.45+.55*Math.abs(Math.sin(t*3)));c.fill();c.globalAlpha=a;T('CALL NOT ENDED',208,188,'IX',50,INK,{maxW:470})}
+};
+window.draw=(k,t,D,S)=>{window.boxes=[];c.globalAlpha=1;c.clearRect(0,0,W,H);c.save();K[k](t,D,S);c.restore();return 1};
+// returns text pairs that touch, or text outside the safe frame
+window.check=()=>{const b=window.boxes,o=[];b.forEach((p,i)=>{if(p[1]<40||p[2]<30||p[1]+p[3]>W-40||p[2]+p[4]>H-30)o.push(['OUT',p[0]]);for(let j=i+1;j<b.length;j++){const q=b[j];if(p[1]<q[1]+q[3]&&q[1]<p[1]+p[3]&&p[2]<q[2]+q[4]&&q[2]<p[2]+p[4])o.push(['HIT',p[0],q[0]])}});return o};
+</script></body></html>
