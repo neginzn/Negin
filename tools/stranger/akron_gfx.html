@@ -153,11 +153,18 @@ function bodymap(t,D,S){window.OV=!!S.overlay;if(S.overlay){ctx.fillStyle='rgba(
  txt(typed('DIFFERENT PARTS OF HIS BODY',.8,30,t),1060,660,'JB',30,GREY,{ls:5});
  ctx.restore();if(!S.overlay)post(t)}
 function title(t,D,S){const a=e3(t/.35),o=clamp((D-t)/.3);const g=ctx.createLinearGradient(0,H*.55,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+.85*a*o+')');ctx.fillStyle=g;ctx.fillRect(0,H*.55,W,H*.45);
- ctx.save();ctx.globalAlpha=a*o;ctx.fillStyle=RED;ctx.fillRect(110,H-290,10,170*a);txt(typed(S.text,.1,30,t),150,H-190,'IX',118,INK,{ls:3,glow:'rgba(255,40,60,.35)',gb:20});if(S.sub)txt(typed(S.sub,.1+S.text.length/30+.1,50,t),152,H-132,'JB',34,'#ff8d97',{ls:6});ctx.restore();grain(.05*a,Math.floor(t*24))}
+ ctx.save();ctx.globalAlpha=a*o;ctx.fillStyle=RED;ctx.fillRect(110,H-290,10,170*a);txt(typed(S.text,.1,30,t),150,H-190,'IX',(S.size||118),INK,{ls:3,glow:'rgba(255,40,60,.35)',gb:20});if(S.sub)txt(typed(S.sub,.1+S.text.length/30+.1,50,t),152,H-132,'JB',34,'#ff8d97',{ls:6});ctx.restore();grain(.05*a,Math.floor(t*24))}
 function radar(t,D,S){const a=e3(t/.5),o=clamp((D-t)/.3);ctx.save();ctx.globalAlpha=a*o;ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,W,H);const cx=960,cy=470,ang=t*1.7;const g=ctx.createConicGradient(ang,cx,cy);g.addColorStop(0,'rgba(255,45,61,.38)');g.addColorStop(.17,'rgba(255,45,61,0)');g.addColorStop(1,'rgba(255,45,61,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,470,0,6.283);ctx.fill();
  ctx.strokeStyle='rgba(255,70,80,.55)';ctx.lineWidth=2;for(const r of[120,240,360,470]){ctx.beginPath();ctx.arc(cx,cy,r,0,6.283);ctx.stroke()}ctx.beginPath();ctx.moveTo(cx-480,cy);ctx.lineTo(cx+480,cy);ctx.moveTo(cx,cy-480);ctx.lineTo(cx,cy+480);ctx.stroke();
  const bl=.5+.5*Math.sin(t*6);ctx.fillStyle='rgba(255,60,70,'+(.4+.6*bl)+')';ctx.beginPath();ctx.arc(cx+160,cy-110,12,0,6.283);ctx.fill();txt('?',cx+160,cy-135,'IX',44,'#fff',{al:'center'});
  txt(typed(S.text,.3,34,t),960,H-110,'JB',38,INK,{al:'center',ls:8});ctx.restore()}
-const KINDS={bodymap,title,radar,stampov,callout,tally,notrace,dossier,blame,map:mapc};
+function mapdate(t,D,S){bgCard(t);
+ if(window.MP){ctx.save();ctx.filter='brightness(2.1) contrast(1.2)';const z=1.0+.14*(t/D);ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.drawImage(window.MP,-1380+(S.dx||0),-800+(S.dy||0));ctx.restore();ctx.save();ctx.fillStyle='rgba(4,5,8,.28)';ctx.fillRect(0,0,W,H);ctx.restore();vign(.85)}
+ const a=e3(t/.5),o=clamp((D-t)/.3);ctx.save();ctx.globalAlpha=a*o;
+ for(let i=0;i<3;i++){const ph=((t*.7)+i/3)%1;ctx.strokeStyle=RED2;ctx.globalAlpha=(1-ph)*.6*a*o;ctx.lineWidth=4;ctx.beginPath();ctx.arc(1010,520,20+170*ph,0,6.283);ctx.stroke()}
+ ctx.globalAlpha=a*o;ctx.fillStyle=RED2;ctx.shadowColor=RED2;ctx.shadowBlur=30;ctx.beginPath();ctx.arc(1010,520,14,0,6.283);ctx.fill();ctx.shadowBlur=0;
+ ctx.fillStyle=RED;ctx.fillRect(110,H-290,10,170*a);txt(typed(S.text,.2,28,t),150,H-190,'IX',(S.size||104),INK,{ls:3,glow:'rgba(0,0,0,.95)',gb:16});if(S.sub)txt(typed(S.sub,.3+S.text.length/28,40,t),152,H-132,'JB',36,'#ffb0b8',{ls:6,glow:'rgba(0,0,0,.95)',gb:12});
+ ctx.restore();txt('MAP DATA  OPENSTREETMAP CONTRIBUTORS',W-60,H-40,'JB',20,'#9aa0aa',{al:'right',ls:3});post(t)}
+const KINDS={mapdate,bodymap,title,radar,stampov,callout,tally,notrace,dossier,blame,map:mapc};
 window.draw=(kind,t,D,S)=>{ctx.clearRect(0,0,W,H);KINDS[kind](t,D,S);return 1};
 </script></body></html>
