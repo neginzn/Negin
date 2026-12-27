@@ -10,8 +10,8 @@ CL = os.environ.get('CLEAN', '/tmp/akf') + '/part%d_clean.mp4'
 B4 = os.environ.get('B4', '/tmp/akf/b4')
 F_SANS = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'
 CROP = 'crop=1805:1015:57:0,scale=1920:1080:flags=lanczos'   # drops bottom 6% (YouTuber caption-bar edge)
-GRADE = 'eq=saturation=0.80:contrast=1.08:brightness=-0.03,vignette=PI/5,noise=alls=7:allf=t'
-ENC = ['-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2']
+GRADE = 'eq=saturation=0.80:contrast=1.08:brightness=-0.03,vignette=PI/5,noise=alls=4:allf=t,unsharp=5:5:0.5'
+ENC = ['-c:v', 'libx264', '-crf', '17', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2']
 SR = 44100; GAP = 0.45
 NODE_ENV = dict(os.environ, NODE_PATH=subprocess.check_output(['npm', 'root', '-g']).decode().strip())
 def run(cmd): subprocess.run(cmd, check=True)
@@ -102,36 +102,31 @@ def sarah_clip():
               cap('It is not normal.', 5.65, 7.1)]) + '[v]')
     base = f'{W}/sarah_base.mp4'
     run(['ffmpeg', '-v', 'error', '-y', '-ss', '21.9', '-t', '7.46', '-i', CL % 1, '-filter_complex', fc, '-map', '[v]', '-map', '0:a', '-af', 'afade=t=in:d=0.03,afade=t=out:st=7.38:d=0.08'] + ENC + [base])
-    spec = {'t0': 1.9, 't1': 4.0, 'label': 'SARAH EVANS', 'sub': '911 CALLER', 'side': 'right',
-            'keys': [[1.9, 200, 440, 480, 620], [2.7, 80, 240, 600, 820], [3.5, 40, 360, 800, 700], [4.2, 1000, 20, 920, 1060]]}
-    g = gfx('callout', spec, 4.2); out = f'{W}/s3.mp4'
-    sw = sfx_track([(1.95, 'whoosh'), (2.4, 'tick')] + typed_clicks(2.4, 11, 34), 7.46, 4)
-    run(['ffmpeg', '-v', 'error', '-y', '-i', base, '-framerate', '30', '-i', g + '/%04d.png', '-i', sw, '-filter_complex',
-         '[0:v][1:v]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[v];[2:a]volume=0.8[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]', '-map', '[v]', '-map', '[a]'] + ENC + [out])
+    out = f'{W}/s3.mp4'; run(['ffmpeg', '-v', 'error', '-y', '-i', base, '-c', 'copy', out])
     return out
 
 SELECT = sys.argv[2:] or ['001', '002', '003']
 parts = [B4 + '/s1.mp4', B4 + '/s2.mp4']; parts.append(sarah_clip())
 
+PHOTO = A + 'img/benny.jpg'
 if '001' in SELECT:
-    sx = 'Sarah'
     parts.append(section('001',
-        [('f', 2, 42.7, 2.7, 0), ('f', 1, 112.0, 0.7, 0), ('g', 'dossier', {'rows': [['VICTIM', 'BENNY KING'], ['AGE', '69'], ['RELATION TO WITNESS', 'FRIEND OF SARAH EVANS', 62], ['FOUND', 'APRIL 8, 2020']], 'stamp': ['VICTIM', 'HOMICIDE', 2.8], 'foot': 'AKRON, OHIO  /  APRIL 2020'}, 5.5),
-         ('f', 1, 122.0, 2.0, 0), ('f', 1, 191.0, 3.0, 0), ('f', 1, 211.0, 3.0, 0), ('f', 7, 96.0, 3.53, 0)],
+        [('f', 2, 42.7, 2.7, 0), ('f', 1, 112.0, 0.7, 0),
+         ('g', 'dossier', {'photo': PHOTO, 'photoLabel': 'BENNY KING', 'rows': [['VICTIM', 'BENNY KING'], ['AGE', '69'], ['RELATION', 'FRIEND OF THE WITNESS', 60], ['FOUND', 'APRIL 8, 2020']], 'stamp': ['VICTIM', 'HOMICIDE', 2.8], 'foot': 'AKRON, OHIO  /  APRIL 2020'}, 5.5),
+         ('g', 'bodymap', {'seed': 5}, 6.0), ('f', 1, 211.0, 2.0, 0), ('f', 7, 96.0, 3.53, 0)],
         [('callout', {'t0': .15, 't1': 2.75, 'label': 'SARAH EVANS', 'sub': '911 CALLER', 'side': 'left', 'keys': [[0, 1235, 470, 300, 610], [2.6, 1245, 455, 300, 625]]}, 0.0, 2.9),
-         ('tally', {'t0': .1, 't1': 7.4, 'n': 30, 'plus': 1}, 9.1, 7.5),
-         ('notrace', {'t0': .1, 't1': 3.4}, 16.95, 3.5)],
-        [(.3, 'whoosh')] + typed_clicks(.75, 11, 34) + [(3.4 + 2.8, 'thump'), (9.3, 'riser')] + [(9.5 + i * .075, 'tick') for i in range(30)] + [(17.05, 'whoosh'), (18.6, 'thump')]
-        + [(3.4 + .8 + i * .9 + j / 26, 'click') for i in range(4) for j in range(8)]))
+         ('notrace', {'t0': .1, 't1': 3.4}, 16.95, 3.5)], []))
 if '002' in SELECT:
     parts.append(section('002',
         [('g', 'blame', {'t1': 'NO ONE WOULD TAKE THE BLAME', 't2': '', 'stamp': ['X', '']}, 6.2), ('f', 1, 208.0, 3.0, 0), ('f', 1, 211.0, 2.0, 0)],
-        [('stampov', {'t0': .3, 'text': 'UNSOLVED', 'sub': 'APRIL 2020  -  NO ARREST'}, 6.2, 4.75)],
-        [(1.0 + i * .25, 'click') for i in range(4)] + [(3.0 + i * .62, 'whoosh') for i in range(4)] + [(6.5, 'thump')]))
+        [('stampov', {'t0': .3, 'text': 'UNSOLVED', 'sub': 'APRIL 2020  -  NO ARREST'}, 6.2, 4.75)], []))
 if '003' in SELECT:
-    parts.append(section('003', [('g', 'map', {}, 23.57)], [],
-        [(.6, 'tick'), (2.4, 'thump'), (5.1, 'whoosh'), (8.6, 'riser'), (12.4, 'thump'), (16.9, 'whoosh')]))
+    parts.append(section('003',
+        [('g', 'map', {}, 8.6), ('f', 7, 96.0, 3.4, 0), ('f', 7, 108.0, 4.7, 0), ('f', 1, 0.0, 6.87, 0)],
+        [('title', {'text': 'SERIAL KILLER?', 'sub': 'THE SAME PATTERN. THE SAME CITY.'}, 8.6, 3.4),
+         ('title', {'text': 'NEXT VICTIM?', 'sub': 'NO MERCY'}, 12.0, 4.7),
+         ('radar', {'text': 'UNKNOWN SUSPECT  /  LOCATION UNKNOWN'}, 16.7, 6.87)], []))
 
 lst = W + '/final.txt'; open(lst, 'w').write(''.join(f"file '{x}'\n" for x in parts))
-run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11'] + ENC + ['-movflags', '+faststart', OUT])
+run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11'] + ENC + ['-profile:v', 'high', '-level', '4.1', '-movflags', '+faststart', OUT])
 print('ok', dur(OUT))
