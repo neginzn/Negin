@@ -1,6 +1,6 @@
 """Shot tables of the full Akron film (used by akron_build8.py). Format: see akron_build7.py. Times are on each paragraph's voice clock."""
 def g(kind, **spec): return ('g', kind, spec)
-DK = {'eq': 'eq=saturation=0.7:gamma=2.2:contrast=1.08'}   # very dark stock
+DK = {'eq': 'colorlevels=rimin=0.07:gimin=0.07:bimin=0.07:rimax=0.6:gimax=0.6:bimax=0.6,eq=gamma=1.35,format=yuv420p'}   # very dark stock
 B = {'crop': .9, 'cy': 0}                                  # hides a red strip at the bottom edge
 LOW = {'crop': .75, 'cy': 0}                               # hides a baked caption at the bottom
 TOP = {'crop': .74, 'cy': 1}                                # hides a baked caption at the top
@@ -86,7 +86,7 @@ CLIPS = {
  '000a': dict(segs=[('p8', 88.7, 92.75)], caps=[(90.0, 91.55, 'C', 'Hands, motherf***er, hands!'), (91.55, 92.75, 'C', 'Hands, motherf***er!')]),
  '000c': dict(segs=[('p1', 22.0, 23.2, {'crop': .52, 'cx': 1, 'cy': .6}), ('p1', 23.2, 29.4)], caps=[(22.3, 24.7, 'C', 'So I had to come in here.', 'These back doors are locked.'), (24.7, 27.25, 'C', 'These doors are unlocked.', 'These doors open right here.'), (27.25, 28.8, 'C', 'It is not normal.')]),
  '020b': dict(segs=[('p2', 286.95, 295.6), ('p2', 304.2, 312.55)], caps=[(287.0, 288.62, 'P', 'Let me say this frontally.'), (288.62, 290.3, 'P', 'That lady down there'), (290.3, 293.2, 'P', 'has been paying his bills,'), (293.2, 294.95, 'P', 'and she\u2019s been taking all his money'), (294.95, 295.7, 'P', 'and not paying on his bills.'),
-   (304.1, 305.85, 'P', 'She is writing on the receipts'), (305.85, 307.95, 'P', 'what she is supposed to have paid'), (307.95, 309.95, 'P', 'versus what she really paid.'), (310.75, 312.6, 'P', 'And this has been going on', 'for over three months.')]),
+   (304.1, 305.85, 'P', 'She is writing on the receipts'), (305.85, 307.95, 'P', 'what she is supposed to have paid'), (307.95, 309.95, 'P', 'versus what she really paid.'), (310.75, 312.6, 'R', 'And this has been going on', 'for over three months.')]),
  '028b': dict(segs=[('p5', 8.05, 19.6), ('p3', 240.35, 245.65), ('p3', 245.76, 249.3)], caps=[(8.5, 11.3, 'Q', 'You drove, or used to drive a Hummer?'), (11.45, 12.6, 'N', 'Hummer?'), (12.75, 14.75, 'Q', 'You ever drive a Hummer in the neighborhood?'), (14.75, 15.65, 'N', 'No.'), (15.65, 16.75, 'Q', 'You ever work on a Hummer?'), (16.75, 19.45, 'N', 'Never had. I wish I had', 'a f*cking Hummer.'),
    (240.6, 241.75, 'N', 'He never had a problem'), (241.75, 243.7, 'N', 'giving me money', 'or anything like that.'), (243.7, 245.66, 'N', 'He pulled it right out', 'of his pocket.'), (245.76, 247.2, 'N', 'He was a good guy.'), (247.2, 249.1, 'N', 'I cared for him as a dad.')]),
  '060b': dict(segs=[('p9', 181.6, 187.0), ('p9', 189.75, 205.9)], caps=[
