@@ -65,17 +65,18 @@ else:
         text('BANK CARD', .006, wh, o, (-.036, .017, .0006)); text('••••  ••••  ••••  ••••', .0072, wh, o, (-.036, -.0085, .0006)); text('GARY BALLIS', .0052, wh, o, (-.036, -.02, .0006))
         cam = ((.0, -.15, .11), (0, .001, .008), 50); light('AREA', (-.3, .4, .4), (0, 0, 0), 3.2, (.75, .85, 1), .35); light('AREA', (.4, -.15, .4), (0, 0, 0), 2.4, (1, .85, .68), .2)
     else:
+        blade = mat('blade', (.30, .31, .33), .30, 1, noise=.35, scale=26, bump=.12, stretch=(1, 14, 1)); edge = mat('edge', (.75, .77, .8), .16, 1)
         def knife(loc, rot, L):
-            b = curve([(0, -.016), (L * .75, -.016), (L, .012), (L * .6, .016), (0, .016)], [], .0008, steel, .0006); b.location = loc; b.rotation_euler = rot
+            b = curve([(0, .013)] + [(L * u, -.017 + .030 * max(0, (u - .45) / .55) ** 2.2) for u in [i / 24 for i in range(25)]][::1] + [(L * .8, .0152), (L * .4, .0158), (0, .016)], [], .0008, blade, .0006); e = curve([(.004, -.0165)] + [(L * u, -.0165 + .030 * max(0, (u - .45) / .55) ** 2.2) for u in [i / 24 for i in range(1, 25)]] + [(L * u, -.0165 + .030 * max(0, (u - .45) / .55) ** 2.2 + .0055 * (1 - u ** 6)) for u in [i / 24 for i in range(24, 0, -1)]] + [(.004, -.011)], [], .0002, edge, 0); e.parent = b; e.location = (0, 0, .0014); b.location = loc; b.rotation_euler = rot
             h = curve([(-.125, -.013), (-.115, -.019), (0, -.015), (.012, -.016), (.012, .016), (0, .017), (-.115, .015), (-.125, .009)], [], .007, black, .003); h.parent = b
             for x in (-.09, -.055, -.02): c = cyl((x, 0, 0), .0035, .0215, steel); c.parent = b
         knife((.12, .075, .010), (0, 0, .10), .21); knife((.13, .0, .010), (0, 0, -.05), .19); knife((.11, -.075, .010), (0, 0, .04), .17)
         gold = mat('gold', (.8, .6, .25), .3, 1); wh = mat('wh', (.8, .8, .8), .5)
         for i, (c, x, y, r) in enumerate((((.01, .07, .35), -.2, .045, .35), ((.4, .02, .03), -.185, .015, .12), ((.01, .27, .12), -.17, -.03, -.12))):
             o = box((x, y, .002 + i * .0022), (.0856, .054, .0012), mat(f'card{i}', c, .45), .0004, (0, 0, r)); chip = box((-.024, .006, .0008), (.012, .009, .0005), gold, .0002); chip.parent = o; text('0000 0000 0000 0000', .0062, wh, o, (-.034, -.009, .0008)); text('GARY BALLIS', .0048, wh, o, (-.034, -.02, .0008))
-        for n, x, y, r in ((1, -.265, -.045, .3), (2, .015, .12, -.05)):
+        for n, x, y, r in ((1, -.20, -.115, .2), (2, .015, .12, -.05)):
             w, d, h = .021, .018, .05; me = bpy.data.meshes.new('t'); me.from_pydata([(-w, -d, 0), (w, -d, 0), (w * .72, 0, h), (-w * .72, 0, h), (-w, d, 0), (w, d, 0)], [], [(0, 1, 2, 3), (3, 2, 5, 4)]); o = bpy.data.objects.new('tent', me); sc.collection.objects.link(o); o.location = (x, y, .001); o.rotation_euler = (0, 0, r); me.materials.append(yellow); o.modifiers.new('s', 'SOLIDIFY').thickness = .0012; text(str(n), .038, black, o, (0, -d + .003, .009), (math.atan2(h, d), 0, 0), 'CENTER')
-        cam = ((.02, -.5, .47), (.035, .012, 0), 34); light('AREA', (-.5, .6, .7), (0, 0, 0), 9, (.7, .82, 1), .5); light('AREA', (.8, -.2, .6), (0, 0, 0), 8, (1, .84, .66), .25); light('AREA', (.35, .75, .45), (.2, 0, 0), 9, (.85, .92, 1), .8)
+        cam = ((.02, -.5, .47), (.035, .012, 0), 34); light('AREA', (-.5, .6, .7), (0, 0, 0), 9, (.7, .82, 1), .5); light('AREA', (.8, -.2, .6), (0, 0, 0), 8, (1, .84, .66), .25); light('AREA', (.35, .75, .45), (.2, 0, 0), 3.4, (.85, .92, 1), .35)
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.03, .04, .07, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .3
 c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(c); sc.camera = c; c.data.lens = cam[2]; c.data.clip_start = .01; c.location = cam[0]; c.rotation_euler = (Vector(cam[1]) - Vector(cam[0])).to_track_quat('-Z', 'Y').to_euler(); c.data.dof.use_dof = True; c.data.dof.focus_distance = (Vector(cam[1]) - Vector(cam[0])).length; c.data.dof.aperture_fstop = 5.6 if view in ('jar', 'empty') else 9
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.samples = SMP; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 8; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03
