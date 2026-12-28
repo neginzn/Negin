@@ -99,7 +99,7 @@ CLIPS = {
  '061b': dict(segs=[('p9', 247.85, 252.2), ('p9', 255.05, 274.25)], caps=[(247.8, 252.3, 'W', 'I get up to leave,', 'and he threw his cup at me.'), (255.0, 256.95, 'U', 'It had wine in it,', 'and he threw it at me.'), (256.95, 259.72, 'X', 'Picked up his knife,', 'and I pushed him down.'), (259.72, 262.1, 'L', 'He dropped the knife, and I picked the knife...'), (261.72, 263.7, 'V', 'Where did you push him at?'), (263.42, 265.58, 'K', 'Back into his chair.'), (265.6, 268.15, 'M', 'He said, I\u2019ll shoot you.'), (268.15, 272.95, 'M', 'And when he went to reach', 'for it, I stabbed him.'), (273.0, 274.25, 'K', 'I k*lled him.')]),
 }
 CALLS = {
- '004b': dict(src=('p1', 82.12, 98.5), tail=.9, bg=('p1', 197.0, 1.62), caps=[
+ '004b': dict(src=('p1', 82.12, 98.5), tail=.9, bg=('p1', 197.55, 1.7), caps=[
   (82.1, 84.6, 'D', 'Akron 911, what\u2019s the location', 'of your emergency?'), (84.6, 86.0, 'S', 'Oh my God...'), (86.0, 87.9, 'S', 'What is happening?'),
   (87.9, 90.1, 'D', 'What\u2019s the problem, ma\u2019am?'), (90.1, 92.95, 'S', 'My neighbor\u2019s dead on the stairs,', 'on the floor.'), (92.95, 93.6, 'S', 'Help!'),
   (93.6, 95.1, 'D', 'Ma\u2019am, is he breathing?'), (95.1, 97.1, 'S', 'No, I don\u2019t know...'), (97.1, 98.6, 'S', 'Oh my God.')]),
