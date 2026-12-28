@@ -1,6 +1,7 @@
 """3D bedroom scene for the Akron film (Blender as a Python module: pip install bpy).
 usage: python room.py body|room OUT.png [WIDTH SAMPLES]   or   python room.py body|room OUTDIR/ WIDTH SAMPLES FRAMES (camera move)
 No gore on purpose: the body is fully covered by a sheet."""
+import os
 import bpy, sys, math, random, json
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
@@ -89,7 +90,7 @@ def place(k): k = k * k * (3 - 2 * k); p, t = Vector(A).lerp(Vector(B), k), Vect
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = SMP; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 5; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; sc.render.use_persistent_data = True
 sc.render.resolution_x = WID; sc.render.resolution_y = WID * 9 // 16; sc.view_settings.view_transform = 'AgX'; sc.view_settings.exposure = .55; sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.render.image_settings.file_format = 'JPEG' if FR else 'PNG'; sc.render.image_settings.quality = 95
-SP = {'wall': (-.35, 1.89, 1.25), 'floor': (.75, -.45, .02), 'bed': (-1.0, .75, .68)}; track = []
+SP = {'wall': (-.35, 1.89, 1.25), 'floor': (.45, .35, .01), 'floor2': (-.4, -.75, .01), 'floor3': (.9, .6, .01), 'bed': (-1.0, .75, .68)}; track = []
 for i in range(FR or 1):
-    place(i / (FR - 1) if FR else 0); bpy.context.view_layer.update(); track.append({k: [round(q, 5) for q in world_to_camera_view(sc, cam, Vector(v))[:2]] for k, v in SP.items()}); sc.render.filepath = f'{out}{i:04d}.jpg' if FR else out; bpy.ops.render.render(write_still=True)
+    place(i / (FR - 1) if FR else 0); bpy.context.view_layer.update(); track.append({k: [round(q, 5) for q in world_to_camera_view(sc, cam, Vector(v))[:2]] for k, v in SP.items()}); sc.render.filepath = f'{out}{i:04d}.jpg' if FR else out; os.environ.get('TRACK') or bpy.ops.render.render(write_still=True)
 if FR: json.dump(track, open(out + 'track.json', 'w'))
