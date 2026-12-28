@@ -71,4 +71,4 @@ chip(t,D,S){const a=ease(t/.35)*cl((D-t)/.25);c.globalAlpha=a;c.fillStyle='rgba(
 window.draw=(k,t,D,S)=>{window.boxes=[];c.globalAlpha=1;c.clearRect(0,0,W,H);c.save();K[k](t,D,S);c.restore();return 1};
 // returns text pairs that touch, or text outside the safe frame
 window.check=()=>{const b=window.boxes,o=[];b.forEach((p,i)=>{if(p[1]<40||p[2]<30||p[1]+p[3]>W-40||p[2]+p[4]>H-30)o.push(['OUT',p[0]]);for(let j=i+1;j<b.length;j++){const q=b[j];if(p[1]<q[1]+q[3]&&q[1]<p[1]+p[3]&&p[2]<q[2]+q[4]&&q[2]<p[2]+p[4])o.push(['HIT',p[0],q[0]])}});return o};
-</script></body></html>
+</script><script src="akron_gfx3.js"></script></body></html>
