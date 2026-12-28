@@ -251,3 +251,10 @@ She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("Wha
 - Order: arrest hook, typed card, Sarah at the door, 001-069. Parts with their own sound: hook, Sarah at the door, 911 call (004b), Patricia about the bills (020b), Justin in the interview (028b), recorder scene (060b), confession (061b).
 - Sarah's own police interview has censored audio in the source, so Patricia's clip is used at 020b instead.
 - Extra SFX: oldhouse d20927ff-2fbd-4378-a83c-16d6f920f5d4, slam 9d75a470-fd3c-4890-a090-61842a8c9f1d, impact 5189480e-aebd-466c-8b79-b97ff5ef4d33 (Epidemic, through Higgsfield); clock, knock, floor, recbtn, shutter from the vidIQ library.
+
+### Akron graphics feedback, 2026-12-28 (from contact sheets of sections 1 and 2)
+- She dislikes: a black map (wants it COLOURED), drawn cars/icons and basic text ("childish"), empty photo frames held for seconds ("boring"), graphics whose meaning is unclear. A graphic that lasts several seconds must be interesting and conceptual.
+- She wants the body shown with the 33 stab wounds. Real corpse photos are not used; it is a sheet-covered 3D body in the bedroom.
+- Done: `akron_gfx4.js` (loaded last, replaces same-named kinds of gfx2/gfx3 with photo-real ones), pictures in `img/` (`3d_*.jpg`, `hummer_night.jpg`, `palms.png`, `city_night.jpg`, `silhouette.jpg`, `akron_map_color.jpg`).
+- 3D: `tools/stranger/scene3d/props.py` (stills: jar, empty, keys, key, card, evidence) and `room.py` (bedroom/body camera moves; frames are joined into `stock/pexels_3dbody.mp4` and `pexels_3droom.mp4`, git-ignored, used by paragraphs 007 and 008). Needs `pip install bpy` in a venv; about 25 s a frame.
+- Rule for new graphics: something is visible in every part of the frame from the first second (blurred photo, not an empty box).
