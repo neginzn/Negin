@@ -258,3 +258,7 @@ She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("Wha
 - Done: `akron_gfx4.js` (loaded last, replaces same-named kinds of gfx2/gfx3 with photo-real ones), pictures in `img/` (`3d_*.jpg`, `hummer_night.jpg`, `palms.png`, `city_night.jpg`, `silhouette.jpg`, `akron_map_color.jpg`).
 - 3D: `tools/stranger/scene3d/props.py` (stills: jar, empty, keys, key, card, evidence) and `room.py` (bedroom/body camera moves; frames are joined into `stock/pexels_3dbody.mp4` and `pexels_3droom.mp4`, git-ignored, used by paragraphs 007 and 008). Needs `pip install bpy` in a venv; about 25 s a frame.
 - Rule for new graphics: something is visible in every part of the frame from the first second (blurred photo, not an empty box).
+### Akron film feedback, 2026-12-28 (part 1 of the full film)
+- The opening graphics must grip the viewer: drawn figures look "basic and ridiculous". The 30+ wounds are now a 3D forensic scan (`scene3d/scan.py`).
+- No still-looking picture with a slow zoom (the open door), and no shot shown twice. New 3D doors: `scene3d/door.py`.
+- When the narration talks about something we have REAL footage of (Sarah sitting opposite the detectives), use that footage, never stock. Clean interview clips: `akron_uncaption.py`.

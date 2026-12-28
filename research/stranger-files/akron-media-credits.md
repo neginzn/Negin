@@ -84,3 +84,7 @@ Wikimedia Commons and Openverse (rate limited), WKYC, FOX 8, cleveland.com (403)
 ## Added for the photo-real graphics (2026-12-28)
 Pexels (free licence): 40334482 Harshal (gold SUV, regraded to night, number plate covered) · 9465320 ROCKETMANN TEAM (raised hands) · 8953430 Altaf Shah (town from above at night) · 5544553 (silhouette of a man at night)
 Map: © OpenStreetMap contributors (`akron_map_color.jpg`, credited on screen). 3D pictures (`3d_*.jpg`, bedroom scene): made by us in Blender, `tools/stranger/scene3d/`.
+
+## Added after the feedback on part 1 (2026-12-28)
+Body and skeleton in the forensic scan: "Human Base Meshes", Blender Studio, CC0 (`tools/stranger/scene3d/scan.py`). Doors: made by us in Blender (`scene3d/door.py`).
+Interview room of Sarah with the two detectives: same police interview footage as the rest (part6), used under narration.
