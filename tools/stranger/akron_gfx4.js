@@ -52,7 +52,9 @@ pincard(t,D,S){full('card',1.04+.07*t/D);shade(0,0,0,H*.34,.9);shade(0,H,0,H*.45
 K.breakin=(t,D,S)=>{const X=[['humn',0],['key1',S.at[0]+.6],['jar',S.at[0]+3.2],['bedr',S.at[1]-.2],['',1e9]],F=.4;c.fillStyle='#000';c.fillRect(0,0,W,H);
  X.slice(0,4).forEach(([k,a],i)=>{const e=X[i+1][1];if(t<a||t>e+F)return;c.save();c.globalAlpha=i?cl((t-a)/F):fade(t,0);full(k,1.04+.03*(t-a)+(i==0?.1:0),i==2?40:0,i==2?-40:0);c.restore()});
  const L=(s,a,e,col=INK)=>T(s,150,955,'IX',84,col,{a:Math.min(fade(t,a,.35),1-cl((t-e)/.3)),id:s});shade(0,H,0,H*.6,.92);shade(0,0,W*.6,H*.3,.7);
- T('APRIL 8, 2020',150,150,'IX',70,INK,{a:fade(t,0)});T('MORNING',150,210,'JB',38,INK,{ls:3,a:fade(t,.2),
+ T('APRIL 8, 2020',150,150,'IX',70,INK,{a:fade(t,0)});T('MORNING',150,210,'JB',38,INK,{ls:3,a:fade(t,.2)});L('STOLEN GOLD HUMMER',.4,X[1][1]-.3);L('INTO THE HOUSE, QUIETLY',X[1][1]+.1,X[2][1]-.3);L('HE WANTED THE CASH',X[2][1]+.1,X[3][1]-.3);L('BENNY WAKES UP',X[3][1]+.2,1e9,RED)};
+// Added after the feedback on part 1: counter beside the 3D forensic scan, and the two doors as 3D pictures
+Object.assign(K,{
 scanui(t,D,S){const n=S.born.filter(b=>t>=b).length,all=n>=S.born.length,p=all?1+.05*Math.max(0,1-(t-S.born.at(-1))/.35):1;c.save();c.translate(1400,560);c.scale(p,p);T(all?'30+':''+n,0,0,'IX',330,INK,{al:'center',id:'n',a:fade(t,.35)});c.restore();line(1130,610,1670,610,fade(t,.5,.7),RED,8);T('STAB WOUNDS',1400,720,'IX',92,RED,{al:'center',a:fade(t,.7)});T('IN DIFFERENT PARTS OF HIS BODY',1400,785,'JB',34,INK,{al:'center',a:fade(t,2.6)})},
 doors(t,D,S){bg(t);c.globalAlpha=fade(t,0,.4);T(S.time,W/2,130,'IX',84,INK,{al:'center'});T(S.sub,W/2,190,'JB',36,GREY,{al:'center'});const G='#58b07a',d=(x,k,n,at)=>{const q=S.open?io((t-at)/.7):0,a=fade(t,at,.35),z=1.03+.06*t/D,col=S.open?RED:G;photo('d'+k+'c',x,250,820,560,z);if(q>0)grp(q,()=>photo('d'+k+'o',x,250,820,560,z));c.fillStyle='rgba(8,9,11,.9)';c.fillRect(x,810,820,120);T(n,x+36,890,'IX',54,INK,{});grp(a,()=>{c.fillStyle=col;c.fillRect(x+520,830,270,80);T(S.open?'OPEN':'LOCKED',x+655,889,'IX',56,'#fff',{al:'center',id:n+'s'})})};d(100,'f','FRONT DOOR',S.at[0]);d(1000,'b','BACK DOOR',S.at[1])}
-});L('STOLEN GOLD HUMMER',.4,X[1][1]-.3);L('INTO THE HOUSE, QUIETLY',X[1][1]+.1,X[2][1]-.3);L('HE WANTED THE CASH',X[2][1]+.1,X[3][1]-.3);L('BENNY WAKES UP',X[3][1]+.2,1e9,RED)};
+});
