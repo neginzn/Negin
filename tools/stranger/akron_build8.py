@@ -10,7 +10,7 @@ OUT = sys.argv[1]; W = os.environ.get('WORK', '/tmp/ak7'); os.makedirs(W, exist_
 RAW = os.environ.get('RAW')  # folder with full-quality partN_raw.mov; without it the 960x540 proxies are used
 GRADE = 'eq=saturation=0.82:contrast=1.06:brightness=-0.02,vignette=PI/6'
 STOCK = 'eq=saturation=0.55:contrast=1.08:brightness=-0.10,vignette=PI/4.5'
-IMG = {'jason': 'jason_2020_police.jpg', 'j16': 'jason_2016_sheriff.jpg', 'sarah': 'sarah_interview.jpg', 'room': 'interrogation_room.jpg', 'porch': 'sarah_porch.jpg', 'map': 'akron_map_dark.png', 'benny': 'benny.jpg', 'gary': 'gary.jpg', 'justin': 'justin_interview.jpg', 'johnny': 'johnny.jpg', 'patricia': 'patricia.jpg', 'subaru': 'subaru_wagon.jpg', 'hummer': 'hummer.jpg', 'court': 'jason_court.png'}
+IMG = {'jason': 'jason_2020_police.jpg', 'j16': 'jason_2016_sheriff.jpg', 'sarah': 'sarah_interview.jpg', 'room': 'interrogation_room.jpg', 'porch': 'sarah_porch.jpg', 'mapc': 'akron_map_color.jpg', 'palms': 'palms.png', 'humn': 'hummer_night.jpg', 'city': 'city_night.jpg', 'sil': 'silhouette.jpg', 'jar': '3d_jar.jpg', 'empty': '3d_empty.jpg', 'keys': '3d_keys.jpg', 'key1': '3d_key.jpg', 'card': '3d_card.jpg', 'evid': '3d_evidence.jpg', 'map': 'akron_map_dark.png', 'benny': 'benny.jpg', 'gary': 'gary.jpg', 'justin': 'justin_interview.jpg', 'johnny': 'johnny.jpg', 'patricia': 'patricia.jpg', 'subaru': 'subaru_wagon.jpg', 'hummer': 'hummer.jpg', 'court': 'jason_court.png'}
 sys.path.insert(0, H); from akron_shots import SHOTS, VOICE, PAUSE, CLIPS, CALLS, SFX, OVER
 def run(c): subprocess.run(c, check=True)
 import functools
@@ -82,7 +82,7 @@ def callclip(v):
 def soundclip(v):
     L = plan[v][0]; c = ['ffmpeg', '-v', 'error', '-y']; fc = ''; n = len(CLIPS[v]['segs'])
     for i, (p, a, b, *q) in enumerate(CLIPS[v]['segs']):
-        z = q[0] if q else {'crop': 1}; z = f"crop=iw*{z['crop']}:ih*{z['crop']}:(iw-ow)*{z.get('cx', .5)}:(ih-oh)*{z.get('cy', .5)},"
+        z = q[0] if q else {'crop': 1}; z = f"crop=iw*{z['crop']}:ih*{z['crop']}:(iw-ow)*{z.get('cx', .5)}:(ih-oh)*{z.get('cy', .5)}," + ("select='not(between(t,{0},{1}))',setpts='if(lt(T,{0}),T*{1}/{0},T)/TB',".format(*z['skip']) if 'skip' in z else '')   # skip: damaged frames, filled by slowing the ones before; sound untouched
         c += ['-ss', str(a), '-t', f'{b - a:.3f}', '-i', path(p)]
         fc += f'[{i}:v]{z}scale=1920:1080:flags=lanczos,fps=30,setsar=1,unsharp=5:5:0.5,{GRADE}[v{i}];[{i}:a]aresample=44100,aformat=channel_layouts=stereo,afade=t=in:d=0.04,afade=t=out:st={b - a - .06:.3f}:d=0.06[a{i}];'
     fc += ''.join(f'[v{i}][a{i}]' for i in range(n)) + f'concat=n={n}:v=1:a=1[v][a];[v][{n}:v]overlay=eof_action=pass[vo];[a]loudnorm=I=-17:TP=-2:LRA=9,afade=t=out:st={L - .3:.3f}:d=0.3[ao]'

@@ -15,8 +15,8 @@ SHOTS = {
  '004': [(4.15, 'p1', 234.65, 1.2), (7.9, g('place'), 0), (11.3, 'p5', 63.15, 1.25), (12.9, 'p1', 232.5), (N, g('dial', at=[.2, .42, .64]), 0)],
  '005': [(4.0, 'p1', 99.1, 1, {'crop': .88, 'cx': 0, 'cy': 1}), (7.0, 'p1', 223.75, 1.2), (8.8, 'p1', 111.3, 1.5), (11.1, 'p1', 208.15), (N, 'p1', 213.5, 1.35)],
  '006': [(3.5, 'p1', 122.2, 1.5), (6.2, 'p1', 149.95), (8.1, 'p1', 195.0, 1, {'crop': .72, 'cy': 1}), (N, g('portrait', img='benny', name='BENNY KING', age=69), 0)],
- '007': [(3.2, 's8325857', 1), (5.9, 's10482310', 2), (10.6, g('tally'), 0), (N, 's10482310', 16)],
- '008': [(4.1, 'p2', 25.6, 1.12), (9.1, g('bedroom', at=[.1, 2.0, 3.0]), 0), (12.1, 's15161525', 1), (15.3, 's2108274', 1), (N, 's10482308', 2)],
+ '007': [(3.2, 's8325857', 1), (5.9, 's10482310', 2), (10.6, 's3dbody', 0, 1, {'eq': 'null'}), (N, 's10482310', 16)],
+ '008': [(4.1, 'p2', 25.6, 1.12), (9.1, 's3droom', 0, 1, {'eq': 'null'}), (12.1, 's15161525', 1), (15.3, 's2108274', 1), (N, 's10482308', 2)],
  '009': [(2.4, 's10482313', 27.2), (7.8, g('hands'), 0), (9.6, 'p1', 40.35), (11.8, 's10482310', 26), (14.5, 's11195129', 3), (20.3, g('next'), 0), (N, 's4458918', .5)],
  '010': [(4.1, 'p1', 119.35, 1.72), (6.8, 'p1', 190.95, 1.2, B), (N, 'p2', 398.9, 1.65)],
  '011': [(3.7, 'p5', 126.9, 1.05), (7.0, 'p5', 130.6, 1.02), (11.0, 's6100411', 1), (N, 's8382394', 1)],
@@ -64,7 +64,7 @@ SHOTS = {
  '053': [(3.0, 'p8', 101.6), (5.2, 'p8', 118.2), (7.3, 'p8', 109.8), (10.2, 'p8', 189.4, 1.2), (13.0, 'p8', 142.1), (18.6, g('evidence', at=2.3), 0), (N, 'p8', 145.1, 1.35)],
  '054': [(3.4, 'p8', 191.95), (5.8, 'p8', 224.1, 1), (12.7, g('nodirect', at=[2.0, 3.0]), 0), (15.4, 'p8', 241.05, 1.25), (N, 'p8', 245.85)],
  '055': [(2.2, 'p8', 251.85), (8.6, g('knew', at=3.2), 0), (11.4, 'p8', 261.05, 1.2), (14.7, 'p8', 305.0, 1.35, LOW), (N, 'p7', 430.6)],
- '056': [(3.4, 'p9', 331.8, 1.5), (6.4, 'p8', 322.7, 1.6, {'crop': .6, 'cx': .7, 'cy': .4}), (9.3, 's19830439', 5.6), (12.7, 'p9', 46.3, 1, {'crop': .68, 'cx': .8, 'cy': 0}), (N, 'p7', 167.3, 2.1, PORCH)],
+ '056': [(3.4, 'p9', 331.8, 1.5), (6.4, 'p8', 322.7, 1.6, {'crop': .6, 'cx': .7, 'cy': .5}), (9.3, 's19830439', 5.6), (12.7, 'p9', 46.3, 1, {'crop': .68, 'cx': .8, 'cy': 0}), (N, 'p7', 167.3, 2.1, PORCH)],
  '057': [(4.4, 'p9', 77.05), (7.2, 'p9', 125.4, 1, LOW), (11.2, 'p9', 88.4, 1, LOW), (21.4, g('statements', at=[.4, 5.4, 7.6]), 0), (N, 'p9', 81.6)],
  '058': [(3.9, 'p9', 139.5, 1, LOW), (8.9, 'p9', 278.4), (11.6, 'p9', 49.75, 1.27, LOW), (16.5, 'p9', 314.6, 1, {'crop': .71, 'cx': .8, 'cy': 0}), (20.0, 's6533032', 2), (22.6, 'p9', 128.2, 1.1, LOW), (N, g('pin4', title='HIS CARDS NEEDED A PIN', sub='HOW DID HE USE THEM?', at=4.2), 0)],
  '059': [(4.2, 'p9', 158.95), (7.9, 'p9', 217.1, 1.15), (12.7, 'p9', 283.6), (16.4, 'p9', 163.3, 1.7), (18.5, 'p9', 143.6, 1, LOW), (22.2, g('dna', at=1.6), 0), (25.8, 'p9', 145.75, 2.3, LOW), (N, g('deal', at=2.6), 0)],
@@ -77,7 +77,7 @@ SHOTS = {
  '064': [(6.6, g('courtdate', at=4.6), 0), (9.5, 's28122932', 1), (12.1, 's6101343', 1, 1, BR), (16.5, 's8061662', 1), (19.5, 's4275306', 22), (N, g('keycopy', at=2.4), 0)],
  '065': [(3.4, 's12240430', 20), (13.6, g('breakin', at=[1.7, 7.5]), 0), (19.4, 'p9', 414.0, 1.05), (22.4, 's2069138', 1), (26.0, 's8865347', .5), (N, 's6777000', .5)],
  '066': [(3.2, 's6699964', .5, 1, BR), (6.3, 's5636967', 1), (8.6, 'p7', 289.95, 1.7), (11.4, 's12096163', 5.5, 1, DK), (17.4, g('pincard', at=1.0), 0), (N, 's15161525', 7)],
- '067': [(4.4, 's6101367', .5, 1, BR), (8.0, 's5636977', 1), (15.3, g('sentence', at=4.6), 0), (18.9, ('g', 'court', {}), 0), (21.0, 's7773340', 1, 1, BR), (24.4, 's7773315', 1, 1, {'eq': 'eq=saturation=0.12:gamma=1.3:contrast=1.1,vignette=PI/5'}), (N, 's10475103', 0, 1, BR)],
+ '067': [(4.4, 's6101367', .5, 1, BR), (8.0, 's5636977', 1), (15.3, g('sentence', at=4.6), 0), (18.9, ('g', 'court', {}), 0), (21.0, 's7773340', 1, 1, {'eq': 'eq=saturation=0.12:gamma=1.5:contrast=1.1,vignette=PI/5'}), (24.4, 's7773315', 1, 1, {'eq': 'eq=saturation=0.12:gamma=1.3:contrast=1.1,vignette=PI/5'}), (N, 's10475103', 0, 1, BR)],
  '068': [(4.0, 's6699964', 5, 1, BR), (7.4, 's28122932', 8), (10.6, 's5636967', 5.5), (16.8, g('fathers', txt='THEIR DAUGHTERS SPOKE IN COURT'), 0), (N, 's10475107', 14, 1.1, BR)],
  '069': [(3.9, 's2845957', 4.4, 1.3), (7.2, 's10475103', 4.6, 1, BR), (10.6, 's39488470', 5), (14.7, 's8865297', .5), (18.2, 's8865347', 4.4, 1.2), (N, g('names'), 0)],
 }
@@ -85,17 +85,17 @@ VOICE = {'000b': ('', 0, 3.4), '060a': ('060', 0, 18.6), '060c': ('060', 18.6, N
 PAUSE = {'000b': 0, '004': 1.6, '003': .8, '020': .6, '028': .6, '038': .9, '069': 2.2}
 CLIPS = {
  '000a': dict(segs=[('p8', 88.7, 92.75)], caps=[(90.0, 91.55, 'C', 'Hands, motherf***er, hands!'), (91.55, 92.75, 'C', 'Hands, motherf***er!')]),
- '000c': dict(segs=[('p1', 22.0, 23.2, {'crop': .52, 'cx': 1, 'cy': .6}), ('p1', 23.2, 29.4)], caps=[(22.3, 24.7, 'C', 'So I had to come in here.', 'These back doors are locked.'), (24.7, 27.25, 'C', 'These doors are unlocked.', 'These doors open right here.'), (27.25, 28.8, 'C', 'It is not normal.')]),
+ '000c': dict(segs=[('p1', 22.0, 23.2, {'crop': .44, 'cx': 1, 'cy': .74}), ('p1', 23.2, 29.13, {'crop': 1, 'skip': (.35, .525)})], caps=[(22.3, 24.7, 'C', 'So I had to come in here.', 'These back doors are locked.'), (24.7, 27.25, 'C', 'These doors are unlocked.', 'These doors open right here.'), (27.25, 28.8, 'C', 'It is not normal.')]),
  '020b': dict(segs=[('p2', 286.95, 295.6), ('p2', 304.2, 312.55)], caps=[(287.0, 288.62, 'P', 'Let me say this frontally.'), (288.62, 290.3, 'P', 'That lady down there'), (290.3, 293.2, 'P', 'has been paying his bills,'), (293.2, 294.95, 'P', 'and she\u2019s been taking all his money'), (294.95, 295.7, 'P', 'and not paying on his bills.'),
    (304.1, 305.85, 'P', 'She is writing on the receipts'), (305.85, 307.95, 'P', 'what she is supposed to have paid'), (307.95, 309.95, 'P', 'versus what she really paid.'), (310.75, 312.6, 'R', 'And this has been going on', 'for over three months.')]),
  '028b': dict(segs=[('p5', 8.05, 19.6), ('p3', 240.35, 245.65), ('p3', 245.76, 249.3)], caps=[(8.5, 11.3, 'Q', 'You drove, or used to drive a Hummer?'), (11.45, 12.6, 'N', 'Hummer?'), (12.75, 14.75, 'Q', 'You ever drive a Hummer in the neighborhood?'), (14.75, 15.65, 'N', 'No.'), (15.65, 16.75, 'Q', 'You ever work on a Hummer?'), (16.75, 19.45, 'N', 'Never had. I wish I had', 'a f*cking Hummer.'),
-   (240.6, 241.75, 'N', 'He never had a problem'), (241.75, 243.7, 'N', 'giving me money', 'or anything like that.'), (243.7, 245.66, 'N', 'He pulled it right out', 'of his pocket.'), (245.76, 247.2, 'N', 'He was a good guy.'), (247.2, 249.1, 'N', 'I cared for him as a dad.')]),
+   (240.6, 241.75, 'N', 'He never had a problem'), (241.75, 243.7, 'N', 'giving me money', 'or anything like that.'), (243.7, 245.66, 'N', 'He pulled it right out', 'of his pocket.'), (245.76, 247.2, 'N', 'He was a good guy.'), (247.2, 249.4, 'N', 'I cared for him as a dad.')]),
  '060b': dict(segs=[('p9', 181.6, 187.0), ('p9', 189.75, 205.9)], caps=[
   (182.7, 184.2, 'J', 'Turn this sh*t off.'), (184.2, 186.6, 'D', 'You want me to turn it off?'), (189.7, 191.72, 'J', 'Erase the first one.'),
   (191.35, 193.2, 'D', 'I\u2019m not erasing anything.'), (192.85, 194.2, 'J', 'You erase the first one.'), (194.2, 195.9, 'D', 'I\u2019m not erasing anything.'),
   (195.9, 196.9, 'D', 'That\u2019s evidence.'), (196.9, 198.2, 'D', 'I can\u2019t do both.'), (197.85, 198.9, 'J', 'If you erase it, I\u2019m gonna say it.'),
   (198.9, 200.85, 'J', 'If you erase the first one,'), (200.85, 203.35, 'J', 'I\u2019m going to tell you', 'what really happened.'), (204.2, 206, 'D', 'There, it\u2019s completely off.')]),
- '061b': dict(segs=[('p9', 247.85, 252.2), ('p9', 255.05, 274.25)], caps=[(247.8, 252.3, 'W', 'I get up to leave,', 'and he threw his cup at me.'), (255.0, 256.95, 'U', 'It had wine in it,', 'and he threw it at me.'), (256.95, 259.72, 'X', 'Picked up his knife,', 'and I pushed him down.'), (259.72, 262.1, 'L', 'He dropped the knife, and I picked the knife...'), (261.72, 263.7, 'V', 'Where did you push him at?'), (263.42, 265.02, 'K', 'Back into his chair.'), (265.6, 268.15, 'M', 'He said, I\u2019ll shoot you.'), (268.15, 272.95, 'M', 'And when he went to reach', 'for it, I stabbed him.'), (273.0, 274.25, 'K', 'I k*lled him.')]),
+ '061b': dict(segs=[('p9', 247.85, 252.2), ('p9', 255.05, 274.25)], caps=[(247.8, 252.3, 'W', 'I get up to leave,', 'and he threw his cup at me.'), (255.0, 256.95, 'U', 'It had wine in it,', 'and he threw it at me.'), (256.95, 259.72, 'X', 'Picked up his knife,', 'and I pushed him down.'), (259.72, 262.1, 'L', 'He dropped the knife, and I picked the knife...'), (261.72, 263.7, 'V', 'Where did you push him at?'), (263.42, 265.58, 'K', 'Back into his chair.'), (265.6, 268.15, 'M', 'He said, I\u2019ll shoot you.'), (268.15, 272.95, 'M', 'And when he went to reach', 'for it, I stabbed him.'), (273.0, 274.25, 'K', 'I k*lled him.')]),
 }
 CALLS = {
  '004b': dict(src=('p1', 82.12, 98.5), tail=.9, bg=('p1', 197.0, 1.62), caps=[
@@ -114,5 +114,5 @@ SFX = {'000b': [('typing.wav', 0, .117, 3.38, 0, .1)],
  '052': [('oldhouse.mp3', .3, 0, 3.0, -13, .8), ('floor.wav', 12.9, 0, 1.7, -12, .3), ('creak.mp3', 21.5, 0, 3.4, -13, 1.0)],
  '060a': [('recbtn.wav', 8.3, 0, .16, -10, .02)], '065': [('creak.mp3', 5.0, 0, 3.6, -13, 1.0), ('impact.mp3', 13.6, .2, 4.0, -10, 1.5)],
  '067': [('slam.mp3', 18.9, 0, 1.3, -15, .4)], '068': [('slam.mp3', 16.9, 2.2, 1.2, -16, .4)], '063': [('slam.mp3', 8.1, 0, 1.3, -14, .4)]}
-OVER = {'001': [(.1, 2.75, 'namecall', {})], '037': [(5.75, 8.55, 'chip', {})],
+OVER = {'007': [(5.9, 10.6, 'tally2', {})], '008': [(4.1, 9.1, 'blood', {'p': [['WALL', .35, .6, .35, .6, .1], ['FLOOR', .4, .25, .4, .25, 2.0], ['BED', .2, .4, .2, .4, 3.0]]})], '001': [(.1, 2.75, 'namecall', {})], '037': [(5.75, 8.55, 'chip', {})],
  '067': [(.3, 4.3, 'lower', {'a': 'APRIL 18, 2022', 'b': 'SENTENCING HEARING', 'w': 760})]}

@@ -80,3 +80,7 @@ Wikimedia Commons and Openverse (rate limited), WKYC, FOX 8, cleveland.com (403)
 
 ## Draft 1 audit
 285 footage slots, 151 of them repeats (one clip 7 times); 98 graphics of the same title style. `akron_build7.py` refuses to render if any footage repeats, and `akron_gfx2.js` fails on overlapping or clipped text.
+
+## Added for the photo-real graphics (2026-12-28)
+Pexels (free licence): 40334482 Harshal (gold SUV, regraded to night, number plate covered) · 9465320 ROCKETMANN TEAM (raised hands) · 8953430 Altaf Shah (town from above at night) · 5544553 (silhouette of a man at night)
+Map: © OpenStreetMap contributors (`akron_map_color.jpg`, credited on screen). 3D pictures (`3d_*.jpg`, bedroom scene): made by us in Blender, `tools/stranger/scene3d/`.
