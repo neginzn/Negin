@@ -262,3 +262,6 @@ She permanently deleted the YouTube content of pawsycozy.support@gmail.com ("Wha
 - The opening graphics must grip the viewer: drawn figures look "basic and ridiculous". The 30+ wounds are now a 3D forensic scan (`scene3d/scan.py`).
 - No still-looking picture with a slow zoom (the open door), and no shot shown twice. New 3D doors: `scene3d/door.py`.
 - When the narration talks about something we have REAL footage of (Sarah sitting opposite the detectives), use that footage, never stock. Clean interview clips: `akron_uncaption.py`.
+### Akron delivery feedback, 2026-12-30
+- Negin spent 4 hours cutting the long silences between sentences out of the 5 review parts and then the parts got joined in the wrong order. NEVER leave editing or joining to Negin: always deliver ONE finished file, silences already short (`tools/stranger/akron_tighten.py`: about .34 s between sentences, .5 s between paragraphs).
+- Negin cannot send a 25-minute video; ask for times or a screenshot instead.
